@@ -35,11 +35,6 @@ const statusName = {
   calibrated: "Calibrated",
   released: "Released",
 };
-const pretrainingTask = tasks.find((task) => task.id === "N10");
-if (pretrainingTask) {
-  byId("pretraining-title").textContent = pretrainingTask.id + " · " + pretrainingTask.title;
-  byId("pretraining-status").textContent = statusName[pretrainingTask.maturity];
-}
 const state = { example: "X2", view: "checks", page: 1 };
 const pageSize = 8;
 const detail = byId("detail");

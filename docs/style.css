@@ -582,41 +582,6 @@ h2 small {
   margin: -7px 0 22px;
   text-wrap: pretty;
 }
-.pretraining-task {
-  display: flex;
-  gap: clamp(16px, 3vw, 36px);
-  align-items: flex-start;
-  padding: 17px 0;
-  margin: 0 0 20px;
-  border-block: 1px solid var(--rule);
-  scroll-margin-block: 16px;
-}
-.pretraining-label {
-  display: grid;
-  gap: 7px;
-  padding-top: 2px;
-}
-.pretraining-task h3 {
-  font-size: 18px;
-  letter-spacing: -.035em;
-}
-.pretraining-task p {
-  max-width: 690px;
-  margin: 7px 0;
-  color: var(--soft);
-  font-size: 14px;
-  line-height: 1.5;
-}
-.pretraining-sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 18px;
-  font: 11px/1.55 var(--mono);
-}
-.pretraining-task a {
-  text-decoration: underline;
-  text-underline-offset: .16em;
-}
 .filter-bar {
   gap: 8px;
   margin-bottom: 14px;
@@ -1201,15 +1166,6 @@ body:has(dialog[open]) {
   }
   .registry th {
     font-size: 9px;
-  }
-  .pretraining-task {
-    display: block;
-  }
-  .pretraining-label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
   }
   .claim-link {
     padding-block: 7px;

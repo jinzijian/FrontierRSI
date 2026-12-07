@@ -19,13 +19,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=1.0-sources" />
+    <link rel="stylesheet" href="./style.css?v=1.0-claims" />
     <script defer src="./site-config.js?v=frontierrsi-1.0"></script>
     <script defer src="./catalog-data.js?v=1.0-pretraining"></script>
     <script defer src="./cases.js"></script>
     <script defer src="./starter-code.js"></script>
     <script defer src="./page-diagram.js"></script>
-    <script defer src="./app.js?v=1.0-pretraining"></script>
+    <script defer src="./app.js?v=1.0-claims"></script>
     <script defer src="./organization-rail.js?v=1"></script>
   </head>
   <body id="top">
@@ -331,22 +331,6 @@
           verifiers, Docker environments and hardware runs. Three tasks have
           public CPU starters and measured examples. The other 31 are open proposals.
         </p>
-        <aside id="pretraining-task" class="pretraining-task" aria-labelledby="pretraining-title">
-          <div class="pretraining-label">
-            <span class="eyebrow">Pretraining</span>
-            <span class="status" id="pretraining-status">Proposed</span>
-          </div>
-          <div>
-            <h3><a id="pretraining-title" href="#case-N10" aria-haspopup="dialog">N10 · Balance full-matrix Muon updates across ranks</a></h3>
-            <p>Two GPUs can hold the same number of parameters yet take different
-              times to update them. Can an agent distribute the matrices so the
-              slowest rank finishes sooner while preserving every Muon update?</p>
-            <div class="pretraining-sources">
-              <a href="./sources.html#qwen3-8-next">Qwen3.8-Next §3.1</a>
-              <a href="./sources.html#microsoft-mai-base-2">Frontier Pre-training at Microsoft AI · Scaling Muon</a>
-            </div>
-          </div>
-        </aside>
         <div class="filter-bar">
           <label class="search-field"
             ><span class="lens" aria-hidden="true"></span

@@ -64,6 +64,15 @@
     <article><div class="con-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z" stroke="currentColor" stroke-width="1.6"/></svg></div><h3>提供云端硬件</h3><p>说明可用卡型、显存、本地盘与机时，为目标 profile 提供真机校准条件。</p><a class="con-link" data-issue="cloud">打开硬件表单</a></article>
   </div>
 </section>
+<section class="shell cloud-profiles" id="hardware" aria-labelledby="hardware-title">
+  <h2 id="hardware-title">首批征集的云环境</h2>
+  <p>以下是待实测的实例或部署条件。认领时请附卡型、驱动、存储映射和可提供的机时。</p>
+  <dl>
+    <div><dt><a href="#case-N01">N01</a> · 单卡训练</dt><dd>可用一张完整的 L4 做预实验，例如 EC2 G6。希望收到 0.5B 模型的完整训练步、梯度核对和峰值显存记录。 <a href="https://aws.amazon.com/ec2/instance-types/g6/">G6 实例规格</a></dd></div>
+    <div><dt><a href="#case-M3">M3</a> · 异构 GPU</dt><dd>需要各一张 A100、H100。EC2 P4d 与 P5 分别提供对应卡型。现有裁判需同机可见两种卡，另征集跨实例运行适配。 <a href="https://aws.amazon.com/ec2/instance-types/p4/">P4d 规格</a> · <a href="https://aws.amazon.com/ec2/instance-types/p5/">P5 规格</a></dd></div>
+    <div><dt><a href="#case-X2">X2</a> · GPU 与本地 NVMe</dt><dd>候选实例 g6.2xlarge 提供一张 L4 和 450 GB 本地实例存储。贡献者需验证挂载对应本地盘，记录 direct I/O、缓存限额和页等待时间。 <a href="https://aws.amazon.com/ec2/instance-types/g6/">G6 存储规格</a></dd></div>
+  </dl>
+</section>
 </main>
 <footer><div class="shell footer-inner"><a class="brand" href="#overview"><img alt="" width="28" height="28" src="./favicon.svg">FrontierLabBench</a><span>题源快照 <time datetime="2026-12-06">2026.12.06</time></span><a data-repo hidden>GitHub 仓库</a></div></footer>
 

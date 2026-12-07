@@ -1,7 +1,23 @@
 "use strict";
 
 const byId = (id) => document.getElementById(id);
-const tasks = window.FLB_CATALOG.tasks;
+const catalog = window.FLB_CATALOG;
+const tasks = catalog.tasks;
+if (catalog.version) {
+  document.title = `FrontierLabBench ${catalog.version} — RL infrastructure tasks for coding agents`;
+  for (const item of document.querySelectorAll("[data-edition]"))
+    item.textContent = catalog.version;
+}
+for (const [selector, date] of [
+  ["[data-snapshot]", catalog.snapshot],
+  ["[data-next-update]", catalog.next_update],
+]) {
+  if (date)
+    document.querySelectorAll(selector).forEach((time) => {
+      time.dateTime = date;
+      time.textContent = date;
+    });
+}
 const cases = window.FLB_CASES;
 const repo = window.FLB_REPO || "https://github.com/jinzijian/FrontierLabBench";
 const tabs = [...document.querySelectorAll("[data-example]")];
@@ -19,11 +35,6 @@ const statusName = {
   calibrated: "Calibrated",
   released: "Released",
 };
-const formLabels = {
-  verifier: "Verifier",
-  docker: "Docker environment",
-  cloud: "Cloud hardware",
-};
 const state = { example: "X2", view: "checks", page: 1 };
 const pageSize = 8;
 const detail = byId("detail");
@@ -37,14 +48,11 @@ function element(tag, className, content) {
   return node;
 }
 
-function issueURL(kind, id) {
-  const url = new URL(repo + "/issues/new");
-  url.searchParams.set("template", kind + ".yml");
-  if (id) {
-    url.searchParams.set("task", id);
-    url.searchParams.set("title", "[" + id + "] " + formLabels[kind]);
-  }
-  return url.href;
+function claimLink(task, className, text) {
+  const link = element("a", className, text);
+  link.href = task.claim_issue_url;
+  link.setAttribute("aria-label", "Claim " + task.id + " on GitHub");
+  return link;
 }
 
 function renderOutput() {
@@ -221,14 +229,14 @@ function renderRegistry() {
           statusName[t.maturity],
         ),
       );
-      const arrow = element("td", "", "↗");
-      arrow.setAttribute("aria-hidden", "true");
+      const claim = element("td", "claim-col");
+      claim.append(claimLink(t, "claim-link", "Claim ↗"));
       row.append(
         element("td", "", t.id),
         taskCell,
         element("td", "area-col", t.topics[0]),
         status,
-        arrow,
+        claim,
       );
       row.addEventListener("click", (event) => {
         if (event.target.closest("a")) return;
@@ -249,8 +257,7 @@ function renderRegistry() {
     : "0 tasks";
   byId("pagination").replaceChildren();
   if (pages > 1) {
-    for (let i = 1; i <= pages; i++)
-      byId("pagination").append(pageButton(i));
+    for (let i = 1; i <= pages; i++) byId("pagination").append(pageButton(i));
   }
 }
 
@@ -312,12 +319,17 @@ function renderDetails(task) {
   }
   body.append(subhead("Contribute to " + task.id));
   const actions = element("div", "detail-actions");
-  for (const kind of Object.keys(formLabels)) {
-    const link = element("a", "button secondary", formLabels[kind] + " ↗");
-    link.href = issueURL(kind, task.id);
-    actions.append(link);
-  }
-  body.append(actions);
+  actions.append(
+    claimLink(task, "button primary", "Claim " + task.id + " on GitHub ↗"),
+  );
+  body.append(
+    element(
+      "p",
+      "detail-text",
+      "Comment on this issue with the part you want to own. Confirm scope with a maintainer and link your pull request in the same thread.",
+    ),
+    actions,
+  );
 }
 
 function route() {
@@ -332,7 +344,9 @@ function route() {
     detail.close();
     if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
   }
-  const example = tabs.find(tab => location.hash === "#example-" + tab.dataset.example);
+  const example = tabs.find(
+    (tab) => location.hash === "#example-" + tab.dataset.example,
+  );
   if (example) {
     showExample(example.dataset.example);
     byId("examples").scrollIntoView({ block: "start" });
@@ -372,7 +386,7 @@ detail.addEventListener("click", (event) => {
     dismissDetails();
 });
 document.querySelectorAll("[data-form]").forEach((link) => {
-  link.href = issueURL(link.dataset.form);
+  link.href = repo + "/issues/new?template=" + link.dataset.form + ".yml";
 });
 document.querySelectorAll("[data-repo-path]").forEach((link) => {
   link.href = repo + link.dataset.repoPath;

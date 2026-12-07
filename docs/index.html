@@ -8,7 +8,9 @@
       name="description"
       content="34 RL infrastructure tasks for coding agents, grounded in technical reports. Explore public starters, inspect verifier results, and contribute a verifier, Docker image, or hardware run."
     />
-    <title>FrontierLabBench — RL infrastructure tasks for coding agents</title>
+    <title>
+      FrontierLabBench 1.0 — RL infrastructure tasks for coding agents
+    </title>
     <link rel="icon" href="./favicon.svg?v=english" type="image/svg+xml" />
     <link
       rel="preload"
@@ -17,13 +19,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=english" />
+    <link rel="stylesheet" href="./style.css?v=1.0-claims" />
     <script defer src="./site-config.js"></script>
-    <script defer src="./catalog-data.js?v=english"></script>
+    <script defer src="./catalog-data.js?v=1.0-claims"></script>
     <script defer src="./cases.js"></script>
     <script defer src="./starter-code.js"></script>
     <script defer src="./page-diagram.js"></script>
-    <script defer src="./app.js?v=english"></script>
+    <script defer src="./app.js?v=1.0-claims"></script>
   </head>
   <body id="top">
     <a class="skip" href="#catalog">Skip to task registry</a>
@@ -35,6 +37,7 @@
         >
         <nav aria-label="Main navigation">
           <a href="#examples">Examples</a><a href="#catalog">Task registry</a
+          ><a href="./sources.html">Sources</a
           ><a href="#contribute">Contribute</a>
           <a
             class="github-link"
@@ -50,16 +53,21 @@
         <div class="hero-text">
           <p class="eyebrow hero-kicker">
             <span class="live-dot" aria-hidden="true"></span> RL infrastructure
-            <span class="slash">/</span> Public preview
+            <span class="slash">/</span> Catalog
+            <time data-snapshot datetime="2026-12-06">2026-12-06</time>
           </p>
-          <h1 id="hero-title">FrontierLabBench</h1>
+          <h1 id="hero-title">
+            FrontierLabBench
+            <span class="edition-version" data-edition>1.0</span>
+          </h1>
           <p class="lede">
             Can a coding agent fix the systems behind RL training?
           </p>
           <p class="hero-summary">
-            34 engineering tasks drawn from 14 technical reports and system
-            notes. Agents submit patches. Independent verifiers check the work,
-            the outputs, and the resources each patch uses.
+            34 engineering tasks drawn from
+            <a href="./sources.html">14 primary sources across 13 labs</a>.
+            Agents submit patches. Independent verifiers check the work, the
+            outputs, and the resources each patch uses.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#catalog"
@@ -69,6 +77,10 @@
               <span class="prompt-icon" aria-hidden="true">›_</span></a
             >
           </div>
+          <p class="release-line">
+            Catalog updates on June 6 and December 6 · Next update
+            <time data-next-update datetime="2027-06-06">2027-06-06</time>.
+          </p>
         </div>
         <figure class="drawing">
           <canvas
@@ -199,9 +211,9 @@
           >
         </div>
         <p class="section-intro">
-          Three tasks have public CPU starters. The remaining 31 are open for
-          implementation. Select a task for its specification, source evidence,
-          and target hardware.
+          Three tasks have public CPU starters. The remaining 31 await
+          implementation. Select a title for the specification or claim a task
+          in its GitHub issue. GPU performance thresholds await calibration.
         </p>
         <div class="filter-bar">
           <label class="search-field"
@@ -236,7 +248,7 @@
                 <th scope="col">Engineering task</th>
                 <th scope="col" class="area-col">Research area</th>
                 <th scope="col">Status</th>
-                <th scope="col"><span class="sr-only">Open task</span></th>
+                <th scope="col" class="claim-col">Claim</th>
               </tr>
             </thead>
             <tbody id="rows"></tbody>
@@ -266,8 +278,15 @@
           >
         </div>
         <p class="section-intro">
-          Pick a task and open an issue with what you can test or supply. First
-          up for GPU calibration are N01, M3, and X2.
+          Open a task’s existing
+          <a
+            href="https://github.com/jinzijian/FrontierLabBench/issues?q=is%3Aissue+label%3Atask-claim"
+            >claim issue</a
+          >
+          and comment with the verifier, Docker environment, or hardware run you
+          can contribute. Coordinate scope with a maintainer, then link your
+          pull request in the thread. N01, M3, and X2 are ready for GPU
+          calibration.
         </p>
         <div class="tracks">
           <article>
@@ -344,7 +363,9 @@
         <a href="#top" class="wordmark"
           ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
           >FrontierLabBench</a
-        ><span>Catalog snapshot &nbsp;2026-12-06</span
+        ><span
+          >Catalog <span data-edition>1.0</span> &nbsp;/&nbsp;
+          <time data-snapshot datetime="2026-12-06">2026-12-06</time></span
         ><a href="#top">Back to top ↑</a>
       </div>
     </footer>

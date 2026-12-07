@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="The primary reports and supporting evidence behind FrontierLabBench 1.0, and the checks a task goes through before it can be scored.">
+  <title>Sources &amp; review — FrontierLabBench 1.0</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=1.0">
+  <link rel="stylesheet" href="./sources.css">
+</head>
+<body class="source-page" id="top">
+  <a class="skip" href="#reports">Skip to source index</a>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a href="./index.html" class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>FrontierLabBench</a>
+      <nav aria-label="Main navigation"><a href="./index.html#examples">Examples</a><a href="./index.html#catalog">Task registry</a><a href="./sources.html" aria-current="page">Sources</a><a href="./index.html#contribute">Contribute</a><a class="github-link" href="https://github.com/jinzijian/FrontierLabBench">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="sources-hero">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Catalog 1.0 &nbsp;/&nbsp; Research methods</p>
+      <h1>Sources &amp; review</h1>
+      <p class="source-lede">Where do the 34 tasks come from, and what does it take for one to count?</p>
+      <p class="source-intro">We traced the tasks to 14 primary publications from 13 labs. Ten are model technical reports. The others are Ai2’s Olmicro research paper, Microsoft AI’s Rocket and MiniMax’s Forge V2 engineering notes, and Thinking Machines Lab’s Inkling 2 Small release article. Six supporting records preserve earlier versions and companion evidence.</p>
+      <div class="source-jumps"><a class="button primary" href="#reports">Source index ↓</a><a class="button secondary" href="#review">Review criteria ↓</a><a class="source-dataset" href="./sources.json">Source data (JSON) ↗</a></div>
+    </header>
+    <section aria-label="From evidence to evaluation" class="method-figures">
+      <figure>
+        <a href="./figures/evidence-x3.svg" aria-label="Open full-size figure showing the two sources behind X3"><img src="./figures/evidence-x3.svg" alt="MiniMax M4 figure 22 and Forge V2 figure 2 describe the same prefill and decode scheduling decision. Both support task X3."></a>
+        <figcaption><strong>Two publications, one task.</strong> MiniMax M4 figure 22 and Forge V2 figure 2 describe the same scheduling decision. X3 exposes tool starts and queue state to the scheduler. The judge supplies the actual return times. <a href="./index.html#case-X3">Read X3 ↗</a></figcaption>
+      </figure>
+      <figure>
+        <a href="./figures/review-path.svg" aria-label="Open full-size figure of the task review process"><img src="./figures/review-path.svg" alt="Verify the source, check for duplicate mechanisms, profile a reduced workload, replay a patch, calibrate on target hardware, and freeze the release."></a>
+        <figcaption><strong>From a report to a scored patch.</strong> A task can enter the catalog once its source and specification are documented. Scoring opens after independent replay, hardware calibration, and a versioned release. <a href="#review">Inspect the checks ↓</a></figcaption>
+      </figure>
+    </section>
+    <section id="reports" class="source-section" aria-labelledby="reports-title">
+      <div class="section-head"><h2 id="reports-title">Primary publications <small>14</small></h2><span class="meta-note">Jun 06 — Dec 06, 2026</span></div>
+      <p class="section-intro">Expand a publication to see the reading copy, date evidence, and the passage behind each task. For arXiv, the date records the first submission unless an earlier public report is documented.</p>
+      <div class="source-head" aria-hidden="true"><span>Lab</span><span>Publication</span><span>Public date</span></div>
+      <div class="source-list" id="primary-list"><details class="source-row" id="olmicro">
+      <summary><span class="source-lab">Ai2</span>
+        <span class="source-name">Olmicro: Scaling Down to Accelerate the Science of Language Models<small>Research paper</small></span>
+        <time datetime="2026-11-30">2026-11-30</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://allenai.org/papers/olmicro">Read publication ↗</a>
+          <p>Reading copy · Ai2 PDF as served 2026-12-06</p>
+          <p>Introducing Olmicro, the official dated launch article, links the paper. <a href="https://allenai.org/blog/olmicro">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N13">N13</a><span>Appendix H p.53, FLA autotuning on variable-length packs and eight-pack single-GPU run.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="qwen3-8-next">
+      <summary><span class="source-lab">Alibaba Qwen</span>
+        <span class="source-name">On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability<small>Model technical report</small></span>
+        <time datetime="2026-08-31">2026-08-31</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2608.30320v1">Read publication ↗</a>
+          <p>Reading copy · arXiv:2608.30320v1</p>
+          <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2608.30320">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N09">N09</a><span>§2.3, n-gram embeddings and input-conditioned lookup.</span></li><li><a class="spec-id" href="./index.html#case-N10">N10</a><span>§3.1 Optimizer, Implementation paragraph on equal-element sharding and load balance.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="deepseek-v4-1-flash">
+      <summary><span class="source-lab">DeepSeek</span>
+        <span class="source-name">DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression<small>Model technical report</small></span>
+        <time datetime="2026-09-10">2026-09-10</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2609.19969v1">Read publication ↗</a>
+          <p>Reading copy · arXiv:2609.19969v1 · Revised 2026-09-17</p>
+          <p>Official dated announcement links the report repository. Earliest PDF upload at 05:33:07 UTC on 09-10, arXiv deposit on 09-17. <a href="https://deepseek.com/en/news/deepseek-v4-1-flash/">Date evidence ↗</a></p>
+<p>The model repository already contained the PDF on September 10. The section citations follow the September 17 arXiv version.</p>
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N07">N07</a><span>§§3.2.1–2, Encoder SWA Bounded Replay; approximate state recovery.</span></li><li><a class="spec-id" href="./index.html#case-N08">N08</a><span>§5.2.4, dynamic reconfiguration and coexisting in-flight configurations.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="ling-ring-2-6">
+      <summary><span class="source-lab">InclusionAI</span>
+        <span class="source-name">Ling and Ring 2.6 Technical Report: Efficient and Instant Agentic Intelligence at Trillion-Parameter Scale<small>Model technical report</small></span>
+        <time datetime="2026-06-13">2026-06-13</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2606.15079v1">Read publication ↗</a>
+          <p>Reading copy · arXiv:2606.15079v1</p>
+          <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2606.15079">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N11">N11</a><span>§4.1.1 fig. 10, context parallel lightning attention; §4.1.2 varlen kernel fusion.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="longcat-deepresearch">
+      <summary><span class="source-lab">Meituan</span>
+        <span class="source-name">LongCat-DeepResearch Technical Report<small>Model technical report</small></span>
+        <time datetime="2026-09-28">2026-09-28</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2609.36071v1">Read publication ↗</a>
+          <p>Reading copy · arXiv:2609.36071v1</p>
+          <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2609.36071">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N12">N12</a><span>§§3.1–2 Research Harness / Research Data Construction, figs. 2–3; partial and failed trajectories.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="microsoft-rocket">
+      <summary><span class="source-lab">Microsoft AI</span>
+        <span class="source-name">RL infrastructure at Microsoft AI<small>Engineering note</small></span>
+        <time datetime="2026-11-23">2026-11-23</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/">Read publication ↗</a>
+          <p>Reading copy · 2026-11-23 article and companion PDF</p>
+          <p>Date displayed on the official engineering article. <a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-M3">M3</a><span>Numerical precision and Numerical parity, figs. 5–6.</span></li><li><a class="spec-id" href="./index.html#case-M4">M4</a><span>Asynchronous GRPO, figs. 3–4, dispatch to learner with group-tail stragglers.</span></li><li><a class="spec-id" href="./index.html#case-M5">M5</a><span>Weight-transfer paragraph following fig. 4 (two-stage transfer).</span></li><li><a class="spec-id" href="./index.html#case-M6">M6</a><span>Long-running jobs, Fault tolerance (component recovery).</span></li><li><a class="spec-id" href="./index.html#case-M7">M7</a><span>Numerical precision, fig. 5: weights and KV storage formats for MAI Base 2.</span></li><li><a class="spec-id" href="./index.html#case-M8">M8</a><span>Compute resource elasticity and Runtime elasticity, fig. 7.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="minimax-m4">
+      <summary><span class="source-lab">MiniMax</span>
+        <span class="source-name">MiniMax-M4: Scaling Model Intelligence Under Compute Constraints<small>Model technical report</small></span>
+        <time datetime="2026-12-03">2026-12-03</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf">Read publication ↗</a>
+          <p>Reading copy · 8ec83a291b93a335f62850d78fb46895af75c4b7 · Revised 2026-12-03</p>
+          <p>Earliest commit adding this PDF, 14:37:30 UTC; next revision committed 15:24:58 UTC on the same date. <a href="https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee">Date evidence ↗</a></p>
+<p>The report was first committed on December 3. The reading copy is the later PDF revision from the same day.</p>
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-X1">X1</a><span>§2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput).</span></li><li><a class="spec-id" href="./index.html#case-X2">X2</a><span>§3.3.2 MFlashKV, pp.21–22, fig. 11 timeline.</span></li><li><a class="spec-id" href="./index.html#case-X3">X3</a><span>§6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch.</span></li><li><a class="spec-id" href="./index.html#case-X5">X5</a><span>§6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine.</span></li><li><a class="spec-id" href="./index.html#case-X6">X6</a><span>§6.4.1 pp.48–49, figs. 23–24.</span></li><li><a class="spec-id" href="./index.html#case-X7">X7</a><span>§6.4.2 p.50, fig. 25.</span></li><li><a class="spec-id" href="./index.html#case-X8">X8</a><span>§6.4.2 p.51, fig. 26.</span></li><li><a class="spec-id" href="./index.html#case-X9">X9</a><span>§6.4.2 pp.52–53, Shared Vision Encoder.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="minimax-forge-v2">
+      <summary><span class="source-lab">MiniMax</span>
+        <span class="source-name">Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4<small>Engineering note</small></span>
+        <time datetime="2026-12-04">2026-12-04</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://www.minimax.io/blog/forge-v2">Read publication ↗</a>
+          <p>Reading copy · 2026-12-04 HTML</p>
+          <p>Official article dateline. <a href="https://www.minimax.io/blog/forge-v2">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-M3">M3</a><span>Training and Inference Systems, Bitwise Alignment paragraphs.</span></li><li><a class="spec-id" href="./index.html#case-M6">M6</a><span>Fault Tolerance and Stability, failure handling and standby capacity.</span></li><li><a class="spec-id" href="./index.html#case-X3">X3</a><span>Predictive Rollout Scheduling, fig. 2.</span></li><li><a class="spec-id" href="./index.html#case-X5">X5</a><span>Fig. 3, Fast MegaEngine and semi-async iteration timeline.</span></li><li><a class="spec-id" href="./index.html#case-X6">X6</a><span>On-demand expert hot-switching, fig. 5.</span></li><li><a class="spec-id" href="./index.html#case-X7">X7</a><span>Tree-MSA, fig. 6, comparison with V1 prefix merging.</span></li><li><a class="spec-id" href="./index.html#case-X8">X8</a><span>Rollout-Driven EPLB, fig. 7.</span></li><li><a class="spec-id" href="./index.html#case-X9">X9</a><span>Shared Vision Encoder, reuse across rollout and trainer.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="mistral-large-4">
+      <summary><span class="source-lab">Mistral AI</span>
+        <span class="source-name">Mistral Large 4<small>Model technical report</small></span>
+        <time datetime="2026-11-02">2026-11-02</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf">Read publication ↗</a>
+          <p>Reading copy · af26e7869af601441d5cdf75a1272469ddc3d059 · Revised 2026-11-02</p>
+          <p>First report commit at 15:50:36 UTC; revised PDF at 18:30:59 UTC. Initial model repository release was 10-29. <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d">Date evidence ↗</a></p>
+<p>The model repository release was October 29. The report was first committed and then revised on November 2.</p>
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N01">N01</a><span>§4.4.2 pp.14–15, the retokenization example on p.15.</span></li><li><a class="spec-id" href="./index.html#case-N02">N02</a><span>§4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="kimi-k3">
+      <summary><span class="source-lab">Moonshot AI</span>
+        <span class="source-name">Kimi K3: Open Frontier Intelligence<small>Model technical report</small></span>
+        <time datetime="2026-07-27">2026-07-27</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2607.24653v2">Read publication ↗</a>
+          <p>Reading copy · arXiv:2607.24653v2 · Revised 2026-08-07</p>
+          <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2607.24653">Date evidence ↗</a></p>
+<p>The first arXiv submission was July 27. The task locators follow the August 7 revision.</p>
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N05">N05</a><span>§5.3.1, Gradient-buffer reuse for non-policy model forwarding.</span></li><li><a class="spec-id" href="./index.html#case-N06">N06</a><span>§5.4.2 speculative verification: state after the last accepted token.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="nemotron-3-5">
+      <summary><span class="source-lab">NVIDIA</span>
+        <span class="source-name">Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI<small>Model technical report</small></span>
+        <time datetime="2026-10-14">2026-10-14</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf">Read publication ↗</a>
+          <p>Reading copy · PDF cover 2026-10-27 · Revised 2026-10-27</p>
+          <p>Official project page dateline and link to report. The fetched PDF has a later cover date; the earlier PDF bytes have not been established. <a href="https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/">Date evidence ↗</a></p>
+<p>The October 14 project page linked a report. The examined PDF is dated October 27. The bytes of the earlier copy are unconfirmed.</p>
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N06">N06</a><span>§5.4 pp.47–48, table 24 on p.48, ReplaySSM off/on.</span></li><li><a class="spec-id" href="./index.html#case-N14">N14</a><span>§5.3 p.46, hybrid cache checkpoints and missing final intermediate hidden state for the drafter.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="reflection-beam">
+      <summary><span class="source-lab">Reflection AI</span>
+        <span class="source-name">Beam Model Technical Report<small>Model technical report</small></span>
+        <time datetime="2026-11-19">2026-11-19</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2611.26358v1">Read publication ↗</a>
+          <p>Reading copy · arXiv:2611.26358v1</p>
+          <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2611.26358">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-M5">M5</a><span>§4.4 Training Service, Weight Distribution.</span></li><li><a class="spec-id" href="./index.html#case-M6">M6</a><span>§4.4 Training Service, Checkpointing and Recovery; §§6.7.4–5.</span></li><li><a class="spec-id" href="./index.html#case-R2">R2</a><span>§4.4 Training Service, Batch Preparation and Packing, fig. 34; §4.4.2 long trajectories.</span></li><li><a class="spec-id" href="./index.html#case-R3">R3</a><span>§4.4 Training Service, Sampling Consistency and Memory Efficiency; §4.4.2 trajectory lengths.</span></li><li><a class="spec-id" href="./index.html#case-R4">R4</a><span>§6.7.3 Asynchronous Checkpointing; §4.4 Training Service, Checkpointing and Recovery.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="inkling-2-small">
+      <summary><span class="source-lab">Thinking Machines Lab</span>
+        <span class="source-name">Introducing Inkling 2 Small<small>Model release article</small></span>
+        <time datetime="2026-11-05">2026-11-05</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://thinkingmachines.ai/news/inkling-2-small/">Read publication ↗</a>
+          <p>Reading copy · 2026-11-05 article with 11-12 weights update</p>
+          <p>Article dateline and separate 11-12 weights availability update. <a href="https://thinkingmachines.ai/news/inkling-2-small/">Date evidence ↗</a></p>
+<p>The November 5 article describes the RL and sampling systems. The weights update is dated November 12.</p>
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-M3">M3</a><span>Training Inkling 2 Small, RL systems paragraph on NVFP4 training/sampling.</span></li><li><a class="spec-id" href="./index.html#case-M4">M4</a><span>Training Inkling 2 Small, asynchronous RL and rollout-duration quantiles.</span></li><li><a class="spec-id" href="./index.html#case-M5">M5</a><span>Training Inkling 2 Small, GPUDirectRDMA and parallelism-invariant checksum.</span></li><li><a class="spec-id" href="./index.html#case-T1">T1</a><span>Training Inkling 2 Small, low-precision expert layers.</span></li><li><a class="spec-id" href="./index.html#case-T3">T3</a><span>Training Inkling 2 Small, sticky routing and DRAM KV-cache offloading.</span></li><li><a class="spec-id" href="./index.html#case-T4">T4</a><span>Training Inkling 2 Small, RL sampling paragraph specifying graph execution of prefill, draft and verify.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="mimo-v2-6">
+      <summary><span class="source-lab">Xiaomi</span>
+        <span class="source-name">MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement<small>Model technical report</small></span>
+        <time datetime="2026-10-08">2026-10-08</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2610.11959v1">Read publication ↗</a>
+          <p>Reading copy · arXiv:2610.11959v1</p>
+          <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2610.11959">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N03">N03</a><span>§6.2, payload volume, driver memory and Multi-Modal Data.</span></li><li><a class="spec-id" href="./index.html#case-N04">N04</a><span>§6.3 Sample Mixer, figs. 15–16. Fig. 16 is a six-source trace simulation.</span></li></ul>
+      </div>
+    </details></div>
+      <details class="supporting-index" id="supporting">
+        <summary>Supporting records <span>6</span></summary>
+        <p class="section-intro">Three earlier report versions, two companion publications, and an edited partner-day talk transcript. The transcript gives context for X5. Its engineering evidence comes from the M4 report and Forge V2 figure 3.</p>
+        <div class="source-list" id="supporting-list"><details class="source-row" id="microsoft-mai-base-2">
+      <summary><span class="source-lab">Microsoft AI</span>
+        <span class="source-name">Frontier Pre-training at Microsoft AI<small>Companion engineering note</small></span>
+        <time datetime="2026-10-15">2026-10-15</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/">Read publication ↗</a>
+          <p>Reading copy · 2026-10-15 article and companion PDF</p>
+          <p>Official article dateline. <a href="https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N10">N10</a><span>Scaling Muon, full-matrix Newton–Schulz and all-to-all resharding.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="minimax-m4-initial">
+      <summary><span class="source-lab">MiniMax</span>
+        <span class="source-name">MiniMax-M4: Scaling Model Intelligence Under Compute Constraints<small>Earlier report version</small></span>
+        <time datetime="2026-12-03">2026-12-03</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf">Read publication ↗</a>
+          <p>Reading copy · 834ee3a9b3e95d3412c7429e762e7474cf3809ee · Revised 2026-12-03</p>
+          <p>Earliest commit adding this PDF, 14:37:30 UTC; next revision committed 15:24:58 UTC on the same date. <a href="https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-X1">X1</a><span>Initial PDF version; §2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput).</span></li><li><a class="spec-id" href="./index.html#case-X2">X2</a><span>Initial PDF version; §3.3.2 MFlashKV, pp.21–22, fig. 11 timeline.</span></li><li><a class="spec-id" href="./index.html#case-X3">X3</a><span>Initial PDF version; §6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch.</span></li><li><a class="spec-id" href="./index.html#case-X5">X5</a><span>Initial PDF version; §6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine.</span></li><li><a class="spec-id" href="./index.html#case-X6">X6</a><span>Initial PDF version; §6.4.1 pp.48–49, figs. 23–24.</span></li><li><a class="spec-id" href="./index.html#case-X7">X7</a><span>Initial PDF version; §6.4.2 p.50, fig. 25.</span></li><li><a class="spec-id" href="./index.html#case-X8">X8</a><span>Initial PDF version; §6.4.2 p.51, fig. 26.</span></li><li><a class="spec-id" href="./index.html#case-X9">X9</a><span>Initial PDF version; §6.4.2 pp.52–53, Shared Vision Encoder.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="minimax-partner-day">
+      <summary><span class="source-lab">MiniMax</span>
+        <span class="source-name">MiniMax Partner Day 2026: Junjie Yan’s keynote (edited transcript)<small>Edited talk transcript</small></span>
+        <time datetime="2026-12-06">2026-12-06</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://m.sohu.com/a/1111065513_553580">Read publication ↗</a>
+          <p>Reading copy · 2026-12-06 transcript</p>
+          <p>Transcript publisher metadata and dated speech. The transcript is an edited account. <a href="https://m.sohu.com/a/1111065513_553580">Date evidence ↗</a></p>
+<p>X5 takes its engineering evidence from Forge Fig. 3. The English product name behind the phonetic term in this edited Chinese transcript remains unconfirmed.</p>
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-X5">X5</a><span>Passage on moving slow trajectories to a faster inference lane. The transcript’s phonetic term has not been identified with an English product name.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="mistral-large-4-initial">
+      <summary><span class="source-lab">Mistral AI</span>
+        <span class="source-name">Mistral Large 4<small>Earlier report version</small></span>
+        <time datetime="2026-11-02">2026-11-02</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf">Read publication ↗</a>
+          <p>Reading copy · eb92e221eb3ca49a6e722f58aebcf10d346be70d · Revised 2026-11-02</p>
+          <p>First report commit at 15:50:36 UTC; revised PDF at 18:30:59 UTC. Initial model repository release was 10-29. <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N01">N01</a><span>First published PDF; §4.4.2 pp.14–15, the retokenization example on p.15.</span></li><li><a class="spec-id" href="./index.html#case-N02">N02</a><span>First published PDF; §4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="kimi-k3-v1">
+      <summary><span class="source-lab">Moonshot AI</span>
+        <span class="source-name">Kimi K3: Open Frontier Intelligence<small>Earlier report version</small></span>
+        <time datetime="2026-07-27">2026-07-27</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2607.24653v1">Read publication ↗</a>
+          <p>Reading copy · arXiv:2607.24653v1</p>
+          <p>arXiv submission history, v1 submission (public bibliographic date). <a href="https://arxiv.org/abs/2607.24653">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N05">N05</a><span>Prior version, §5.3.1, Gradient-buffer reuse for non-policy model forwarding. The task follows v2.</span></li><li><a class="spec-id" href="./index.html#case-N06">N06</a><span>Prior version, §5.4.2 speculative verification: state after the last accepted token. The task follows v2.</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="inkling-low-precision">
+      <summary><span class="source-lab">Thinking Machines Lab</span>
+        <span class="source-name">End-to-End 4-Bit Training<small>Companion experiment</small></span>
+        <time datetime="2026-11-13">2026-11-13</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">Read publication ↗</a>
+          <p>Reading copy · 2026-11-13 HTML</p>
+          <p>Author byline and date on experiment article. <a href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">Date evidence ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-T1">T1</a><span>Quantized communications, fig. 5: combine data movement and MoE layer time.</span></li></ul>
+      </div>
+    </details></div>
+      </details>
+    </section>
+    <section id="review" class="source-section review-section" aria-labelledby="review-title">
+      <div class="section-head"><h2 id="review-title">What reviewers check</h2></div>
+      <p class="section-intro">The report supplies the research problem. The benchmark defines the inputs, resource budget, independent verifier, and conditions for a reproducible score.</p>
+      <ol class="review-checks">
+        <li><h3>Verify the source</h3><p>Record the authors, publication date and its evidence, reading revision, and exact section, figure, or page. For Mistral Large 4, the API preview and model release preceded the report’s first upload on November 2. <a href="#mistral-large-4">Source record ↗</a></p></li>
+        <li><h3>Identify the mechanism</h3><p>Compare the bottleneck, the signals visible at decision time, and the work that must finish. Reuse a task ID when those match. Forge figure 2 supports X3’s worker-role decision. Figure 3 supports X5’s distinct decision to move a slow trajectory to a faster lane. <a href="#minimax-forge-v2">Source record ↗</a></p></li>
+        <li><h3>Reproduce the bottleneck</h3><p>Reduce the model or device count, profile the workload, and test whether it still stresses the intended resource. X2 needs more KV data than the two cache tiers can hold. Compare it with ample cache and with a workload that leaves no time to overlap reads. <a href="./index.html#case-X2">X2 specification ↗</a></p></li>
+        <li><h3>Challenge the verifier</h3><p>Apply a patch to a clean starter and replay fixed work against an independent reference. Test a strong correct implementation and a plausible shortcut. N01’s shortcut reproduces the text but retains only 14 of 15 sampled actions. Its gradient fails the reference check. <a href="./evidence/N01.json">CPU run record ↗</a></p></li>
+        <li><h3>Calibrate on target hardware</h3><p>Separate the public, calibration, and final workloads. Interleave runs at least three times by default, check transfer and negative controls, and repeat when noise obscures the result. M3 needs an A100 and an H100, the same weights, and comparisons in both directions. <a href="./index.html#case-M3">M3 specification ↗</a></p></li>
+        <li><h3>Freeze the scoring contract</h3><p>Pin the starter, dependencies, weights, workload, judge, budgets, and thresholds. Record seeds, hardware, raw timings and failure reasons. Stop the clock after the final valid work and outstanding transfers complete. A leaderboard result needs a released task and a measured run on its specified profile.</p></li>
+      </ol>
+      <aside class="scope-note"><strong>Where 1.0 stands</strong><p>31 tasks are catalogued proposals. N01, M3, and X2 have executable public CPU starters. All three still need target-hardware calibration. The catalog version identifies the source snapshot and task specifications.</p></aside>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>FrontierLabBench</a><span>Catalog 1.0 &nbsp;/&nbsp; 2026-12-06</span><a href="#top">Back to top ↑</a></div></footer>
+  <script src="./source-links.js"></script>
+</body>
+</html>

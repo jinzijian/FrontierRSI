@@ -1,0 +1,907 @@
+{
+  "edition": "1.0",
+  "snapshot": "2026-12-06",
+  "primary": [
+    {
+      "id": "olmicro",
+      "lab": "Ai2",
+      "title": "Olmicro: Scaling Down to Accelerate the Science of Language Models",
+      "authors": [
+        "Yashas Samaga",
+        "Saumya Malik",
+        "Malia Morgan",
+        "Jacob Morrison",
+        "Tyler Murray",
+        "Michael Noukhovitch",
+        "Jackson Petty",
+        "Noah A. Smith",
+        "William Merrill"
+      ],
+      "kind": "Research paper",
+      "date": "2026-11-30",
+      "date_basis": "Introducing Olmicro, the official dated launch article, links the paper.",
+      "date_evidence": "https://allenai.org/blog/olmicro",
+      "revision_date": null,
+      "version": "Ai2 PDF as served 2026-12-06",
+      "url": "https://allenai.org/papers/olmicro",
+      "locator": "Appendix H p.53, cold FLA configuration autotuning, eight-pack single-GPU comparison.",
+      "task_ids": [
+        "N13"
+      ],
+      "evidence": [
+        {
+          "task": "N13",
+          "title": "Reduce autotuning cold starts for variable-length training",
+          "locator": "Appendix H p.53, FLA autotuning on variable-length packs and eight-pack single-GPU run."
+        }
+      ],
+      "related_sources": [],
+      "artifact_url": "https://allenai.org/papers/olmicro",
+      "artifact_sha256": "b474778f2b12cda56c949125d07453709138028b95c58905bd7dcc3d02289ef0",
+      "artifact_format": "pdf"
+    },
+    {
+      "id": "qwen3-8-next",
+      "lab": "Alibaba Qwen",
+      "title": "On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability",
+      "authors": [
+        "Zihan Qiu, Zekun Wang, Xiao Li et al. (Qwen Team)"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-08-31",
+      "date_basis": "arXiv submission history, v1 submission (public bibliographic date).",
+      "date_evidence": "https://arxiv.org/abs/2608.30320",
+      "revision_date": null,
+      "version": "arXiv:2608.30320v1",
+      "url": "https://arxiv.org/html/2608.30320v1",
+      "locator": "§2.3 n-gram embeddings; §3.1 Optimizer, Implementation.",
+      "task_ids": [
+        "N09",
+        "N10"
+      ],
+      "evidence": [
+        {
+          "task": "N09",
+          "title": "Fetch n-gram embedding rows from host memory",
+          "locator": "§2.3, n-gram embeddings and input-conditioned lookup."
+        },
+        {
+          "task": "N10",
+          "title": "Balance full-matrix Muon updates across ranks",
+          "locator": "§3.1 Optimizer, Implementation paragraph on equal-element sharding and load balance."
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2608.30320v1"
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "lab": "DeepSeek",
+      "title": "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression",
+      "authors": [
+        "DeepSeek-AI"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-09-10",
+      "date_basis": "Official dated announcement links the report repository. Earliest PDF upload at 05:33:07 UTC on 09-10, arXiv deposit on 09-17.",
+      "date_evidence": "https://deepseek.com/en/news/deepseek-v4-1-flash/",
+      "revision_date": "2026-09-17",
+      "version": "arXiv:2609.19969v1",
+      "url": "https://arxiv.org/html/2609.19969v1",
+      "locator": "§§3.2.1–2, SWA Bounded Replay; §5.2.4 Large-Scale On-Policy Distillation.",
+      "task_ids": [
+        "N07",
+        "N08"
+      ],
+      "evidence": [
+        {
+          "task": "N07",
+          "title": "Restore missing local KV with bounded replay",
+          "locator": "§§3.2.1–2, Encoder SWA Bounded Replay; approximate state recovery."
+        },
+        {
+          "task": "N08",
+          "title": "Switch distillation recipes with requests in flight",
+          "locator": "§5.2.4, dynamic reconfiguration and coexisting in-flight configurations."
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2609.19969v1",
+      "first_report_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/97fcff464d0daf011178cd857397845aaf5f88fb/DeepSeek_V41_Tech_Report.pdf",
+      "model_release_date": "2026-09-10",
+      "arxiv_v1_date": "2026-09-17",
+      "note": "The model repository already contained the PDF on September 10. The section citations follow the September 17 arXiv version."
+    },
+    {
+      "id": "ling-ring-2-6",
+      "lab": "InclusionAI",
+      "title": "Ling and Ring 2.6 Technical Report: Efficient and Instant Agentic Intelligence at Trillion-Parameter Scale",
+      "authors": [
+        "Ling Team (Inclusion AI)"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-06-13",
+      "date_basis": "arXiv submission history, v1 submission (public bibliographic date).",
+      "date_evidence": "https://arxiv.org/abs/2606.15079",
+      "revision_date": null,
+      "version": "arXiv:2606.15079v1",
+      "url": "https://arxiv.org/html/2606.15079v1",
+      "locator": "§4.1.1 Context Parallel For Lightning Attention, figure 10; §4.1.2 Kernel Fusion for Varlen Sequences.",
+      "task_ids": [
+        "N11"
+      ],
+      "evidence": [
+        {
+          "task": "N11",
+          "title": "Pass recurrent attention state across sequence shards",
+          "locator": "§4.1.1 fig. 10, context parallel lightning attention; §4.1.2 varlen kernel fusion."
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2606.15079v1"
+    },
+    {
+      "id": "longcat-deepresearch",
+      "lab": "Meituan",
+      "title": "LongCat-DeepResearch Technical Report",
+      "authors": [
+        "Meituan LongCat Team"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-09-28",
+      "date_basis": "arXiv submission history, v1 submission (public bibliographic date).",
+      "date_evidence": "https://arxiv.org/abs/2609.36071",
+      "revision_date": null,
+      "version": "arXiv:2609.36071v1",
+      "url": "https://arxiv.org/html/2609.36071v1",
+      "locator": "§§3.1–2 Research Harness and Research Data Construction, figures 2–3.",
+      "task_ids": [
+        "N12"
+      ],
+      "evidence": [
+        {
+          "task": "N12",
+          "title": "Rebuild branch-visible training samples from tool logs",
+          "locator": "§§3.1–2 Research Harness / Research Data Construction, figs. 2–3; partial and failed trajectories."
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2609.36071v1"
+    },
+    {
+      "id": "microsoft-rocket",
+      "lab": "Microsoft AI",
+      "title": "RL infrastructure at Microsoft AI",
+      "authors": [
+        "Microsoft AI"
+      ],
+      "kind": "Engineering note",
+      "date": "2026-11-23",
+      "date_basis": "Date displayed on the official engineering article.",
+      "date_evidence": "https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/",
+      "revision_date": null,
+      "version": "2026-11-23 article and companion PDF",
+      "url": "https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/",
+      "locator": "Figures 3–7; policy weight transfer; Fault tolerance; Elasticity.",
+      "task_ids": [
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
+      "evidence": [
+        {
+          "task": "M3",
+          "title": "Match learner and decoder log probabilities across GPUs",
+          "locator": "Numerical precision and Numerical parity, figs. 5–6."
+        },
+        {
+          "task": "M4",
+          "title": "Keep asynchronous GRPO groups fresh",
+          "locator": "Asynchronous GRPO, figs. 3–4, dispatch to learner with group-tail stragglers."
+        },
+        {
+          "task": "M5",
+          "title": "Publish complete weights across sharding layouts",
+          "locator": "Weight-transfer paragraph following fig. 4 (two-stage transfer)."
+        },
+        {
+          "task": "M6",
+          "title": "Recover RL services without duplicating training",
+          "locator": "Long-running jobs, Fault tolerance (component recovery)."
+        },
+        {
+          "task": "M7",
+          "title": "Fit longer contexts with lower-precision KV storage",
+          "locator": "Numerical precision, fig. 5: weights and KV storage formats for MAI Base 2."
+        },
+        {
+          "task": "M8",
+          "title": "Resize a running RL job at safe boundaries",
+          "locator": "Compute resource elasticity and Runtime elasticity, fig. 7."
+        }
+      ],
+      "related_sources": [],
+      "artifact_url": "https://microsoft.ai/pdf/RL-Infrastructure-at-Microsoft-AI.pdf",
+      "artifact_sha256": "4d0991344677190711c3e37a85dd0ecf87336624113430483d1149c2b8aa7f0f",
+      "artifact_format": "pdf"
+    },
+    {
+      "id": "minimax-m4",
+      "lab": "MiniMax",
+      "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "authors": [
+        "MiniMax"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-12-03",
+      "date_basis": "Earliest commit adding this PDF, 14:37:30 UTC; next revision committed 15:24:58 UTC on the same date.",
+      "date_evidence": "https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee",
+      "revision_date": "2026-12-03",
+      "version": "8ec83a291b93a335f62850d78fb46895af75c4b7",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
+      "locator": "§§2.1, 3.1, 3.3.2, 6.4.1–2; figures 6, 11, 22–26.",
+      "task_ids": [
+        "X1",
+        "X2",
+        "X3",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9"
+      ],
+      "evidence": [
+        {
+          "task": "X1",
+          "title": "Select useful history blocks during long-context decoding",
+          "locator": "§2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput)."
+        },
+        {
+          "task": "X2",
+          "title": "Bring the right KV pages back from SSD in time",
+          "locator": "§3.3.2 MFlashKV, pp.21–22, fig. 11 timeline."
+        },
+        {
+          "task": "X3",
+          "title": "Schedule prefill and decode around tool returns",
+          "locator": "§6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch."
+        },
+        {
+          "task": "X5",
+          "title": "Route straggling rollout groups to a fast decoder",
+          "locator": "§6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine."
+        },
+        {
+          "task": "X6",
+          "title": "Score with eight teachers in two resident slots",
+          "locator": "§6.4.1 pp.48–49, figs. 23–24."
+        },
+        {
+          "task": "X7",
+          "title": "Share prefixes across branching training trajectories",
+          "locator": "§6.4.2 p.50, fig. 25."
+        },
+        {
+          "task": "X8",
+          "title": "Place MoE experts using rollout routing records",
+          "locator": "§6.4.2 p.51, fig. 26."
+        },
+        {
+          "task": "X9",
+          "title": "Reuse visual features between rollout and training",
+          "locator": "§6.4.2 pp.52–53, Shared Vision Encoder."
+        }
+      ],
+      "related_sources": [
+        "minimax-m4-initial",
+        "minimax-forge-v2",
+        "minimax-partner-day"
+      ],
+      "artifact_url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
+      "artifact_sha256": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
+      "artifact_format": "pdf",
+      "model_release_date": "2026-12-03",
+      "model_release_url": "https://x.com/MiniMax_AI/status/2128508504067436763",
+      "immutable_url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
+      "note": "The report was first committed on December 3. The reading copy is the later PDF revision from the same day."
+    },
+    {
+      "id": "minimax-forge-v2",
+      "lab": "MiniMax",
+      "title": "Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4",
+      "authors": [
+        "MiniMax"
+      ],
+      "kind": "Engineering note",
+      "date": "2026-12-04",
+      "date_basis": "Official article dateline.",
+      "date_evidence": "https://www.minimax.io/blog/forge-v2",
+      "revision_date": null,
+      "version": "2026-12-04 HTML",
+      "url": "https://www.minimax.io/blog/forge-v2",
+      "locator": "Figures 2, 3, 5, 6, 7; training–inference alignment; Shared Vision Encoder; Fault Tolerance and Stability.",
+      "task_ids": [
+        "M3",
+        "M6",
+        "X3",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9"
+      ],
+      "evidence": [
+        {
+          "task": "M3",
+          "title": "Match learner and decoder log probabilities across GPUs",
+          "locator": "Training and Inference Systems, Bitwise Alignment paragraphs."
+        },
+        {
+          "task": "M6",
+          "title": "Recover RL services without duplicating training",
+          "locator": "Fault Tolerance and Stability, failure handling and standby capacity."
+        },
+        {
+          "task": "X3",
+          "title": "Schedule prefill and decode around tool returns",
+          "locator": "Predictive Rollout Scheduling, fig. 2."
+        },
+        {
+          "task": "X5",
+          "title": "Route straggling rollout groups to a fast decoder",
+          "locator": "Fig. 3, Fast MegaEngine and semi-async iteration timeline."
+        },
+        {
+          "task": "X6",
+          "title": "Score with eight teachers in two resident slots",
+          "locator": "On-demand expert hot-switching, fig. 5."
+        },
+        {
+          "task": "X7",
+          "title": "Share prefixes across branching training trajectories",
+          "locator": "Tree-MSA, fig. 6, comparison with V1 prefix merging."
+        },
+        {
+          "task": "X8",
+          "title": "Place MoE experts using rollout routing records",
+          "locator": "Rollout-Driven EPLB, fig. 7."
+        },
+        {
+          "task": "X9",
+          "title": "Reuse visual features between rollout and training",
+          "locator": "Shared Vision Encoder, reuse across rollout and trainer."
+        }
+      ],
+      "related_sources": [
+        "minimax-m4"
+      ],
+      "artifact_url": "https://www.minimax.io/blog/forge-v2",
+      "artifact_sha256": "0fc5c20807b9f1db791269d294f67ee950ae1c641f026c8833491f74fb5e3d8d",
+      "artifact_format": "html"
+    },
+    {
+      "id": "mistral-large-4",
+      "lab": "Mistral AI",
+      "title": "Mistral Large 4",
+      "authors": [
+        "Mistral AI"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-11-02",
+      "date_basis": "First report commit at 15:50:36 UTC; revised PDF at 18:30:59 UTC. Initial model repository release was 10-29.",
+      "date_evidence": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d",
+      "revision_date": "2026-11-02",
+      "version": "af26e7869af601441d5cdf75a1272469ddc3d059",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
+      "locator": "§4.4.2 pp.14–15, retokenization example on p.15; §4.5.2 p.18, remote teacher.",
+      "task_ids": [
+        "N01",
+        "N02"
+      ],
+      "evidence": [
+        {
+          "task": "N01",
+          "title": "Train on the actions the policy actually sampled",
+          "locator": "§4.4.2 pp.14–15, the retokenization example on p.15."
+        },
+        {
+          "task": "N02",
+          "title": "Distill the full vocabulary across two GPUs",
+          "locator": "§4.5.2 p.18, remote teacher infrastructure and full-logit KL."
+        }
+      ],
+      "related_sources": [
+        "mistral-large-4-initial"
+      ],
+      "artifact_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
+      "artifact_sha256": "29e174cbd28b8ed85fa964dc2ab87fc5bf8b266a1672be7501e4a4b17d6a2b56",
+      "artifact_format": "pdf",
+      "model_release_date": "2026-10-29",
+      "model_release_url": "https://legal.mistral.ai/ai-governance/models/mistral-large-4/",
+      "immutable_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
+      "note": "The model repository release was October 29. The report was first committed and then revised on November 2."
+    },
+    {
+      "id": "kimi-k3",
+      "lab": "Moonshot AI",
+      "title": "Kimi K3: Open Frontier Intelligence",
+      "authors": [
+        "Kimi Team (Moonshot AI)"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-07-27",
+      "date_basis": "arXiv submission history, v1 submission (public bibliographic date).",
+      "date_evidence": "https://arxiv.org/abs/2607.24653",
+      "revision_date": "2026-08-07",
+      "version": "arXiv:2607.24653v2",
+      "url": "https://arxiv.org/html/2607.24653v2",
+      "locator": "§5.3.1 Gradient-buffer reuse for non-policy model forwarding; §5.4.2 recurrent-state speculative verification.",
+      "task_ids": [
+        "N05",
+        "N06"
+      ],
+      "evidence": [
+        {
+          "task": "N05",
+          "title": "Borrow idle GPU buffers for reference-policy scoring",
+          "locator": "§5.3.1, Gradient-buffer reuse for non-policy model forwarding."
+        },
+        {
+          "task": "N06",
+          "title": "Roll back recurrent state after a rejected draft",
+          "locator": "§5.4.2 speculative verification: state after the last accepted token."
+        }
+      ],
+      "related_sources": [
+        "kimi-k3-v1"
+      ],
+      "immutable_url": "https://arxiv.org/html/2607.24653v2",
+      "note": "The first arXiv submission was July 27. The task locators follow the August 7 revision."
+    },
+    {
+      "id": "nemotron-3-5",
+      "lab": "NVIDIA",
+      "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI",
+      "authors": [
+        "NVIDIA"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-10-14",
+      "date_basis": "Official project page dateline and link to report. The fetched PDF has a later cover date; the earlier PDF bytes have not been established.",
+      "date_evidence": "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/",
+      "revision_date": "2026-10-27",
+      "version": "PDF cover 2026-10-27",
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf",
+      "locator": "§5.3 p.46 intermediate hidden state; §5.4 pp.47–48 and table 24 p.48.",
+      "task_ids": [
+        "N06",
+        "N14"
+      ],
+      "evidence": [
+        {
+          "task": "N06",
+          "title": "Roll back recurrent state after a rejected draft",
+          "locator": "§5.4 pp.47–48, table 24 on p.48, ReplaySSM off/on."
+        },
+        {
+          "task": "N14",
+          "title": "Resume a speculative drafter after a prefix-cache hit",
+          "locator": "§5.3 p.46, hybrid cache checkpoints and missing final intermediate hidden state for the drafter."
+        }
+      ],
+      "related_sources": [],
+      "artifact_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf",
+      "artifact_sha256": "6ce6f95fb154935eed1a2f6149715cde6849b1459d32bab185085eb9bd4ea045",
+      "artifact_format": "pdf",
+      "note": "The October 14 project page linked a report. The examined PDF is dated October 27. The bytes of the earlier copy are unconfirmed."
+    },
+    {
+      "id": "reflection-beam",
+      "lab": "Reflection AI",
+      "title": "Beam Model Technical Report",
+      "authors": [
+        "Reflection Team"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-11-19",
+      "date_basis": "arXiv submission history, v1 submission (public bibliographic date).",
+      "date_evidence": "https://arxiv.org/abs/2611.26358",
+      "revision_date": null,
+      "version": "arXiv:2611.26358v1",
+      "url": "https://arxiv.org/html/2611.26358v1",
+      "locator": "§4.4 Training Service; §4.4.2 Production Experience; §§6.7.3–5.",
+      "task_ids": [
+        "M5",
+        "M6",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "evidence": [
+        {
+          "task": "M5",
+          "title": "Publish complete weights across sharding layouts",
+          "locator": "§4.4 Training Service, Weight Distribution."
+        },
+        {
+          "task": "M6",
+          "title": "Recover RL services without duplicating training",
+          "locator": "§4.4 Training Service, Checkpointing and Recovery; §§6.7.4–5."
+        },
+        {
+          "task": "R2",
+          "title": "Pack uneven rollout lengths across two learners",
+          "locator": "§4.4 Training Service, Batch Preparation and Packing, fig. 34; §4.4.2 long trajectories."
+        },
+        {
+          "task": "R3",
+          "title": "Normalize long-rollout probabilities over the sampled nucleus",
+          "locator": "§4.4 Training Service, Sampling Consistency and Memory Efficiency; §4.4.2 trajectory lengths."
+        },
+        {
+          "task": "R4",
+          "title": "Capture recoverable snapshots during training",
+          "locator": "§6.7.3 Asynchronous Checkpointing; §4.4 Training Service, Checkpointing and Recovery."
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2611.26358v1"
+    },
+    {
+      "id": "inkling-2-small",
+      "lab": "Thinking Machines Lab",
+      "title": "Introducing Inkling 2 Small",
+      "authors": [
+        "Thinking Machines Lab"
+      ],
+      "kind": "Model release article",
+      "date": "2026-11-05",
+      "date_basis": "Article dateline and separate 11-12 weights availability update.",
+      "date_evidence": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "revision_date": null,
+      "version": "2026-11-05 article with 11-12 weights update",
+      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "locator": "Training Inkling 2 Small, Reinforcement Learning; systems paragraphs immediately before Benchmarking Inkling 2 Small.",
+      "task_ids": [
+        "M3",
+        "M4",
+        "M5",
+        "T1",
+        "T3",
+        "T4"
+      ],
+      "evidence": [
+        {
+          "task": "M3",
+          "title": "Match learner and decoder log probabilities across GPUs",
+          "locator": "Training Inkling 2 Small, RL systems paragraph on NVFP4 training/sampling."
+        },
+        {
+          "task": "M4",
+          "title": "Keep asynchronous GRPO groups fresh",
+          "locator": "Training Inkling 2 Small, asynchronous RL and rollout-duration quantiles."
+        },
+        {
+          "task": "M5",
+          "title": "Publish complete weights across sharding layouts",
+          "locator": "Training Inkling 2 Small, GPUDirectRDMA and parallelism-invariant checksum."
+        },
+        {
+          "task": "T1",
+          "title": "Compress cross-GPU MoE combine traffic",
+          "locator": "Training Inkling 2 Small, low-precision expert layers."
+        },
+        {
+          "task": "T3",
+          "title": "Retain KV state while tools are running",
+          "locator": "Training Inkling 2 Small, sticky routing and DRAM KV-cache offloading."
+        },
+        {
+          "task": "T4",
+          "title": "Budget CUDA Graphs across speculative decoding stages",
+          "locator": "Training Inkling 2 Small, RL sampling paragraph specifying graph execution of prefill, draft and verify."
+        }
+      ],
+      "related_sources": [
+        "inkling-low-precision"
+      ],
+      "artifact_url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "artifact_sha256": "895c2db01951ce57de07d633ceca8914b74eb57c028d9ff18f6794de7b3d61bc",
+      "artifact_format": "html",
+      "model_release_date": "2026-11-05",
+      "note": "The November 5 article describes the RL and sampling systems. The weights update is dated November 12."
+    },
+    {
+      "id": "mimo-v2-6",
+      "lab": "Xiaomi",
+      "title": "MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement",
+      "authors": [
+        "Xiaomi LLM-Core Team"
+      ],
+      "kind": "Model technical report",
+      "date": "2026-10-08",
+      "date_basis": "arXiv submission history, v1 submission (public bibliographic date).",
+      "date_evidence": "https://arxiv.org/abs/2610.11959",
+      "revision_date": null,
+      "version": "arXiv:2610.11959v1",
+      "url": "https://arxiv.org/html/2610.11959v1",
+      "locator": "§6.2 large trajectory payloads; §6.3 Sample Mixer, figures 15–16.",
+      "task_ids": [
+        "N03",
+        "N04"
+      ],
+      "evidence": [
+        {
+          "task": "N03",
+          "title": "Deliver large rollout tensors to training shards",
+          "locator": "§6.2, payload volume, driver memory and Multi-Modal Data."
+        },
+        {
+          "task": "N04",
+          "title": "Meet per-source quotas for accepted rollout groups",
+          "locator": "§6.3 Sample Mixer, figs. 15–16. Fig. 16 is a six-source trace simulation."
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2610.11959v1"
+    }
+  ],
+  "supporting": [
+    {
+      "id": "microsoft-mai-base-2",
+      "lab": "Microsoft AI",
+      "title": "Frontier Pre-training at Microsoft AI",
+      "authors": [
+        "Microsoft AI"
+      ],
+      "kind": "Companion engineering note",
+      "date": "2026-10-15",
+      "date_basis": "Official article dateline.",
+      "date_evidence": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
+      "revision_date": null,
+      "version": "2026-10-15 article and companion PDF",
+      "url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
+      "locator": "Scaling Muon, full-matrix momentum resharding and measurement paragraphs.",
+      "task_ids": [
+        "N10"
+      ],
+      "evidence": [
+        {
+          "task": "N10",
+          "title": "Balance full-matrix Muon updates across ranks",
+          "locator": "Scaling Muon, full-matrix Newton–Schulz and all-to-all resharding."
+        }
+      ],
+      "related_sources": [
+        "qwen3-8-next"
+      ],
+      "artifact_url": "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf",
+      "artifact_sha256": "da382bd82589c3c7f14a4994d7fd3b969d2afb735506cd5c25dc0ee7076b4d75",
+      "artifact_format": "pdf"
+    },
+    {
+      "id": "minimax-m4-initial",
+      "lab": "MiniMax",
+      "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",
+      "authors": [
+        "MiniMax"
+      ],
+      "kind": "Earlier report version",
+      "date": "2026-12-03",
+      "date_basis": "Earliest commit adding this PDF, 14:37:30 UTC; next revision committed 15:24:58 UTC on the same date.",
+      "date_evidence": "https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee",
+      "revision_date": "2026-12-03",
+      "version": "834ee3a9b3e95d3412c7429e762e7474cf3809ee",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf",
+      "locator": "§§2.1, 3.1, 3.3.2, 6.4.1–2; figures 6, 11, 22–26.",
+      "task_ids": [
+        "X1",
+        "X2",
+        "X3",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9"
+      ],
+      "evidence": [
+        {
+          "task": "X1",
+          "title": "Select useful history blocks during long-context decoding",
+          "locator": "Initial PDF version; §2.1 MSA2 and §3.1, fig. 6 (relative sparse kernel throughput)."
+        },
+        {
+          "task": "X2",
+          "title": "Bring the right KV pages back from SSD in time",
+          "locator": "Initial PDF version; §3.3.2 MFlashKV, pp.21–22, fig. 11 timeline."
+        },
+        {
+          "task": "X3",
+          "title": "Schedule prefill and decode around tool returns",
+          "locator": "Initial PDF version; §6.4.1 pp.45–47, fig. 22, Predictive Rollout Scheduling and P/D hot-switch."
+        },
+        {
+          "task": "X5",
+          "title": "Route straggling rollout groups to a fast decoder",
+          "locator": "Initial PDF version; §6.4.1 pp.46–47, Fast-Lane Semi-Asynchronous RL with Fast MegaEngine."
+        },
+        {
+          "task": "X6",
+          "title": "Score with eight teachers in two resident slots",
+          "locator": "Initial PDF version; §6.4.1 pp.48–49, figs. 23–24."
+        },
+        {
+          "task": "X7",
+          "title": "Share prefixes across branching training trajectories",
+          "locator": "Initial PDF version; §6.4.2 p.50, fig. 25."
+        },
+        {
+          "task": "X8",
+          "title": "Place MoE experts using rollout routing records",
+          "locator": "Initial PDF version; §6.4.2 p.51, fig. 26."
+        },
+        {
+          "task": "X9",
+          "title": "Reuse visual features between rollout and training",
+          "locator": "Initial PDF version; §6.4.2 pp.52–53, Shared Vision Encoder."
+        }
+      ],
+      "related_sources": [
+        "minimax-m4"
+      ],
+      "artifact_url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf",
+      "artifact_sha256": "8d007695d73db1c5360ff05b601f909417beccd2f575b5d43241387918eb5ac9",
+      "artifact_format": "pdf",
+      "model_release_date": "2026-12-03",
+      "model_release_url": "https://x.com/MiniMax_AI/status/2128508504067436763",
+      "immutable_url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf"
+    },
+    {
+      "id": "minimax-partner-day",
+      "lab": "MiniMax",
+      "title": "MiniMax Partner Day 2026: Junjie Yan’s keynote (edited transcript)",
+      "authors": [
+        "Junjie Yan (speaker)",
+        "Zhineng Jiyuan AGI (transcript editor)"
+      ],
+      "kind": "Edited talk transcript",
+      "date": "2026-12-06",
+      "date_basis": "Transcript publisher metadata and dated speech. The transcript is an edited account.",
+      "date_evidence": "https://m.sohu.com/a/1111065513_553580",
+      "revision_date": null,
+      "version": "2026-12-06 transcript",
+      "url": "https://m.sohu.com/a/1111065513_553580",
+      "locator": "RL systems discussion of moving slow trajectories to a faster inference lane.",
+      "task_ids": [
+        "X5"
+      ],
+      "evidence": [
+        {
+          "task": "X5",
+          "title": "Route straggling rollout groups to a fast decoder",
+          "locator": "Passage on moving slow trajectories to a faster inference lane. The transcript’s phonetic term has not been identified with an English product name."
+        }
+      ],
+      "related_sources": [
+        "minimax-forge-v2",
+        "minimax-m4"
+      ],
+      "artifact_url": "https://m.sohu.com/a/1111065513_553580",
+      "artifact_sha256": "85bd21d574359d1eeb5937f470dbd5f6beac1103dc2ee3700cc0159ad67a0ac2",
+      "artifact_format": "html",
+      "note": "X5 takes its engineering evidence from Forge Fig. 3. The English product name behind the phonetic term in this edited Chinese transcript remains unconfirmed."
+    },
+    {
+      "id": "mistral-large-4-initial",
+      "lab": "Mistral AI",
+      "title": "Mistral Large 4",
+      "authors": [
+        "Mistral AI"
+      ],
+      "kind": "Earlier report version",
+      "date": "2026-11-02",
+      "date_basis": "First report commit at 15:50:36 UTC; revised PDF at 18:30:59 UTC. Initial model repository release was 10-29.",
+      "date_evidence": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d",
+      "revision_date": "2026-11-02",
+      "version": "eb92e221eb3ca49a6e722f58aebcf10d346be70d",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf",
+      "locator": "§4.4.2 pp.14–15, retokenization example on p.15; §4.5.2 p.18, remote teacher.",
+      "task_ids": [
+        "N01",
+        "N02"
+      ],
+      "evidence": [
+        {
+          "task": "N01",
+          "title": "Train on the actions the policy actually sampled",
+          "locator": "First published PDF; §4.4.2 pp.14–15, the retokenization example on p.15."
+        },
+        {
+          "task": "N02",
+          "title": "Distill the full vocabulary across two GPUs",
+          "locator": "First published PDF; §4.5.2 p.18, remote teacher infrastructure and full-logit KL."
+        }
+      ],
+      "related_sources": [
+        "mistral-large-4"
+      ],
+      "artifact_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf",
+      "artifact_sha256": "cda5aa4c3bbe62b8d2158c8320632722bf467519807a4d3ab49b35c6d6bc1082",
+      "artifact_format": "pdf",
+      "model_release_date": "2026-10-29",
+      "model_release_url": "https://legal.mistral.ai/ai-governance/models/mistral-large-4/",
+      "immutable_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf"
+    },
+    {
+      "id": "kimi-k3-v1",
+      "lab": "Moonshot AI",
+      "title": "Kimi K3: Open Frontier Intelligence",
+      "authors": [
+        "Kimi Team (Moonshot AI)"
+      ],
+      "kind": "Earlier report version",
+      "date": "2026-07-27",
+      "date_basis": "arXiv submission history, v1 submission (public bibliographic date).",
+      "date_evidence": "https://arxiv.org/abs/2607.24653",
+      "revision_date": null,
+      "version": "arXiv:2607.24653v1",
+      "url": "https://arxiv.org/html/2607.24653v1",
+      "locator": "Initial report in submission history; section citations used for tasks are from the v2 reading copy.",
+      "task_ids": [
+        "N05",
+        "N06"
+      ],
+      "evidence": [
+        {
+          "task": "N05",
+          "title": "Borrow idle GPU buffers for reference-policy scoring",
+          "locator": "Prior version, §5.3.1, Gradient-buffer reuse for non-policy model forwarding. The task follows v2."
+        },
+        {
+          "task": "N06",
+          "title": "Roll back recurrent state after a rejected draft",
+          "locator": "Prior version, §5.4.2 speculative verification: state after the last accepted token. The task follows v2."
+        }
+      ],
+      "related_sources": [
+        "kimi-k3"
+      ],
+      "immutable_url": "https://arxiv.org/html/2607.24653v1"
+    },
+    {
+      "id": "inkling-low-precision",
+      "lab": "Thinking Machines Lab",
+      "title": "End-to-End 4-Bit Training",
+      "authors": [
+        "Jack Cook with collaborators at Thinking Machines Lab"
+      ],
+      "kind": "Companion experiment",
+      "date": "2026-11-13",
+      "date_basis": "Author byline and date on experiment article.",
+      "date_evidence": "https://thinkingmachines.ai/blog/end-to-end-4-bit-training/",
+      "revision_date": null,
+      "version": "2026-11-13 HTML",
+      "url": "https://thinkingmachines.ai/blog/end-to-end-4-bit-training/",
+      "locator": "Quantized communications, figure 5 (combine payload and complete MoE layer).",
+      "task_ids": [
+        "T1"
+      ],
+      "evidence": [
+        {
+          "task": "T1",
+          "title": "Compress cross-GPU MoE combine traffic",
+          "locator": "Quantized communications, fig. 5: combine data movement and MoE layer time."
+        }
+      ],
+      "related_sources": [
+        "inkling-2-small"
+      ],
+      "artifact_url": "https://thinkingmachines.ai/blog/end-to-end-4-bit-training/",
+      "artifact_sha256": "6e4b2ecd338feb42b6a0b8d49d7dabe2f2b4f5f34a01d9fc122f8ff5af2aa87f",
+      "artifact_format": "html"
+    }
+  ]
+}

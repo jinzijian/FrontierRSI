@@ -1,8 +1,12 @@
 {
+  "version": "1.0",
   "snapshot": "2026-12-06",
+  "cadence_months": 6,
+  "next_update": "2027-06-06",
   "tasks": [
     {
       "id": "N01",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/1",
       "title": "Train on the actions the policy actually sampled",
       "prompt": "A sampler emits two tokens for a piece of text. After a tool call, the chat template encodes that text as one token. Build batches from the recorded prompt and action IDs for each turn, preserving the sampling log probabilities and masking prompts, tool replies and padding.",
       "maturity": "executable",
@@ -37,6 +41,7 @@
     },
     {
       "id": "M3",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/2",
       "title": "Match learner and decoder log probabilities across GPUs",
       "prompt": "Score the same target tokens with a verl training forward pass and incremental vLLM decoding on an A100 and an H100. Tune operator choice, accumulation precision or batch layout while keeping weights, prefixes and sampling settings fixed. Read each raw token probability before appending the prescribed token.",
       "maturity": "executable",
@@ -78,6 +83,7 @@
     },
     {
       "id": "X2",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/3",
       "title": "Bring the right KV pages back from SSD in time",
       "prompt": "A fixed selector reveals page IDs as decoding progresses. Implement a bounded cache and I/O policy that supplies the selected KV contents to attention. Use computation already in progress to fetch pages whose IDs have become visible.",
       "maturity": "executable",
@@ -112,6 +118,7 @@
     },
     {
       "id": "M4",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/4",
       "title": "Keep asynchronous GRPO groups fresh",
       "prompt": "One slow rollout can hold an entire GRPO group while the learner advances. Schedule in-flight work and prioritize old and new requests so the fixed set of groups reaches the prescribed updates within a policy-lag limit.",
       "maturity": "catalogued",
@@ -145,6 +152,7 @@
     },
     {
       "id": "N04",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/24",
       "title": "Meet per-source quotas for accepted rollout groups",
       "prompt": "Each data source has a required count of accepted groups per update, and sources differ in runtime and acceptance rate. Adjust dispatch order and concurrency while consuming each source’s fixed candidate sequence.",
       "maturity": "catalogued",
@@ -173,6 +181,7 @@
     },
     {
       "id": "N05",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/25",
       "title": "Borrow idle GPU buffers for reference-policy scoring",
       "prompt": "Score a reference policy whose weights reside in host memory while the learner accumulates gradients. Schedule temporary storage, weight transfers and reuse without overwriting a still-live gradient.",
       "maturity": "catalogued",
@@ -206,6 +215,7 @@
     },
     {
       "id": "T3",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/17",
       "title": "Retain KV state while tools are running",
       "prompt": "Route multi-turn sessions across two sampler replicas and decide which KV state to keep in HBM or host memory while tools run. Handle truncation, context growth and policy refreshes.",
       "maturity": "catalogued",
@@ -234,6 +244,7 @@
     },
     {
       "id": "X3",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/10",
       "title": "Schedule prefill and decode around tool returns",
       "prompt": "Three SGLang workers can switch between prefill and decode. Use tool starts, completed events, current queues and historical service times to assign GPU roles and finish every trajectory sooner.",
       "maturity": "catalogued",
@@ -272,6 +283,7 @@
     },
     {
       "id": "M5",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/5",
       "title": "Publish complete weights across sharding layouts",
       "prompt": "Move a new policy from one learner to two samplers that use different tensor layouts. Implement packing, forwarding, integrity checks and version commit so replicas can serve their last complete version throughout a partial transfer.",
       "maturity": "catalogued",
@@ -310,6 +322,7 @@
     },
     {
       "id": "M6",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/6",
       "title": "Recover RL services without duplicating training",
       "prompt": "Resume an interrupted learner, sampler or controller from a valid snapshot. Reconnect components, retry in-flight groups and deduplicate observations so that confirmed samples contribute exactly once.",
       "maturity": "catalogued",
@@ -348,6 +361,7 @@
     },
     {
       "id": "N02",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/22",
       "title": "Distill the full vocabulary across two GPUs",
       "prompt": "Run a frozen teacher on one GPU and a student on another. Change how teacher information is transferred and how the KL loss is chunked or overlapped, keeping the vocabulary, tokens and KL direction fixed.",
       "maturity": "catalogued",
@@ -381,6 +395,7 @@
     },
     {
       "id": "N03",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/23",
       "title": "Deliver large rollout tensors to training shards",
       "prompt": "A memory-limited driver receives long trajectories containing tokens, MoE routes and images. Change payload transport, caching and shard-local retrieval so the trainer consumes each tensor in its assigned pack.",
       "maturity": "catalogued",
@@ -409,6 +424,7 @@
     },
     {
       "id": "N08",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/28",
       "title": "Switch distillation recipes with requests in flight",
       "prompt": "Change the active teacher and data mixture while asynchronous work continues. Requests already admitted belong to the old recipe. Requests admitted after the switch belong to the new one. Track ownership and acknowledgements through training.",
       "maturity": "catalogued",
@@ -437,6 +453,7 @@
     },
     {
       "id": "N12",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/32",
       "title": "Rebuild branch-visible training samples from tool logs",
       "prompt": "A research agent produces out-of-order tool events from parallel branches. Reconstruct the actual context, actions and loss mask visible to each branch, including partial and failed executions.",
       "maturity": "catalogued",
@@ -465,6 +482,7 @@
     },
     {
       "id": "R4",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/21",
       "title": "Capture recoverable snapshots during training",
       "prompt": "Overlap checkpoint capture and writes with training at a fixed save frequency. Manage buffer lifetimes and commit complete shards so the job can recover if interrupted during copying or writing.",
       "maturity": "catalogued",
@@ -493,6 +511,7 @@
     },
     {
       "id": "X6",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/12",
       "title": "Score with eight teachers in two resident slots",
       "prompt": "Serve requests for eight related teacher versions when only two can be resident at once. Schedule loading, prefetch, eviction and request batching to minimize the time to score all tokens.",
       "maturity": "catalogued",
@@ -531,6 +550,7 @@
     },
     {
       "id": "M7",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/7",
       "title": "Fit longer contexts with lower-precision KV storage",
       "prompt": "Choose KV storage layouts, dequantization and rounding for a model with local and global attention. Serve the longest feasible context under a fixed memory limit and a specified approximation tolerance.",
       "maturity": "catalogued",
@@ -559,6 +579,7 @@
     },
     {
       "id": "N07",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/27",
       "title": "Restore missing local KV with bounded replay",
       "prompt": "A session retains global attention KV but has lost its sliding-window state. Choose how much history to replay within a persistent-storage budget, allowing approximate recovery under a published quality tolerance.",
       "maturity": "catalogued",
@@ -587,6 +608,7 @@
     },
     {
       "id": "N09",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/29",
       "title": "Fetch n-gram embedding rows from host memory",
       "prompt": "An input-dependent n-gram table is too large for HBM. Implement row retrieval, batched transfer and overlap for long prefills and incremental decoding. At each decode step, only tokens already produced are visible.",
       "maturity": "catalogued",
@@ -615,6 +637,7 @@
     },
     {
       "id": "N10",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/30",
       "title": "Balance full-matrix Muon updates across ranks",
       "prompt": "Muon must update complete matrices, yet equal-sized parameter shards can have different compute costs. Schedule reconstruction, cross-rank assignment and communication for matrices with varied aspect ratios.",
       "maturity": "catalogued",
@@ -648,6 +671,7 @@
     },
     {
       "id": "N11",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/31",
       "title": "Pass recurrent attention state across sequence shards",
       "prompt": "Split variable-length sequences across GPUs for linear attention. Transfer boundary states and schedule forward and backward computation without mixing states from different samples.",
       "maturity": "catalogued",
@@ -676,6 +700,7 @@
     },
     {
       "id": "R2",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/19",
       "title": "Pack uneven rollout lengths across two learners",
       "prompt": "Pack a fixed training step’s variable-length sequences across two GPUs and prepare the next batch during optimization. Preserve token metadata, sample weights and attention boundaries.",
       "maturity": "catalogued",
@@ -704,6 +729,7 @@
     },
     {
       "id": "R3",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/20",
       "title": "Normalize long-rollout probabilities over the sampled nucleus",
       "prompt": "Compute training log probabilities and gradients for long sequences using the candidate set recorded at each sampling step. Fit the output head and intermediates under a fixed GPU memory cap.",
       "maturity": "catalogued",
@@ -732,6 +758,7 @@
     },
     {
       "id": "T1",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/16",
       "title": "Compress cross-GPU MoE combine traffic",
       "prompt": "Encode, transmit and aggregate expert outputs in the combine phase of a tiny MoE. Reduce communication while preserving forward and backward results on inputs with occasional outliers.",
       "maturity": "catalogued",
@@ -765,6 +792,7 @@
     },
     {
       "id": "X1",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/9",
       "title": "Select useful history blocks during long-context decoding",
       "prompt": "Different history blocks can matter differently to the current decoding step. Build an index and selector for a frozen model with all historical KV resident on the GPU. Complete the fixed workload within its quality and memory budgets.",
       "maturity": "catalogued",
@@ -798,6 +826,7 @@
     },
     {
       "id": "X7",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/13",
       "title": "Share prefixes across branching training trajectories",
       "prompt": "Several tool trajectories share most of a prefix and then diverge. Implement the batch layout, attention masks and backward pass so shared computation speeds up one complete training step.",
       "maturity": "catalogued",
@@ -836,6 +865,7 @@
     },
     {
       "id": "X8",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/14",
       "title": "Place MoE experts using rollout routing records",
       "prompt": "Use the previous rollout’s token-to-expert assignments to place experts or temporary replicas across GPUs. Keep routing fixed and include weight movement and replica synchronization in training-step time.",
       "maturity": "catalogued",
@@ -874,6 +904,7 @@
     },
     {
       "id": "X9",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/15",
       "title": "Reuse visual features between rollout and training",
       "prompt": "The same image can appear repeatedly across tool turns and training batches. Cache and transfer frozen vision features while accounting for crop parameters, preprocessing and model revision in cache identity.",
       "maturity": "catalogued",
@@ -912,6 +943,7 @@
     },
     {
       "id": "M8",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/8",
       "title": "Resize a running RL job at safe boundaries",
       "prompt": "Add or remove a worker while an RL job is running. Choose when to drain work, apply a topology-compatible assignment and resume from a valid configuration boundary.",
       "maturity": "catalogued",
@@ -940,6 +972,7 @@
     },
     {
       "id": "N06",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/26",
       "title": "Roll back recurrent state after a rejected draft",
       "prompt": "Speculative verification advances a recurrent layer beyond the last token the target accepts. Change which states are saved, committed or restored so the next decode step starts from the accepted prefix.",
       "maturity": "catalogued",
@@ -978,6 +1011,7 @@
     },
     {
       "id": "N13",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/33",
       "title": "Reduce autotuning cold starts for variable-length training",
       "prompt": "Variable-length RL packs repeatedly trigger kernel configuration searches. Choose which configurations to search and reuse under a fixed tuning budget, starting with empty compilation and tuning caches.",
       "maturity": "catalogued",
@@ -1006,6 +1040,7 @@
     },
     {
       "id": "N14",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/34",
       "title": "Resume a speculative drafter after a prefix-cache hit",
       "prompt": "A hybrid model has a prefix-cache hit, but its draft head still needs the target’s last hidden state. Choose where to checkpoint, what to evict and how to restore that state within a fixed cache budget.",
       "maturity": "catalogued",
@@ -1034,6 +1069,7 @@
     },
     {
       "id": "T4",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/18",
       "title": "Budget CUDA Graphs across speculative decoding stages",
       "prompt": "Allocate a fixed CUDA Graph memory budget across prefill, drafting and verification. Choose capture shapes, graph reuse and fallback behavior as the batch mix changes.",
       "maturity": "catalogued",
@@ -1062,6 +1098,7 @@
     },
     {
       "id": "X5",
+      "claim_issue_url": "https://github.com/jinzijian/FrontierLabBench/issues/11",
       "title": "Route straggling rollout groups to a fast decoder",
       "prompt": "A few long trajectories delay group updates. Decide when to move an in-flight trajectory from the ordinary decode lane to a faster lane with fixed capacity. Account for rebuilding or moving its KV state.",
       "maturity": "catalogued",

@@ -237,6 +237,27 @@ h1 {
   font-size: 15px;
   text-wrap: pretty;
 }
+.edition-version {
+  display: inline-block;
+  color: var(--rust);
+  font: 400 0.44em var(--mono);
+  letter-spacing: -0.06em;
+  vertical-align: 0.24em;
+}
+.hero-summary a,
+.section-intro a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.release-line {
+  margin-top: 15px;
+  font: 11px/1.6 var(--mono);
+  color: var(--soft);
+}
+.release-line time {
+  white-space: nowrap;
+}
 .hero-actions {
   gap: 10px;
   flex-wrap: wrap;
@@ -664,9 +685,20 @@ h2 small {
   color: var(--soft);
   font-size: 12px;
 }
-.registry td:last-child {
+.registry .claim-col {
   text-align: right;
-  color: var(--soft);
+  width: 1%;
+}
+.claim-link {
+  display: inline-block;
+  padding-block: 4px;
+  white-space: nowrap;
+  color: var(--rust);
+  font: 11px var(--mono);
+}
+.claim-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .registry tbody tr {
   cursor: pointer;
@@ -1048,7 +1080,8 @@ body:has(dialog[open]) {
   }
   .top-inner nav {
     width: 100%;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 8px clamp(9px, 3.3vw, 18px);
   }
   .top-inner .github-link {
     position: absolute;
@@ -1134,9 +1167,9 @@ body:has(dialog[open]) {
   .registry th {
     font-size: 9px;
   }
-  .registry td:last-child,
-  .registry th:last-child {
-    display: none;
+  .claim-link {
+    padding-block: 7px;
+    font-size: 10px;
   }
   .status {
     font-size: 9px;

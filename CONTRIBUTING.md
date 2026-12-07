@@ -1,13 +1,27 @@
 # Contribute to FrontierLabBench
 
-Choose a task in the [catalog](https://jinzijian.github.io/FrontierLabBench/#catalog). Each task card links its report, identifies the required hardware, and opens a GitHub issue form with the task ID already filled in. Maintainers can follow up in the issue thread.
+## Claim a task
 
-| Contribution | What to include |
+1. Open a task card in the catalog and follow its **claim** link to the issue for that stable task ID. The `task-claim` label groups these threads. [Catalog](https://jinzijian.github.io/FrontierLabBench/#catalog) · [Task claims](https://github.com/jinzijian/FrontierLabBench/issues?q=is%3Aissue+label%3Atask-claim)
+2. Read the thread for existing owners and linked pull requests. Comment with the part you want to own, your target profile, the evidence you can deliver, and any dependencies. For example, “I can check M3's H100 decode path against a dense FP32 reference and attach the per-token errors.”
+3. A maintainer confirms scope or connects you with someone already working on it. Check that confirmation before duplicating implementation or booking hardware. Multiple contributors can own different parts of one task.
+4. Link your patch, test command or resource offer back to the same thread. The maintainer records which checks passed, on what profile, and what still needs work.
+
+| Role | What to contribute |
 | --- | --- |
-| [Build a verifier](https://github.com/jinzijian/FrontierLabBench/issues/new?template=verifier.yml) | Identify the work that must finish, the independent reference, and the resource counters. Describe one patch that should pass and one plausible error the verifier should catch. A command that reproduces the first discrepancy helps reviewers. |
-| [Package a Docker environment](https://github.com/jinzijian/FrontierLabBench/issues/new?template=docker.yml) | Give the target profile, base image digest, runtime and dependency versions, model revision, and an offline launch command. State which public starter and workload you ran. |
-| [Offer cloud hardware or measurements](https://github.com/jinzijian/FrontierLabBench/issues/new?template=cloud.yml) | Give the provider, region, instance type, GPU model and count, available time, and local storage. For X2, include the scratch mount and how you verified physical reads. For M3, explain how the runner accesses both card types and checks that both paths loaded identical weights. |
+| Task author | Cite the exact report revision and passage. Describe the observed bottleneck and how it survives in the smaller workload. Check existing stable IDs for the same mechanism. |
+| Verifier author | Identify the fixed work, independent reference and resource counters. Include a patch that should pass and a plausible error the verifier catches. [Verifier form](https://github.com/jinzijian/FrontierLabBench/issues/new?template=verifier.yml) |
+| Environment contributor | Supply a target profile, base image digest, dependency versions, model revision and offline launch command. State which starter and public workload you ran. [Docker form](https://github.com/jinzijian/FrontierLabBench/issues/new?template=docker.yml) |
+| Hardware contributor | Give provider, region, instance type, GPU count and model, time available, and local storage. For X2, include the scratch mount and direct-I/O verification. For M3, describe access to both card types and how the checkpoint is verified. [Hardware form](https://github.com/jinzijian/FrontierLabBench/issues/new?template=cloud.yml) |
+| Maintainer | Confirm claims in the issue, review source evidence, independently replay patches, and publish the versioned catalog and results. |
 
-For example, an AWS hardware offer can specify the EC2 instance type, region, GPU memory, and whether the proposed scratch volume is local NVMe instance storage. A single GPU can support N01. M3's heterogeneous measurement requires both an A100 and an H100.
+When sharing measurements, include the task ID and version, profile, command, patch, seed, and run ID if a judge generated one. Identify CPU checks, simulations and GPU measurements explicitly. Share credentials through your organization's private authorization process.
 
-When sharing results, include the task and version, profile, command, patch, seed, and run ID if a judge generated one. Label CPU checks, simulations, and GPU measurements explicitly. Issue threads are public. Share access credentials through your organization's private authorization process.
+## Semiannual release review
+
+Catalog 1.0 is dated **2026-12-06**. Reviews take place on June 6 and December 6. The next cutoff is **2027-06-06** and covers reports first made public after 2026-12-06 and through 2027-06-06.
+
+1. Start from the previous release. Search official report repositories, project pages and arXiv for RL infrastructure experiments published in the six-month window. For each candidate, record the first public date and its evidence, the revision examined, and the exact page, section or figure. Keep the model launch date and report revision date in separate fields. [Versioned releases](https://github.com/jinzijian/FrontierLabBench/releases)
+2. Compare each observed mechanism with existing task IDs. Keep an ID when a new report supports the same problem. Record the reason for additions, merges and deferred candidates, and state which model, hardware or workload assumptions change in the benchmark.
+3. Review task-claim threads and merged pull requests since the previous cutoff. Replay candidate patches against a clean starter, its independent reference and a known error on the declared profile. Record the seed, run ID, fixed work, resource counters and any failed checks. Keep CPU, simulated and GPU results identifiable; list the hardware profiles still awaiting measurement.
+4. Prepare the catalog version, cutoff, source revisions, task changes and verified run evidence. Check public links and starter commands, and link each claim issue to its reviewed contribution. Tag the reviewed commit, publish a GitHub Release with the snapshot and changelog, and update the catalog site. In a cycle with no qualifying new tasks, record the search window and findings in that edition’s release notes.

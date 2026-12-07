@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="title desc">
+  <title id="title">X3 draws on two MiniMax sources</title>
+  <desc id="desc">MiniMax M4 section 6.4.1, figure 22, and Forge V2 figure 2 describe predictive rollout scheduling. A single benchmark task, X3, asks a scheduler to assign three SGLang workers to prefill or decode. The scheduler observes tool starts, completions, queues and historical durations. The judge holds future tool return times.</desc>
+  <style>
+    .head { font: 650 29px Helvetica, Arial, sans-serif; letter-spacing: -0.7px }
+    .name { font: 600 24px Helvetica, Arial, sans-serif; letter-spacing: -0.5px }
+    .caption { font: 19px Helvetica, Arial, sans-serif }
+    .ref { font: 17px ui-monospace, Menlo, Consolas, monospace; fill: #51534b }
+    .key { font: 600 17px ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0.3px }
+    .wire { fill: none; stroke: #191a17; stroke-width: 1.7; stroke-linejoin: round }
+  </style>
+  <rect width="640" height="380" fill="#f8f8f4"/>
+  <g fill="#191a17">
+    <text x="26" y="39" class="head">Two reports behind one task</text>
+
+    <!-- Document folds identify both source records on the same evidence level. -->
+    <g stroke="#191a17" stroke-width="1.4" fill="#fffef9">
+      <path d="M26 60H270l16 16v57H26Z"/>
+      <path d="M270 60v16h16" fill="none"/>
+      <path d="M354 60h244l16 16v57H354Z"/>
+      <path d="M598 60v16h16" fill="none"/>
+    </g>
+    <text x="43" y="91" class="name">MiniMax M4</text>
+    <text x="43" y="117" class="ref">§6.4.1 · Fig. 22</text>
+    <text x="371" y="91" class="name">Forge V2</text>
+    <text x="371" y="117" class="ref">Fig. 2</text>
+
+    <path d="M156 133v20h328v-20m-164 20v18" class="wire"/>
+    <circle cx="320" cy="153" r="3.4"/>
+    <path d="m315 166 5 8 5-8Z"/>
+
+    <path d="M58 175h524v73H58Z" fill="#fffef9" stroke="#191a17" stroke-width="1.6"/>
+    <path d="M58 175h79v73H58Z" fill="#e44c20"/>
+    <path d="M137 175v73" class="wire"/>
+    <text x="98" y="222" text-anchor="middle" style="font: 600 32px ui-monospace, Menlo, Consolas, monospace">X3</text>
+    <text x="154" y="206" class="name">Schedule prefill and decode</text>
+    <text x="154" y="232" class="caption">Assign roles to three SGLang workers.</text>
+
+    <path d="M26 275h282m24 0h282" stroke="#a7a89f"/>
+    <text x="26" y="303" class="key">SCHEDULER SEES</text>
+    <text x="26" y="333" class="caption">Tool starts and completions,</text>
+    <text x="26" y="358" class="caption">queues and past durations</text>
+    <text x="332" y="303" class="key">JUDGE HOLDS</text>
+    <text x="332" y="333" class="caption">Actual return times of tools</text>
+    <text x="332" y="358" class="caption">still running</text>
+  </g>
+</svg>

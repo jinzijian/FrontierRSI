@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="title desc">
+  <title id="title">Review gates for each FrontierLabBench task</title>
+  <desc id="desc">The review sequence starts by verifying the report version and locator. Maintainers check for an existing mechanism, scale the workload and profile its bottleneck, and replay patches against an independent reference. They calibrate on the target hardware before freezing thresholds and publishing a versioned task. The diagram shows the required process.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 .5 8 4 0 7.5Z" fill="#191a17"/>
+    </marker>
+  </defs>
+  <style>
+    .head { font: 650 29px Helvetica, Arial, sans-serif; letter-spacing: -0.7px }
+    .name { font: 600 22px Helvetica, Arial, sans-serif; letter-spacing: -0.5px }
+    .caption { font: 18px Helvetica, Arial, sans-serif; fill: #4f5149 }
+    .step { font: 600 18px ui-monospace, Menlo, Consolas, monospace; fill: #ba3612 }
+    .node { fill: #fffef9; stroke: #191a17; stroke-width: 1.4 }
+    .wire { fill: none; stroke: #191a17; stroke-width: 1.7; marker-end: url(#arrow) }
+  </style>
+  <rect width="640" height="380" fill="#f8f8f4"/>
+  <g fill="#191a17">
+    <text x="26" y="39" class="head">Review gates for each task</text>
+
+    <g class="node">
+      <rect x="26" y="62" width="272" height="80"/><rect x="342" y="62" width="272" height="80"/>
+      <rect x="342" y="169" width="272" height="80"/><rect x="26" y="169" width="272" height="80"/>
+      <rect x="26" y="276" width="272" height="80"/><rect x="342" y="276" width="272" height="80"/>
+    </g>
+    <g class="wire">
+      <path d="M298 102h38"/><path d="M478 142v21"/>
+      <path d="M342 209h-38"/><path d="M162 249v21"/>
+      <path d="M298 316h38"/>
+    </g>
+    <g transform="translate(26,62)">
+      <text x="13" y="33" class="step">01</text>
+      <text x="47" y="33" class="name">Verify the source</text>
+      <text x="13" y="62" class="caption">Pin the version and passage.</text>
+    </g>
+    <g transform="translate(342,62)">
+      <text x="13" y="33" class="step">02</text>
+      <text x="47" y="33" class="name">Check for overlap</text>
+      <text x="13" y="62" class="caption">Match existing task IDs.</text>
+    </g>
+    <g transform="translate(342,169)">
+      <text x="13" y="33" class="step">03</text>
+      <text x="47" y="33" class="name">Scale and profile</text>
+      <text x="13" y="62" class="caption">Verify the same bottleneck.</text>
+    </g>
+    <g transform="translate(26,169)">
+      <text x="13" y="33" class="step">04</text>
+      <text x="47" y="33" class="name">Replay patches</text>
+      <text x="13" y="62" class="caption">Use an independent reference.</text>
+    </g>
+    <g transform="translate(26,276)">
+      <text x="13" y="33" class="step">05</text>
+      <text x="47" y="33" class="name">Calibrate on target</text>
+      <text x="13" y="62" class="caption">Repeat on specified hardware.</text>
+    </g>
+    <g transform="translate(342,276)">
+      <path d="M0 0h272v4H0Z" fill="#e44c20"/>
+      <text x="13" y="33" class="step">06</text>
+      <text x="47" y="33" class="name">Freeze the release</text>
+      <text x="13" y="62" class="caption">Lock thresholds and version.</text>
+    </g>
+  </g>
+</svg>

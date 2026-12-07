@@ -1,0 +1,24 @@
+name: "Offer cloud hardware or a benchmark run"
+description: "Offer GPU time, NVMe capacity, or independent measurements on a target profile."
+title: "[Cloud] "
+body:
+  - type: input
+    id: task
+    attributes:
+      label: Task ID
+      description: Use the stable ID from the catalog.
+      placeholder: X2
+    validations:
+      required: true
+  - type: textarea
+    id: capacity
+    attributes:
+      label: What hardware or run can you offer?
+      description: Include the GPU models and counts, local storage or interconnect relevant to the task, and the estimated available time.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Profile evidence or availability
+      description: If available, share a redacted doctor result, a public run manifest, or the time window for a calibration run. Keep access credentials private.

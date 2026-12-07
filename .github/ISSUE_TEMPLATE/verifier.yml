@@ -1,0 +1,24 @@
+name: "Contribute a verifier"
+description: "Design a task oracle, reproduce a semantic error, or share verifier evidence."
+title: "[Verifier] "
+body:
+  - type: input
+    id: task
+    attributes:
+      label: Task ID
+      description: Use the stable ID from the catalog.
+      placeholder: N01
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What will you verify?
+      description: Describe the fixed work, the independent result you would compare against, and a plausible wrong patch that the verifier should catch.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reproduction or evidence
+      description: If available, link a public patch or give a command, task version, seed, profile, expected outcome and observed result.

@@ -1,0 +1,24 @@
+name: "Build a reproducible Docker environment"
+description: "Package an offline starter or judge for a task and hardware profile."
+title: "[Docker] "
+body:
+  - type: input
+    id: task
+    attributes:
+      label: Task ID
+      description: Use the stable ID from the catalog.
+      placeholder: M3
+    validations:
+      required: true
+  - type: textarea
+    id: target
+    attributes:
+      label: Which environment will you package?
+      description: Name the hardware profile and relevant runtime, driver and storage requirements. Describe which build or verification step you can own.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Image or build evidence
+      description: If available, share the Dockerfile or immutable image digest, pinned dependencies and model revision, and a command to grade a public patch offline.

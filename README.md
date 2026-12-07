@@ -1,27 +1,18 @@
 # FrontierRSI
 
-**Website / 官网** · <https://jinzijian.github.io/FrontierRSI/> · [English](https://jinzijian.github.io/FrontierRSI/index.html) · [简体中文](https://jinzijian.github.io/FrontierRSI/index.zh.html)
+**Website** · <https://jinzijian.github.io/FrontierRSI/> · [Simplified Chinese](README.zh-CN.md)
 
 Recursive self-improvement (RSI) begins when agents build more capable successors and those successors accelerate the research that produces the next generation. To close that loop, agents must first be able to do the engineering work of a frontier AI lab on their own.
 
 FrontierRSI v1.0 draws 34 engineering challenges from public technical reports that frontier labs published in the six months leading up to this release. We use reproducible results to measure how well agents handle core engineering tasks in large-model training and inference. We update the benchmark every six months to reflect the latest challenges those labs face.
 
-<details>
-<summary>中文简介</summary>
-
-递归自我改进（RSI）始于一个闭环：智能体构建更强的下一代，再由下一代加速研发本身。要走向这一闭环，智能体必须先能独立完成前沿 AI 实验室的一线工程。
-
-FrontierRSI v1.0 取材于前沿实验室近六个月的公开技术报告，提炼出 34 道真实研发难题，以可复验的工程结果为标尺，衡量智能体在大模型训练与推理的核心工程任务上的真实能力。基准此后每六个月更新一次，持续同步一线研发的最新挑战。
-
-</details>
-
 ## Task catalog
 
-[Browse the task catalog](https://jinzijian.github.io/FrontierRSI/#catalog) · [Read the public task data](docs/catalog.json) · [Releases](https://github.com/jinzijian/FrontierRSI/releases) · [Contribute](CONTRIBUTING.md) · [Sources and review](https://jinzijian.github.io/FrontierRSI/sources.html)
+[Browse the task catalog](https://jinzijian.github.io/FrontierRSI/index.html#catalog) · [Read the public task data](docs/catalog.json) · [Releases](https://github.com/jinzijian/FrontierRSI/releases) · [Contribute](CONTRIBUTING.md) · [Sources and review](https://jinzijian.github.io/FrontierRSI/sources.html)
 
 **Catalog 1.0 was published on December 6, 2026.** Its 34 engineering tasks cover pretraining, reinforcement learning, and model serving, drawing on 14 primary publications and six supporting sources.
 
-The pretraining proposal N10 asks how to distribute Muon optimizer updates when splitting work by element count leaves workers with uneven computation because the matrices have different shapes. The Qwen3.8-Next report describes the imbalance in §3.1. Microsoft’s *Frontier Pre-training at Microsoft AI* describes how it reassembles full matrices for the update. N10 is open for implementation. [N10 specification and sources](https://jinzijian.github.io/FrontierRSI/#case-N10) · [Claim N10](https://github.com/jinzijian/FrontierRSI/issues/30)
+The pretraining proposal N10 asks how to distribute Muon optimizer updates when splitting work by element count leaves workers with uneven computation because the matrices have different shapes. The Qwen3.8-Next report describes the imbalance in §3.1. Microsoft’s *Frontier Pre-training at Microsoft AI* describes how it reassembles full matrices for the update. N10 is open for implementation. [N10 specification and sources](https://jinzijian.github.io/FrontierRSI/index.html#case-N10) · [Claim N10](https://github.com/jinzijian/FrontierRSI/issues/30)
 
 Three public CPU starters cover rollout training data, training and decoding probabilities, and KV paging. Each runs offline with Python 3.9 or later and the standard library.
 
@@ -46,7 +37,7 @@ The output shows the action count, loss, elapsed time, and sampled and retokeniz
 
 ## Claim a task
 
-Open a task card in the catalog and follow its claim link. Comment on that task's issue with the part you want to own and the evidence you expect to deliver. A maintainer confirms the scope in the thread so contributors can coordinate. [Catalog](https://jinzijian.github.io/FrontierRSI/#catalog) · [Task claims](https://github.com/jinzijian/FrontierRSI/issues?q=is%3Aissue+label%3Atask-claim) · [Contribution guide](CONTRIBUTING.md)
+Open a task card in the catalog and follow its claim link. Comment on that task's issue with the part you want to own and the evidence you expect to deliver. A maintainer confirms the scope in the thread so contributors can coordinate. [Catalog](https://jinzijian.github.io/FrontierRSI/index.html#catalog) · [Task claims](https://github.com/jinzijian/FrontierRSI/issues?q=is%3Aissue+label%3Atask-claim) · [Contribution guide](CONTRIBUTING.md)
 
 ## Catalog updates
 

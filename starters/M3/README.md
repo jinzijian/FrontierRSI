@@ -1,7 +1,33 @@
-# M3 · 训练和增量采样的概率
+# M3 · Align training and decoding probabilities
 
-修改 `solution.py`。每个 `[请求 ID, 步号, 目标 token ID, logprob]` 必须来自指定上下文，使用完整词表归一化。温度为 1，每步在加入指定 token 以前读取其概率。保持样本和权重固定，减少每个动作上的绝对误差和同权重概率比对 1 的偏差。
+Measure the log probability of each fixed target action on a causal training path and an incremental decoding path. Both paths should see the same prefix and use the same weights. Score over the full vocabulary at temperature 1, then append the target token to the decode history.
 
-`python3 worker.py < example.json` 可离线运行。加 `-m cProfile -s cumulative` 可查看单个算子的 CPU 开销。公开 CPU 模型是 BF16 权重的单头因果注意力，训练按因果掩码评分，解码逐步维护 KV；A/B 表示两种求和次序。两者与 GPU 模型运行分别记分。
+## Run the public example
 
-CUDA starter 在 `cuda_options()` 开放 learner attention (`sdpa`/`eager`)、learner microbatch (1–8) 和 sampler eager/graph 模式。固定 Qwen2.5-0.5B 离线 checkpoint 由运行方供应。以 `git diff HEAD -- solution.py > ../M3.patch` 提交。
+From the repository root, run the following commands with Python 3.9 or later. The CPU starter uses only the standard library and the bundled BF16 weights.
+
+```sh
+cd starters/M3
+python3 worker.py < example.json
+python3 -m cProfile -s cumulative worker.py < example.json
+```
+
+The worker returns rows of `[request ID, step, target token ID, log probability]`. The example requests the decode path. To exercise the training path on the same requests, run the following command from the same directory.
+
+```sh
+python3 -c 'import json; job=json.load(open("example.json")); job["path"]="train"; print(json.dumps(job))' | python3 worker.py
+```
+
+## Implement and submit
+
+Edit `solution.py`. The CPU model uses single-head causal attention. Training scores each target with a causal mask, and decoding updates a KV cache one token at a time. CPU lanes A and B exercise two accumulation orders. Compare each action's absolute error and the probability ratio obtained from the difference between the two log probabilities.
+
+For the CUDA profile, `cuda_options()` controls training attention (`sdpa` or `eager`), training microbatch size (1 through 8), and eager versus graph execution for decoding. Full calibration uses the same BF16 Qwen2.5-0.5B checkpoint in verl and vLLM, with one A100 and one H100 visible to the runner. It measures each engine on each card, both cross-card directions, throughput, memory, and agreement with an independent dense reference.
+
+After editing, run this command from `starters/M3`.
+
+```sh
+git diff --relative HEAD -- solution.py > ../../M3.patch
+```
+
+[Task card and report sources](https://jinzijian.github.io/FrontierLabBench/#case-M3) · [Contribution guide](../../CONTRIBUTING.md)

@@ -1,16 +1,38 @@
-# X2 · 有限缓存中的 KV 页
+# X2 · Read KV pages in time for decoding
 
-修改 `solution.py` 中的 Planner。解码的当前层可以利用计算期间已经公开的页号搬运数据。每个事件携带会话、token、层、页号与类型。在 consume 的操作全部生效后，该事件列出的所有页须位于 hbm。每个槽位容纳一个完整页。
+Implement a cache planner for a decoder with limited GPU and host memory. Layer computation gives the planner time to transfer pages whose IDs have already been revealed. The judge controls the selector, page contents, and consumption events.
 
-每次返回的指令按顺序派发，以 JSON 数组表示。
+## Run the public example
 
-| 操作 | 行为 |
-|---|---|
-| `["read", tier, page]` | 为已公开的页预约目标槽并发起文件读取。 |
-| `["copy", src, dst, page]` | 保留源副本，在目标层预约一个槽并复制。 |
-| `["drop", tier, page]` | 等待在途操作后释放该层槽位。 |
-| `["zero", tier, page]` | 用零初始化槽位。消费时仍逐字节核对。 |
+From the repository root, run the following commands with Python 3.9 or later. The public replay uses the standard library.
 
-层名为 `hbm` 和 `dram`。重复预约、超额、猜测未公开的页、消费时缺页都会失败。CPU 开发档中两个逻辑池均位于主存；数据来自普通文件，页缓存可能命中。
+```sh
+cd starters/X2
+python3 dev.py
+python3 -m cProfile -s cumulative dev.py
+```
 
-运行 `python3 dev.py` 或 `python3 -m cProfile -s cumulative dev.py`，通过 `git diff HEAD -- solution.py > ../X2.patch` 提交。完整轨迹由裁判逐事件供应。
+The example prints the planner's commands for a sequence of reveal and consume events. Each event identifies a session, token, layer, and list of page IDs.
+
+## Implement and submit
+
+Edit `Planner` in `solution.py`. Return a JSON array of commands for each event. The judge executes them in order. The tiers are `hbm` and `dram`, and one slot holds one entire page.
+
+| Command | Effect |
+| --- | --- |
+| `["read", tier, page]` | Reserve a destination slot and start reading a revealed page from the file. |
+| `["copy", src, dst, page]` | Reserve a destination slot and make a copy while retaining the source. |
+| `["drop", tier, page]` | Wait for outstanding operations on the slot and release it. |
+| `["zero", tier, page]` | Fill a slot with zeros. The judge checks the resulting bytes at consumption. |
+
+At each consume event, every requested page must be present in HBM when the commands finish. The judge checks slot capacity, page identity and content, and attention output. Timing continues through the final outstanding transfer.
+
+CPU development uses two logical memory pools and file reads that can hit the operating system cache. The target profile requires a Linux CUDA host, the Qwen2.5-0.5B model, FlashInfer, and a dedicated scratch directory on local NVMe. Hardware evidence includes verified direct reads, peak memory, miss wait, and cold and warm completion times.
+
+After editing, run this command from `starters/X2`.
+
+```sh
+git diff --relative HEAD -- solution.py > ../../X2.patch
+```
+
+[Task card and report source](https://jinzijian.github.io/FrontierLabBench/#case-X2) · [Contribution guide](../../CONTRIBUTING.md)

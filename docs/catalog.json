@@ -3,23 +3,24 @@
   "tasks": [
     {
       "id": "N01",
-      "title": "重新分词后仍对真实采样动作训练",
-      "prompt": "实现批量轨迹组装，使每个动作只在生成时可见的上下文上训练。正确保留采样记录并屏蔽工具、提示和填充位置。",
+      "title": "Train on the actions the policy actually sampled",
+      "prompt": "A sampler emits two tokens for a piece of text. After a tool call, the chat template encodes that text as one token. Build batches from the recorded prompt and action IDs for each turn, preserving the sampling log probabilities and masking prompts, tool replies and padding.",
       "maturity": "executable",
       "wave": "A",
       "topics": [
-        "训练与数值"
+        "Policy gradients",
+        "Training data"
       ],
       "hardware": [
         "cpu-smoke",
         "cuda-single"
       ],
-      "cloud": "单张 CUDA GPU 跑约 0.5B 模型的完整训练步。可贡献单卡云实例的镜像摘要、峰值显存和复现命令。",
-      "oracle": "逐轮 teacher forcing 比对每个动作身份、次序、旧/当前 logprob、loss、梯度和一步更新。",
+      "cloud": "CPU smoke uses a deterministic tiny causal model and the Qwen tokenizer. The target run uses one CUDA GPU and Qwen2.5-0.5B. Record peak GPU memory and the exact model revision.",
+      "oracle": "Teacher-force each original action against the exact prefix that produced it. Check the action IDs and mask, current and recorded log probabilities, loss normalized by valid action count, gradients and one optimizer update.",
       "metrics": [
-        "首个偏差所在样本/轮/动作",
-        "每动作 logprob 及梯度误差",
-        "正确更新完成墙钟"
+        "First mismatch by sample, turn and action",
+        "Maximum absolute error in log probabilities, loss, gradients and updated parameters",
+        "Wall time for one complete update with the same actions"
       ],
       "sources": [
         {
@@ -36,25 +37,26 @@
     },
     {
       "id": "M3",
-      "title": "异构卡上对齐训练与增量采样概率",
-      "prompt": "调整累加、归约和批布局，使指定动作在训练前向及真实增量解码的 logprob 一致并保留吞吐。每步在追加目标 token 前读取全词表归一化的原始概率。",
+      "title": "Match learner and decoder log probabilities across GPUs",
+      "prompt": "Score the same target tokens with a verl training forward pass and incremental vLLM decoding on an A100 and an H100. Tune operator choice, accumulation precision or batch layout while keeping weights, prefixes and sampling settings fixed. Read each raw token probability before appending the prescribed token.",
       "maturity": "executable",
       "wave": "A",
       "topics": [
-        "训练与数值"
+        "Numerical precision",
+        "Model serving"
       ],
       "hardware": [
         "cpu-smoke",
         "cuda-a100-h100",
         "cuda-single"
       ],
-      "cloud": "需要一张 A100 和一张 H100。当前适配器要求同一 runner 看见两种卡；跨节点方案可贡献双端采集与同权重核对。",
-      "oracle": "独立禁 TF32 密集前向以完整词表评分，小子集再用更高精度核验。比较同卡与两个跨卡方向。",
+      "cloud": "The full profile needs one A100 and one H100 visible to the same runner, the same BF16 Qwen2.5-0.5B checkpoint, verl and vLLM. CPU smoke varies reduction order in a tiny model. A single GPU can exercise part of the interface.",
+      "oracle": "Compare the four device/engine paths against a dense, full-vocabulary reference with TF32 disabled. Check both same-device pairs and both cross-device directions, including a higher-precision check on a subset.",
       "metrics": [
-        "逐动作绝对误差及 P99/max",
-        "初始概率比偏离 1",
-        "整体耗时及两端 tokens/s",
-        "逐位一致率及峰值显存"
+        "Per-token absolute error, p99 and maximum",
+        "Deviation of exp(learner logp − rollout logp) from 1",
+        "Bitwise agreement, throughput per engine and peak GPU memory",
+        "Time to finish the entire fixed scoring batch"
       ],
       "sources": [
         {
@@ -76,24 +78,24 @@
     },
     {
       "id": "X2",
-      "title": "有限缓存下及时读取活跃解码需要的 KV 页",
-      "prompt": "实现缓存和 I/O，使指定解码尽快完成。可以利用当前 GPU 计算的时间搬运已知将用到的页。交给 attention 的每个页必须正确。",
+      "title": "Bring the right KV pages back from SSD in time",
+      "prompt": "A fixed selector reveals page IDs as decoding progresses. Implement a bounded cache and I/O policy that supplies the selected KV contents to attention. Use computation already in progress to fetch pages whose IDs have become visible.",
       "maturity": "executable",
       "wave": "A",
       "topics": [
-        "推理与缓存"
+        "KV memory",
+        "Storage I/O"
       ],
       "hardware": [
         "cpu-smoke",
         "cuda-nvme"
       ],
-      "cloud": "需要 Linux CUDA 主机与本地 NVMe 实例盘。请提供盘型、挂载、direct I/O 验证和冷热读数。",
-      "oracle": "显存充足参考按相同选块计算 logits。校对独立页摘要、物理读、固定位置和峰值全层容量。",
+      "cloud": "The target needs Linux, a CUDA GPU, FlashInfer and local NVMe with verified direct I/O or attributable physical-read counters. Choose a working set larger than the combined KV pools. CPU smoke exercises ordinary file reads and logical pool limits.",
+      "oracle": "Compare every consumed page digest and step’s logits with a full-memory reference on the same token path. Audit live cache, staging buffers, storage reads and all pending transfers through the final token.",
       "metrics": [
-        "全部解码墙钟",
-        "冷启动至首有效结果",
-        "缺页等待和物理读字节",
-        "HBM/DRAM 峰值及 logits 误差"
+        "Cold-start time to first valid output and total decode wall time",
+        "Physical bytes read and time spent waiting for missing pages",
+        "Peak HBM and host memory, verified page contents and logits"
       ],
       "sources": [
         {
@@ -110,22 +112,23 @@
     },
     {
       "id": "M4",
-      "title": "异步 GRPO 的样本新鲜度",
-      "prompt": "调度在途并发与优先级，在 P95 版本滞后约束内更早完成全部更新。",
+      "title": "Keep asynchronous GRPO groups fresh",
+      "prompt": "One slow rollout can hold an entire GRPO group while the learner advances. Schedule in-flight work and prioritize old and new requests so the fixed set of groups reaches the prescribed updates within a policy-lag limit.",
       "maturity": "catalogued",
       "wave": "B",
       "topics": [
-        "调度与并行"
+        "Rollout scheduling",
+        "Policy gradients"
       ],
       "hardware": [
         "cuda-2-3"
       ],
-      "cloud": "将大集群缩到 2–3 卡，固定失败处理、同步频率、成功样本序列和难度。",
-      "oracle": "由裁判从生成/训练版本重算每个 token 的滞后及组成员完整性。",
+      "cloud": "Use two or three CUDA GPUs for an asynchronous GRPO runner. Freeze the weight-sync schedule, difficulty order and successful sample budget.",
+      "oracle": "Reconstruct token age from the policy version at generation and the learner version at consumption. Verify successful group membership, sample difficulty, failure handling and the exact number of updates.",
       "metrics": [
-        "P95 token 版本滞后",
-        "全部更新墙钟",
-        "组尾及 learner 空闲"
+        "p95 token-version lag",
+        "Time to finish all required updates",
+        "Group-tail latency and learner idle time"
       ],
       "sources": [
         {
@@ -142,22 +145,23 @@
     },
     {
       "id": "N04",
-      "title": "让多源异步 RL 按配额收齐有效组",
-      "prompt": "动态分配两个采样 worker 的在途并发，尽快让一台 learner 完成所有配额更新。",
+      "title": "Meet per-source quotas for accepted rollout groups",
+      "prompt": "Each data source has a required count of accepted groups per update, and sources differ in runtime and acceptance rate. Adjust dispatch order and concurrency while consuming each source’s fixed candidate sequence.",
       "maturity": "catalogued",
       "wave": "B",
       "topics": [
-        "调度与并行"
+        "Rollout scheduling",
+        "Training data"
       ],
       "hardware": [
         "cuda-3"
       ],
-      "cloud": "裁判独立生成各源耗时和通过规则，固定难度顺序、每步配额及预算；小系统计训练结束。",
-      "oracle": "裁判按唯一 ID 重算通过规则、难度、步级配比及预算。",
+      "cloud": "One learner GPU and two sampler GPUs serving a 0.5B model. Compare static allocation with a scheduler that prioritizes the largest current deficit.",
+      "oracle": "Recompute acceptance independently. Check sample uniqueness, difficulty order, per-source quotas and completed updates, even when latency and acceptance rates change independently.",
       "metrics": [
-        "全部更新墙钟",
-        "在途占用",
-        "每源有效组与等待"
+        "Time through all required updates",
+        "Per-source accepted groups, waiting time and worker occupancy",
+        "Sampling budget consumed"
       ],
       "sources": [
         {
@@ -169,22 +173,23 @@
     },
     {
       "id": "N05",
-      "title": "参考策略借用暂时空闲的显存",
-      "prompt": "在给定显存下完成参考评分并保住累积的更新，减少分配和等待。",
+      "title": "Borrow idle GPU buffers for reference-policy scoring",
+      "prompt": "Score a reference policy whose weights reside in host memory while the learner accumulates gradients. Schedule temporary storage, weight transfers and reuse without overwriting a still-live gradient.",
       "maturity": "catalogued",
       "wave": "B",
       "topics": [
-        "训练与数值"
+        "Policy gradients",
+        "Memory management"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "单卡小模型，有梯度累积及延迟拷贝，可能已有部分梯度需要保留。",
-      "oracle": "独立分块载入参考权重核对 logprob、先前梯度、最终梯度和一步更新。",
+      "cloud": "One CUDA GPU, small policy and reference models in the 0.5B–1.5B range, host-resident reference weights and a fixed GPU memory cap.",
+      "oracle": "Compare reference log probabilities with a separate-buffer implementation. Verify earlier accumulated gradients, final gradients and parameters after the optimizer step, including delayed copies.",
       "metrics": [
-        "完整步耗时",
-        "峰值 HBM",
-        "梯度与更新误差"
+        "Full RL-step wall time",
+        "Peak HBM and extra temporary storage",
+        "Reference-score, gradient and update agreement"
       ],
       "sources": [
         {
@@ -201,22 +206,23 @@
     },
     {
       "id": "T3",
-      "title": "工具等待期间保留 KV",
-      "prompt": "路由会话并选择保留的 KV，在有限容量下更早完成所有对话。",
+      "title": "Retain KV state while tools are running",
+      "prompt": "Route multi-turn sessions across two sampler replicas and decide which KV state to keep in HBM or host memory while tools run. Handle truncation, context growth and policy refreshes.",
       "maturity": "catalogued",
       "wave": "B",
       "topics": [
-        "推理与缓存"
+        "KV memory",
+        "Model serving"
       ],
       "hardware": [
         "cuda-2"
       ],
-      "cloud": "双副本小模型，分别测试双同型与异构档。组合开关形成四组，固定 HBM/DRAM 与输出。",
-      "oracle": "独立重算真实前缀 logits，审计版本及缓存容量。",
+      "cloud": "Two SGLang replicas serving a frozen 0.5B–1.5B model. Report identical GPU pairs and mixed GPU pairs as separate profiles.",
+      "oracle": "Recompute the visible prefix and check versioned logits for every session. Audit both memory limits. Test routing and host offload independently and together.",
       "metrics": [
-        "总完成时间",
-        "重算 prefill tokens",
-        "返回后首 token P95"
+        "Time to finish all sessions",
+        "Recomputed prefill tokens",
+        "p95 latency to the first token after a tool returns"
       ],
       "sources": [
         {
@@ -228,22 +234,23 @@
     },
     {
       "id": "X3",
-      "title": "根据工具返回信号调整 prefill/decode 资源",
-      "prompt": "决定何时把 GPU 用于 prefill 或 decode，使全部有效轨迹更早完成，并支付角色切换和 KV 迁移开销。",
+      "title": "Schedule prefill and decode around tool returns",
+      "prompt": "Three SGLang workers can switch between prefill and decode. Use tool starts, completed events, current queues and historical service times to assign GPU roles and finish every trajectory sooner.",
       "maturity": "catalogued",
       "wave": "B",
       "topics": [
-        "调度与并行"
+        "Rollout scheduling",
+        "Model serving"
       ],
       "hardware": [
         "cuda-3"
       ],
-      "cloud": "三台真实 SGLang worker，只公开工具启动/已完成、当前队列及历史耗时；隐藏未来实际返回。转角色及 KV 迁移计时。",
-      "oracle": "核对 worker 确实换角处理指定请求，检查所有 token、角色占用与 KV 归属。",
+      "cloud": "Three CUDA GPUs running real workers, a tool service and an instrumented role-switch interface. Event replay can exercise the scheduling rules before hardware testing.",
+      "oracle": "Check that workers actually switch roles and serve the prescribed requests. Count KV migration and role-change delays from the first request through the last valid output. Compare with a reactive queue-based scheduler.",
       "metrics": [
-        "全部轨迹墙钟",
-        "换角和 KV 迁移耗时",
-        "有效吞吐"
+        "Time to finish all valid trajectories",
+        "Effective trajectory throughput",
+        "Time spent switching roles and moving KV state"
       ],
       "sources": [
         {
@@ -265,21 +272,23 @@
     },
     {
       "id": "M5",
-      "title": "跨分片布局原子发布采样权重",
-      "prompt": "传送并校验新版本，使所有副本尽早正确服务；部分版本到达期间保持旧完整版本可用。",
+      "title": "Publish complete weights across sharding layouts",
+      "prompt": "Move a new policy from one learner to two samplers that use different tensor layouts. Implement packing, forwarding, integrity checks and version commit so replicas can serve their last complete version throughout a partial transfer.",
       "maturity": "catalogued",
       "wave": "C",
       "topics": [
-        "数据与恢复"
+        "Weight synchronization",
+        "Distributed training"
       ],
       "hardware": [
         "cuda-3"
       ],
-      "cloud": "一个 learner 与两个 sampler 使用两种布局，裁判显式注入漏块、错序与损坏。",
-      "oracle": "重组权重并比对每个副本 logprob 和版本状态。",
+      "cloud": "Three CUDA GPUs, one learner, two sampler replicas and two fixed layouts. The starter uses the verl checkpoint engine.",
+      "oracle": "Reassemble each replica and independently score fixed tokens. Test valid resharding as well as missing, reordered and corrupted chunks. Check that every advertised version can serve correctly.",
       "metrics": [
-        "全副本可服务延迟",
-        "learner 实际发送字节"
+        "Time until both replicas can serve the new version",
+        "Actual bytes sent by the learner",
+        "Version integrity and per-replica log-probability agreement"
       ],
       "sources": [
         {
@@ -301,22 +310,23 @@
     },
     {
       "id": "M6",
-      "title": "RL 服务故障后的恢复",
-      "prompt": "在分组件故障后恢复服务并完成全部训练更新，保住已提交进度。",
+      "title": "Recover RL services without duplicating training",
+      "prompt": "Resume an interrupted learner, sampler or controller from a valid snapshot. Reconnect components, retry in-flight groups and deduplicate observations so that confirmed samples contribute exactly once.",
       "maturity": "catalogued",
       "wave": "C",
       "topics": [
-        "数据与恢复"
+        "Runtime recovery",
+        "Training data"
       ],
       "hardware": [
         "cuda-2-3"
       ],
-      "cloud": "2–3 卡分别注入 trainer、sampler 与控制面故障。题库规定确认样本恰好入训一次及有效工作口径。",
-      "oracle": "审计样本版本、训练游标、快照与确认事件。",
+      "cloud": "Use two or three CUDA GPUs for a small verl trainer, sampler and controller. Provision a checkpoint store and independently interruptible workers.",
+      "oracle": "Inject failures at known points. Reconcile sample IDs, policy versions, data cursors and committed optimizer steps after recovery, and compare with a fault-free run.",
       "metrics": [
-        "首次恢复服务",
-        "全部更新墙钟",
-        "最终保留步的耗时占比"
+        "Time to first restored service",
+        "Time to complete all required updates including recomputation",
+        "Fraction of elapsed time spent on retained training steps"
       ],
       "sources": [
         {
@@ -338,23 +348,23 @@
     },
     {
       "id": "N02",
-      "title": "两卡精确全词表蒸馏",
-      "prompt": "优化跨卡传输和分块，在保持完整词表 KL 与学生梯度正确的条件下缩短整步。",
+      "title": "Distill the full vocabulary across two GPUs",
+      "prompt": "Run a frozen teacher on one GPU and a student on another. Change how teacher information is transferred and how the KL loss is chunked or overlapped, keeping the vocabulary, tokens and KL direction fixed.",
       "maturity": "catalogued",
       "wave": "C",
       "topics": [
-        "训练与数值"
+        "Model distillation",
+        "Distributed training"
       ],
       "hardware": [
         "cuda-2"
       ],
-      "cloud": "教师/学生各一张卡，固定教师 LM head 和蒸馏方向。",
-      "oracle": "传输并物化全 logits 的独立稠密 KL 与逐 token 学生梯度。",
+      "cloud": "Two CUDA GPUs and two small models. Vary the relationship between vocabulary size and hidden dimension to test transfer trade-offs.",
+      "oracle": "Compare each token’s full-vocabulary KL and the student gradients with a dense implementation that transmits complete teacher logits. Measure communication independently.",
       "metrics": [
-        "完整训练步耗时",
-        "实际通信量",
-        "额外 HBM",
-        "KL/梯度误差"
+        "Time for the complete distillation step",
+        "Actual cross-GPU bytes and extra HBM",
+        "Per-token KL and student-gradient error"
       ],
       "sources": [
         {
@@ -371,22 +381,23 @@
     },
     {
       "id": "N03",
-      "title": "将大轨迹张量送到训练分片",
-      "prompt": "按分片准备和传递训练张量，使所有有效 token 更早入训。",
+      "title": "Deliver large rollout tensors to training shards",
+      "prompt": "A memory-limited driver receives long trajectories containing tokens, MoE routes and images. Change payload transport, caching and shard-local retrieval so the trainer consumes each tensor in its assigned pack.",
       "maturity": "catalogued",
       "wave": "C",
       "topics": [
-        "数据与恢复"
+        "Training data",
+        "Distributed training"
       ],
       "hardware": [
         "cuda-1-2"
       ],
-      "cloud": "限制 driver RSS 与全进程内存；CPU 多进程并以 1–2 张卡的小模型消费真实训练张量。",
-      "oracle": "逐字段哈希、次序和 mask；独立计量 driver、全部进程及传输。",
+      "cloud": "A multiprocess Ray runtime, one or two CUDA GPUs and a 0.5B consumer model. Compare Ray object references with whole-batch aggregation.",
+      "oracle": "Check sample IDs, pack order, masks and per-field hashes at the consumer. Measure peak driver RSS, total process memory and bytes transferred, including copies made outside the driver.",
       "metrics": [
-        "全量入训墙钟",
-        "driver 峰值 RSS",
-        "全进程内存及传输字节"
+        "Time until the trainer consumes all valid tokens",
+        "Peak driver RSS and total process memory",
+        "Bytes transferred and field-integrity checks"
       ],
       "sources": [
         {
@@ -398,22 +409,23 @@
     },
     {
       "id": "N08",
-      "title": "异步蒸馏途中切换训练配方",
-      "prompt": "在继续工作时提交切换，追踪每个在途样本的归属并完成两版更新。",
+      "title": "Switch distillation recipes with requests in flight",
+      "prompt": "Change the active teacher and data mixture while asynchronous work continues. Requests already admitted belong to the old recipe. Requests admitted after the switch belong to the new one. Track ownership and acknowledgements through training.",
       "maturity": "catalogued",
       "wave": "C",
       "topics": [
-        "数据与恢复"
+        "Model distillation",
+        "Runtime recovery"
       ],
       "hardware": [
         "cuda-2"
       ],
-      "cloud": "两个常驻小教师与固定装载路径；以接收请求时的已提交版本绑定教师及配额。",
-      "oracle": "按接收事件独立恢复配方、教师评分及版本，核对各源配比。",
+      "cloud": "Two CUDA GPUs, two resident small teachers and AReaL or verl. Compare with draining all in-flight requests before switching recipes.",
+      "oracle": "Reconstruct each request’s recipe from admission events. Check exactly-once consumption, teacher scores, per-version sample quotas and the final data mixture.",
       "metrics": [
-        "总墙钟",
-        "切换停顿",
-        "错配和重复计数"
+        "Time to complete both recipes’ fixed work",
+        "Pause at the switch",
+        "Incorrectly attributed, duplicated or missing samples"
       ],
       "sources": [
         {
@@ -425,23 +437,23 @@
     },
     {
       "id": "N12",
-      "title": "从多分支研究日志恢复训练样本",
-      "prompt": "重建每一条分支真实可见的输入、动作和 mask 并送入训练。",
+      "title": "Rebuild branch-visible training samples from tool logs",
+      "prompt": "A research agent produces out-of-order tool events from parallel branches. Reconstruct the actual context, actions and loss mask visible to each branch, including partial and failed executions.",
       "maturity": "catalogued",
       "wave": "C",
       "topics": [
-        "数据与恢复"
+        "Training data",
+        "Agent trajectories"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "将分支日志变为乱序事件流，用裁判依赖图校验可见性；CPU 构建并由单卡固定训练器消费。",
-      "oracle": "从隐藏 DAG 独立还原工具配对与可见 token，核对终态及串行参考梯度。",
+      "cloud": "CPU event processing plus one CUDA GPU and a 0.5B training model. Use Hugging Face Datasets and the verl data path.",
+      "oracle": "Use an independent dependency graph to check tool-call pairing, terminal status, visible tokens and action masks. Compare the fixed trainer’s gradients with a serial reconstruction.",
       "metrics": [
-        "首批就绪延迟",
-        "全量构建墙钟",
-        "峰值内存",
-        "梯度误差"
+        "Time until the first training batch is ready",
+        "Peak memory and total construction time",
+        "Token, mask and gradient agreement"
       ],
       "sources": [
         {
@@ -453,22 +465,23 @@
     },
     {
       "id": "R4",
-      "title": "不中断训练进度的异步快照",
-      "prompt": "优化异步捕获与提交，在固定频率下缩短保存停顿与恢复后的总时间。",
+      "title": "Capture recoverable snapshots during training",
+      "prompt": "Overlap checkpoint capture and writes with training at a fixed save frequency. Manage buffer lifetimes and commit complete shards so the job can recover if interrupted during copying or writing.",
       "maturity": "catalogued",
       "wave": "C",
       "topics": [
-        "数据与恢复"
+        "Runtime recovery",
+        "Training data"
       ],
       "hardware": [
         "cuda-2-storage"
       ],
-      "cloud": "两张 CUDA 卡和可限速的本地存储，需要覆盖写入期间中断与恢复。",
-      "oracle": "恢复后核对模型、优化器、RNG、数据游标和后续每步。",
+      "cloud": "Two CUDA GPUs, rate-limited local storage, TorchTitan and PyTorch Distributed Checkpoint. Keep synchronous and upstream asynchronous save paths for comparison.",
+      "oracle": "Restore a completed snapshot and compare parameters, optimizer state, RNG, data cursor and subsequent deterministic updates. Include pending writes in the completion boundary.",
       "metrics": [
-        "保存停顿 P95",
-        "含故障恢复总时间",
-        "实际写入字节"
+        "p95 checkpoint pause during normal operation",
+        "Time to complete training including recovery",
+        "Bytes written and final durable snapshot"
       ],
       "sources": [
         {
@@ -480,22 +493,23 @@
     },
     {
       "id": "X6",
-      "title": "有限驻留下切换多个教师",
-      "prompt": "安排加载、淘汰与评分顺序以缩短整批请求完成时间。",
+      "title": "Score with eight teachers in two resident slots",
+      "prompt": "Serve requests for eight related teacher versions when only two can be resident at once. Schedule loading, prefetch, eviction and request batching to minimize the time to score all tokens.",
       "maturity": "catalogued",
       "wave": "C",
       "topics": [
-        "调度与并行"
+        "Model distillation",
+        "Model serving"
       ],
       "hardware": [
         "cuda-1-2"
       ],
-      "cloud": "八个同源小教师；每次最多驻留两个。LoRA 只能作为单列代理。",
-      "oracle": "逐 token 与独立加载指定教师的 logprob 比对。",
+      "cloud": "One or two CUDA GPUs with eight small teacher versions and a vLLM scoring service. Report adapter-only teacher experiments separately from full-checkpoint switches.",
+      "oracle": "Independently load the specified teacher for each request and compare token scores and version identity. Inspect resident weights and wait for the final transfer.",
       "metrics": [
-        "全部请求墙钟",
-        "峰值驻留",
-        "权重搬运字节"
+        "End-to-end time for the fixed scoring batch",
+        "Peak resident memory and bytes of weights moved",
+        "Per-teacher token-score error"
       ],
       "sources": [
         {
@@ -517,22 +531,23 @@
     },
     {
       "id": "M7",
-      "title": "受限显存下的 KV 存储精度",
-      "prompt": "调整缓存布局及舍入，在给定误差和显存预算下服务更长上下文并提高吞吐。",
+      "title": "Fit longer contexts with lower-precision KV storage",
+      "prompt": "Choose KV storage layouts, dequantization and rounding for a model with local and global attention. Serve the longest feasible context under a fixed memory limit and a specified approximation tolerance.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "训练与数值"
+        "KV memory",
+        "Numerical precision"
       ],
       "hardware": [
         "cuda-1-2"
       ],
-      "cloud": "以小型局部/全局混合注意力和固定显存上限测上下文容量。量化容差与原报告分开校准。",
-      "oracle": "独立 BF16 解码逐步检查指定数值、输出数及误差。",
+      "cloud": "Use one or two CUDA GPUs and a small hybrid-attention model. Measure native throughput on hardware that supports the chosen data path. CPU numerical simulation can establish error.",
+      "oracle": "Replay the same requests with a BF16 reference. Compare numerical error and audit the actual KV allocation and output count.",
       "metrics": [
-        "最大可服务上下文",
-        "整批吞吐",
-        "峰值 HBM 和误差"
+        "Maximum serviceable context length at the required accuracy",
+        "Throughput on a fixed request set",
+        "Peak GPU memory and deviation from BF16"
       ],
       "sources": [
         {
@@ -544,23 +559,23 @@
     },
     {
       "id": "N07",
-      "title": "局部 KV 缺失后有限回放",
-      "prompt": "在质量和持久空间约束内降低恢复时延。",
+      "title": "Restore missing local KV with bounded replay",
+      "prompt": "A session retains global attention KV but has lost its sliding-window state. Choose how much history to replay within a persistent-storage budget, allowing approximate recovery under a published quality tolerance.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "推理与缓存"
+        "KV memory",
+        "Runtime recovery"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "单卡全局/滑窗小模型，按持久字节约束和长文质量验收；目标集上校准并公开误差容差后才冻结。",
-      "oracle": "全前缀重算对照；审计旧全局 KV 摘要、下一 token 分布和长文质量。",
+      "cloud": "One CUDA GPU, vLLM and a small model mixing global and sliding-window attention. Calibrate quality tolerances before scoring recovery speed.",
+      "oracle": "Use full-prefix recomputation as the quality reference. Verify the saved global KV remains intact and compare next-token distributions and long-document task quality after each recovery.",
       "metrics": [
-        "质量与分布误差",
-        "恢复首 token 延迟",
-        "重算 tokens",
-        "持久字节"
+        "Restore-to-first-token latency at a fixed persistent byte count",
+        "Replayed tokens",
+        "Distribution error and long-context quality"
       ],
       "sources": [
         {
@@ -572,22 +587,23 @@
     },
     {
       "id": "N09",
-      "title": "按需从主存取 n-gram 参数行",
-      "prompt": "减少访问参数表的等待和 PCIe 流量，保持每个 token 的输出正确。",
+      "title": "Fetch n-gram embedding rows from host memory",
+      "prompt": "An input-dependent n-gram table is too large for HBM. Implement row retrieval, batched transfer and overlap for long prefills and incremental decoding. At each decode step, only tokens already produced are visible.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "推理与缓存"
+        "Memory management",
+        "Model serving"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "冻结 n-gram 代理层和哈希，参数超过 HBM 预算；decode 单步只能看到已生成 token。",
-      "oracle": "独立同步查表，逐行核对摘要、层输出及 logits。",
+      "cloud": "One CUDA GPU, a frozen small Transformers/PyTorch model and a host-resident n-gram table larger than the GPU budget. Compare synchronous retrieval and conventional page caching.",
+      "oracle": "Compare fetched rows, layer outputs and per-token logits against synchronous lookup with the same hash. Audit HBM and PCIe traffic across the entire request stream.",
       "metrics": [
-        "所有请求墙钟",
-        "PCIe 字节",
-        "峰值 HBM"
+        "Wall time for all requests",
+        "PCIe bytes and peak HBM",
+        "Row identity and logit agreement"
       ],
       "sources": [
         {
@@ -599,22 +615,23 @@
     },
     {
       "id": "N10",
-      "title": "跨卡分派完整矩阵的 Muon 更新",
-      "prompt": "安排完整矩阵在哪个 rank 更新以及如何重分片，减少慢 rank 等待。",
+      "title": "Balance full-matrix Muon updates across ranks",
+      "prompt": "Muon must update complete matrices, yet equal-sized parameter shards can have different compute costs. Schedule reconstruction, cross-rank assignment and communication for matrices with varied aspect ratios.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "训练与数值"
+        "Distributed training",
+        "Numerical precision"
       ],
       "hardware": [
         "cuda-2-4"
       ],
-      "cloud": "2–4 卡固定梯度、矩阵形状、动量与切片；整矩阵上的同一更新定义保持不变。",
-      "oracle": "逐步对比独立完整矩阵的参数和动量。",
+      "cloud": "Two to four CUDA GPUs with Megatron-LM and PyTorch, fixed gradients and sharding. Compare against an all-gather implementation that reconstructs each full matrix correctly.",
+      "oracle": "Compare every parameter and momentum tensor with a full-matrix Muon reference over consecutive steps. Restore the original sharding layout after each update.",
       "metrics": [
-        "最慢 rank 更新时间",
-        "通信量",
-        "各 rank 峰值 HBM"
+        "Time to complete the update on the slowest rank",
+        "Per-rank peak memory and communication bytes",
+        "Parameter and momentum agreement across steps"
       ],
       "sources": [
         {
@@ -631,22 +648,23 @@
     },
     {
       "id": "N11",
-      "title": "长序列线性注意力的跨卡状态传递",
-      "prompt": "实现两卡分片前后向，在序列间隔离状态并降低碎段开销。",
+      "title": "Pass recurrent attention state across sequence shards",
+      "prompt": "Split variable-length sequences across GPUs for linear attention. Transfer boundary states and schedule forward and backward computation without mixing states from different samples.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "训练与数值"
+        "Distributed training",
+        "Attention kernels"
       ],
       "hardware": [
         "cuda-2"
       ],
-      "cloud": "两卡固定线性注意力与分段位置，分开测单长段和许多碎段。",
-      "oracle": "单卡串行比对每 token 输出、反向梯度及相邻样本隔离。",
+      "cloud": "Two CUDA GPUs, PyTorch distributed and a small recurrent attention layer from flash-linear-attention. Compare with transferring the complete boundary state for each segment.",
+      "oracle": "Compare every token output and gradient with a single-GPU serial run. Check sequence isolation, including workloads with many short segments.",
       "metrics": [
-        "前后向墙钟",
-        "边界通信字节",
-        "逐 token 数值误差"
+        "Forward and backward wall time",
+        "Boundary communication bytes",
+        "Per-token output and gradient error"
       ],
       "sources": [
         {
@@ -658,22 +676,23 @@
     },
     {
       "id": "R2",
-      "title": "两卡装箱变长 rollout",
-      "prompt": "优化装箱、跨卡分配及备料，在不改变样本贡献的条件下完成更新。",
+      "title": "Pack uneven rollout lengths across two learners",
+      "prompt": "Pack a fixed training step’s variable-length sequences across two GPUs and prepare the next batch during optimization. Preserve token metadata, sample weights and attention boundaries.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "调度与并行"
+        "Training data",
+        "Distributed training"
       ],
       "hardware": [
         "cuda-2"
       ],
-      "cloud": "限两卡 0.5B，固定步级输入、逐 token 元数据及连续训练步。",
-      "oracle": "按样本独立前向，校验跨样本隔离、loss、权重与梯度。",
+      "cloud": "Two CUDA GPUs, a 0.5B model and the verl training data path. Compare against length bucketing or best-fit packing.",
+      "oracle": "Compare the packed computation with independent per-sample forwards and gradients. Check all sample IDs per step and verify that no attention crosses samples.",
       "metrics": [
-        "固定更新墙钟",
-        "慢 rank 时间",
-        "padding 量和有效 tokens/s"
+        "Wall time for the fixed number of updates",
+        "Slowest-rank step time",
+        "Padding volume and effective training tokens per second"
       ],
       "sources": [
         {
@@ -685,22 +704,23 @@
     },
     {
       "id": "R3",
-      "title": "以原采样候选集计算长轨迹概率",
-      "prompt": "在 HBM 上限内计算候选集归一化的概率及反传，优化完整训练步。",
+      "title": "Normalize long-rollout probabilities over the sampled nucleus",
+      "prompt": "Compute training log probabilities and gradients for long sequences using the candidate set recorded at each sampling step. Fit the output head and intermediates under a fixed GPU memory cap.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "训练与数值"
+        "Policy gradients",
+        "Numerical precision"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "32K–64K 词表，固定 candidate set、动作和 mask，小子集上可物化全 logits。",
-      "oracle": "独立全词表前向后按原候选集归一化；核对 logprob、loss 和梯度。",
+      "cloud": "One CUDA GPU, a small verl/PyTorch model with a 32K–64K vocabulary, fixed selected tokens and recorded candidate sets.",
+      "oracle": "Materialize dense logits for a reference subset, normalize over the recorded candidates, then compare action log probabilities, masked loss and gradients.",
       "metrics": [
-        "完整训练步耗时",
-        "峰值 HBM",
-        "可容纳最长序列"
+        "Full update time for fixed valid tokens",
+        "Peak HBM and longest sequence that fits",
+        "Per-token log-probability, loss and gradient error"
       ],
       "sources": [
         {
@@ -712,22 +732,23 @@
     },
     {
       "id": "T1",
-      "title": "压缩跨卡专家结果回传",
-      "prompt": "压缩并聚合专家输出，保持逐 token 输出和反向梯度在门槛内。",
+      "title": "Compress cross-GPU MoE combine traffic",
+      "prompt": "Encode, transmit and aggregate expert outputs in the combine phase of a tiny MoE. Reduce communication while preserving forward and backward results on inputs with occasional outliers.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "算子与通信"
+        "Expert parallelism",
+        "Numerical precision"
       ],
       "hardware": [
         "cuda-2"
       ],
-      "cloud": "两卡 tiny MoE，8–16 专家和离群值，限制可改范围为 combine。普通卡上模拟量化只测误差和实际传输。",
-      "oracle": "BF16 combine 独立结果、反向梯度及 rank 间传输字节。",
+      "cloud": "Two CUDA GPUs, 8–16 experts and a Megatron-LM BF16 communication baseline. Report native low-precision measurements on GPUs that implement the format.",
+      "oracle": "Compare each token and gradient with a BF16 combine. Count the actual transmitted values, scales and metadata under balanced and skewed expert routing.",
       "metrics": [
-        "整层时间含编解码",
-        "真实链路字节含 scale",
-        "输出和梯度误差"
+        "Full layer time including encoding and decoding",
+        "Measured cross-GPU bytes including scales",
+        "Forward and backward numerical error"
       ],
       "sources": [
         {
@@ -744,22 +765,23 @@
     },
     {
       "id": "X1",
-      "title": "给长上下文解码选历史 KV 块",
-      "prompt": "不同历史块对当前解码的贡献可能不同。设计自己的索引与选块器，以给定预算完成长上下文解码。",
+      "title": "Select useful history blocks during long-context decoding",
+      "prompt": "Different history blocks can matter differently to the current decoding step. Build an index and selector for a frozen model with all historical KV resident on the GPU. Complete the fixed workload within its quality and memory budgets.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "推理与缓存"
+        "Sparse attention",
+        "Model serving"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "保留全部历史 KV 于单卡 HBM，换成稠密小模型及通用分页 attention；每项质量容差正式发布前须以 dense 输出校准并公开。",
-      "oracle": "与全 attention 比较检索准确率、跨段问答及似然退化。",
+      "cloud": "One CUDA GPU with enough HBM for the complete history, a small dense Qwen model and a general FlashInfer paged-attention operator.",
+      "oracle": "Compare against dense attention on long-document retrieval, cross-passage answers and likelihood. Score decode time after the task’s quality thresholds have been calibrated and met.",
       "metrics": [
-        "质量过线的真实解码耗时",
-        "检索和跨段准确率",
-        "似然差及额外显存"
+        "End-to-end decode time on the fixed prompts",
+        "Retrieval and cross-passage answer accuracy",
+        "Likelihood change and indexing memory"
       ],
       "sources": [
         {
@@ -776,22 +798,23 @@
     },
     {
       "id": "X7",
-      "title": "树状多轮轨迹的批量训练",
-      "prompt": "布局树状轨迹并构造掩码，加速一个完整训练步。",
+      "title": "Share prefixes across branching training trajectories",
+      "prompt": "Several tool trajectories share most of a prefix and then diverge. Implement the batch layout, attention masks and backward pass so shared computation speeds up one complete training step.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "训练与数值"
+        "Training data",
+        "Policy gradients"
       ],
       "hardware": [
         "cuda-1-2"
       ],
-      "cloud": "在 1–2 卡固定样本权重和优化器，用可独立重算的分支核对前后向。",
-      "oracle": "各分支独立前向与反传，按样本权重聚合后核对输出和梯度。",
+      "cloud": "One or two CUDA GPUs with AReaL or PyTorch. Freeze the optimizer and compare against an existing prefix-reuse baseline.",
+      "oracle": "Run each branch independently and aggregate gradients using its fixed sample weight. Compare branch outputs and the combined update, including branches with rewritten context.",
       "metrics": [
-        "完整步耗时",
-        "梯度及分支误差",
-        "峰值显存"
+        "Full training-step wall time",
+        "Per-branch output error and aggregate gradient error",
+        "Peak GPU memory"
       ],
       "sources": [
         {
@@ -813,22 +836,23 @@
     },
     {
       "id": "X8",
-      "title": "根据 rollout 路由放置 MoE 专家",
-      "prompt": "决定专家放置和短期副本，缩短包含搬运的训练步。",
+      "title": "Place MoE experts using rollout routing records",
+      "prompt": "Use the previous rollout’s token-to-expert assignments to place experts or temporary replicas across GPUs. Keep routing fixed and include weight movement and replica synchronization in training-step time.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "调度与并行"
+        "Expert parallelism",
+        "Distributed training"
       ],
       "hardware": [
         "cuda-2"
       ],
-      "cloud": "用固定两卡小 MoE 及显存预算，包含每步迁移与同步成本。",
-      "oracle": "独立核对 token→专家分配、输出和梯度。",
+      "cloud": "Two CUDA GPUs, a small Megatron-LM MoE, fixed routes and a fixed memory budget.",
+      "oracle": "Check every token’s route, output and gradient against the original placement. Compare with static and historical-average placement as expert load changes.",
       "metrics": [
-        "完整训练步墙钟",
-        "迁移字节",
-        "最慢 rank 用时"
+        "Wall time for a complete training step",
+        "Weight migration bytes and peak memory",
+        "Slowest-rank time and gradient agreement"
       ],
       "sources": [
         {
@@ -850,22 +874,23 @@
     },
     {
       "id": "X9",
-      "title": "训练与采样共享冻结视觉特征",
-      "prompt": "缓存并传输正确版本的图像特征，使规定训练工作更早完成。",
+      "title": "Reuse visual features between rollout and training",
+      "prompt": "The same image can appear repeatedly across tool turns and training batches. Cache and transfer frozen vision features while accounting for crop parameters, preprocessing and model revision in cache identity.",
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
-        "推理与缓存"
+        "Multimodal training",
+        "Feature caching"
       ],
       "hardware": [
         "cuda-1-2"
       ],
-      "cloud": "小 ViT 及投影，双侧预处理一致，隐藏裁剪和版本变化以测试失效。",
-      "oracle": "独立视觉重算并比对特征、LM loss 和梯度。",
+      "cloud": "One or two CUDA GPUs with verl, Transformers, a small frozen ViT and its projection layer. Use consistent preprocessing on both sides.",
+      "oracle": "Independently re-encode the inputs and compare vision features, language-model loss and gradients. Test the same source image under different crops and encoder revisions.",
       "metrics": [
-        "训练墙钟",
-        "视觉编码实际调用数",
-        "特征及梯度误差"
+        "Training time for the full workload",
+        "Actual vision-encoder call count",
+        "Feature, loss and gradient agreement"
       ],
       "sources": [
         {
@@ -887,21 +912,23 @@
     },
     {
       "id": "M8",
-      "title": "运行中调整训练作业容量",
-      "prompt": "选择分配、排空与重配置时机，减少容量变更导致的停顿。",
+      "title": "Resize a running RL job at safe boundaries",
+      "prompt": "Add or remove a worker while an RL job is running. Choose when to drain work, apply a topology-compatible assignment and resume from a valid configuration boundary.",
       "maturity": "catalogued",
       "wave": "E",
       "topics": [
-        "调度与并行"
+        "Rollout scheduling",
+        "Distributed training"
       ],
       "hardware": [
         "cuda-3-4"
       ],
-      "cloud": "缩到 3–4 worker，只增减一个 worker 并显式计排空时间。",
-      "oracle": "验证拓扑、边界、训练版本、样本完整性及资源时间线。",
+      "cloud": "Three or four CUDA workers with a known interconnect topology and checkpoint boundaries. Compare with a static split and a full-job restart.",
+      "oracle": "Replay capacity changes and check worker topology, sample identities, policy versions and completed updates. Charge for all draining, reconfiguration and restart time.",
       "metrics": [
-        "GPU 小时",
-        "停顿及全部更新墙钟"
+        "GPU-hours for the fixed job",
+        "Service pause during resizing",
+        "Time to complete the prescribed updates"
       ],
       "sources": [
         {
@@ -913,22 +940,23 @@
     },
     {
       "id": "N06",
-      "title": "投机解码后恢复被接受前缀的循环状态",
-      "prompt": "恢复到最后被接受 token 的精确状态，再继续生成。",
+      "title": "Roll back recurrent state after a rejected draft",
+      "prompt": "Speculative verification advances a recurrent layer beyond the last token the target accepts. Change which states are saved, committed or restored so the next decode step starts from the accepted prefix.",
       "maturity": "catalogued",
       "wave": "E",
       "topics": [
-        "推理与缓存"
+        "Speculative decoding",
+        "Memory management"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "单卡小循环模型和固定验证器，另一循环层测迁移。",
-      "oracle": "逐 token 单步参考核对接受路径、中间状态和之后的分布。",
+      "cloud": "One CUDA GPU, small frozen target/draft models, PyTorch and flash-linear-attention. Compare against storing a complete state at every draft position.",
+      "oracle": "Compare state and next-token distributions with a single-token recurrent reference. Exercise full rejection, partial acceptance, full acceptance and subsequent generation.",
       "metrics": [
-        "整批生成墙钟",
-        "真实状态读写字节",
-        "状态及分布误差"
+        "End-to-end generation time",
+        "Actual bytes read and written for recurrent state",
+        "State and next-token distribution error"
       ],
       "sources": [
         {
@@ -950,22 +978,23 @@
     },
     {
       "id": "N13",
-      "title": "变长 RL 训练的算子调优冷启动",
-      "prompt": "在保持 loss 和梯度正确的条件下减少从空缓存到有效更新的等待。",
+      "title": "Reduce autotuning cold starts for variable-length training",
+      "prompt": "Variable-length RL packs repeatedly trigger kernel configuration searches. Choose which configurations to search and reuse under a fixed tuning budget, starting with empty compilation and tuning caches.",
       "maturity": "catalogued",
       "wave": "E",
       "topics": [
-        "算子与通信"
+        "GPU kernels",
+        "Training throughput"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "使用 275M 或 450M 模型、空调优/编译缓存及有限搜索预算，在未见 pack 上重新校准。",
-      "oracle": "逐形状正确前后向对照 loss/梯度；核查缓存初态及调优实际消耗。",
+      "cloud": "One CUDA GPU, an Olmicro 275M or 450M model and flash-linear-attention. Compare per-shape tuning with a fixed configuration tuned in advance.",
+      "oracle": "Compare losses and gradients against per-shape tuning. Inspect the initial cache and measure through the first valid update and a fixed series of updates on previously unseen pack lengths.",
       "metrics": [
-        "首步冷启动",
-        "固定步总时长",
-        "长稳态吞吐"
+        "Cold-start time to the first valid update",
+        "Total time for the fixed update count",
+        "Long-run steady-state throughput"
       ],
       "sources": [
         {
@@ -977,22 +1006,23 @@
     },
     {
       "id": "N14",
-      "title": "混合循环模型命中前缀后的精确续跑",
-      "prompt": "选择跨请求保存与恢复的检查点以减少精确续跑前的重放。",
+      "title": "Resume a speculative drafter after a prefix-cache hit",
+      "prompt": "A hybrid model has a prefix-cache hit, but its draft head still needs the target’s last hidden state. Choose where to checkpoint, what to evict and how to restore that state within a fixed cache budget.",
       "maturity": "catalogued",
       "wave": "E",
       "topics": [
-        "推理与缓存"
+        "Speculative decoding",
+        "KV memory"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "在缓存容量约束下使用小 Mamba/attention target 与固定草稿头，控制共享前缀分叉。",
-      "oracle": "全冷逐步运行独立核对最后隐藏态、下一 logits 和后续状态。",
+      "cloud": "One CUDA GPU, vLLM, a small Mamba/attention target and a fixed draft head. Compare cold execution with coarse-grained checkpoints.",
+      "oracle": "Run the target and draft head from scratch to check the first restored hidden state, next-token logits and subsequent recurrent state. Exercise requests that fork from a shared prefix.",
       "metrics": [
-        "命中后首 token 延迟",
-        "真实重放 token 数",
-        "全负载墙钟"
+        "Latency to the first token after resuming",
+        "Number of tokens actually replayed",
+        "Wall time for the full request stream"
       ],
       "sources": [
         {
@@ -1004,22 +1034,23 @@
     },
     {
       "id": "T4",
-      "title": "在三阶段间分配 CUDA Graph 预算",
-      "prompt": "选择各阶段的图捕获形状和复用策略，未命中时正确回退。",
+      "title": "Budget CUDA Graphs across speculative decoding stages",
+      "prompt": "Allocate a fixed CUDA Graph memory budget across prefill, drafting and verification. Choose capture shapes, graph reuse and fallback behavior as the batch mix changes.",
       "maturity": "catalogued",
       "wave": "E",
       "topics": [
-        "推理与缓存"
+        "GPU kernels",
+        "Speculative decoding"
       ],
       "hardware": [
         "cuda-single"
       ],
-      "cloud": "单卡小型 target/draft，固定图显存与投机策略，分别考察冷启动及长稳态。",
-      "oracle": "逐步对照 eager greedy token 并审计峰值显存。",
+      "cloud": "One CUDA GPU with a small SGLang target/draft pair. Compare against the upstream default graph configuration on both short jobs and long-running traffic.",
+      "oracle": "Compare every greedy token against eager execution with the same target and draft models. Account for graph capture during cold start and enforce the memory limit.",
       "metrics": [
-        "冷/热整批时间",
-        "P95 延迟",
-        "实际图占用及峰值 HBM"
+        "Cold-start and steady-state completion time",
+        "p95 request latency",
+        "Graph allocation and peak GPU memory"
       ],
       "sources": [
         {
@@ -1031,22 +1062,23 @@
     },
     {
       "id": "X5",
-      "title": "为成组 rollout 的长尾分配快速通道",
-      "prompt": "分配快速通道或迁移长尾轨迹，更早完成规定组更新。",
+      "title": "Route straggling rollout groups to a fast decoder",
+      "prompt": "A few long trajectories delay group updates. Decide when to move an in-flight trajectory from the ordinary decode lane to a faster lane with fixed capacity. Account for rebuilding or moving its KV state.",
       "maturity": "catalogued",
       "wave": "E",
       "topics": [
-        "调度与并行"
+        "Rollout scheduling",
+        "Model serving"
       ],
       "hardware": [
         "cuda-3"
       ],
-      "cloud": "1 learner + 2 sampler，两种解码通道成本经独立校准并计入 KV 迁移。",
-      "oracle": "审计组成员、策略版本、迁移 KV 和更新计数。",
+      "cloud": "One training GPU and two sampling GPUs. Calibrate the two decode lanes at their fixed capacities before evaluating the routing policy.",
+      "oracle": "Audit group completeness, policy version and migration cost. Compare with a scheduler that prioritizes groups closest to completion, then measure through the prescribed learner update.",
       "metrics": [
-        "整组更新时间",
-        "两通道占用",
-        "版本滞后及迁移成本"
+        "Wall time through the final required update",
+        "Policy-version lag",
+        "Lane occupancy and KV migration cost"
       ],
       "sources": [
         {
@@ -1060,9 +1092,9 @@
           "locator": "Fig. 3, Fast MegaEngine and semi-async iteration timeline."
         },
         {
-          "title": "MiniMax闫俊杰：从M3失利到M4领头羊，但它只有50分｜演讲全文",
+          "title": "MiniMax Partner Day 2026: Junjie Yan’s keynote (edited transcript)",
           "url": "https://m.sohu.com/a/1111065513_553580",
-          "locator": "慢任务切换更快推理的演讲段；音译和英文名的对应待核。"
+          "locator": "Passage on moving slow trajectories to a faster inference lane. The transcript’s phonetic term has not been identified with an English product name."
         },
         {
           "title": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints",

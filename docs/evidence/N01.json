@@ -1,0 +1,106 @@
+{
+  "task": "N01",
+  "version": "0.1.0",
+  "split": "public",
+  "seed": 42,
+  "profile": "cpu-smoke",
+  "device": "Apple M4 CPU, arm64",
+  "scope": "One CPU training step with the tiny causal model and the fixed Qwen tokenizer. Loss is normalized by valid actions. The gradient and update fields are maximum absolute errors over parameters.",
+  "leaderboard_eligible": false,
+  "runs": [
+    {
+      "run_id": "20261206T230619Z-85a38a8afa",
+      "implementation": "Submitted original-action patch",
+      "status": "passed",
+      "expected_actions": 15,
+      "effective_actions": 15,
+      "turns": 6,
+      "total_loss": 0.009453922842253031,
+      "reference_total_loss": 0.009453922842253052,
+      "max_absolute_errors": {
+        "logprob": 4.440892098500626e-16,
+        "loss": 2.0816681711721685e-17,
+        "gradient": 9.125486824523854e-12,
+        "update": 2.2815083156046967e-13
+      },
+      "checks": {
+        "action_ids_order": true,
+        "actual_context": true,
+        "prompt_and_tool_mask": true,
+        "action_mask": true,
+        "sampling_logprobs": true,
+        "advantage": true,
+        "fixed_work": true,
+        "logprob": true,
+        "loss": true,
+        "gradient": true,
+        "update": true,
+        "complete_logprob_keys": true,
+        "sampler_replay": true
+      },
+      "thresholds": {
+        "logprob": 1e-10,
+        "loss": 1e-10,
+        "gradient": 3e-07,
+        "update": 1e-08
+      },
+      "first_divergence": null
+    },
+    {
+      "run_id": "20261206T230619Z-81b9b7082d",
+      "implementation": "Submitted retokenization patch",
+      "status": "failed",
+      "expected_actions": 15,
+      "effective_actions": 14,
+      "turns": 6,
+      "total_loss": 0.05774825066431841,
+      "reference_total_loss": 0.009453922842253052,
+      "max_absolute_errors": {
+        "logprob": 32.08793579758043,
+        "loss": 0.04829432782206536,
+        "gradient": 0.018370514513450925,
+        "update": 0.00045926286283631823
+      },
+      "checks": {
+        "action_ids_order": false,
+        "actual_context": true,
+        "prompt_and_tool_mask": true,
+        "action_mask": false,
+        "sampling_logprobs": false,
+        "advantage": true,
+        "fixed_work": false,
+        "logprob": false,
+        "loss": false,
+        "gradient": false,
+        "update": false,
+        "complete_logprob_keys": false,
+        "sampler_replay": true
+      },
+      "thresholds": {
+        "logprob": 1e-10,
+        "loss": 1e-10,
+        "gradient": 3e-07,
+        "update": 1e-08
+      },
+      "first_divergence": {
+        "sample": "s0",
+        "turn": 0,
+        "action": 0,
+        "expected": [
+          220
+        ],
+        "observed": [
+          293
+        ],
+        "expected_ids": [
+          220,
+          65
+        ],
+        "observed_ids": [
+          293
+        ],
+        "decoded": " b"
+      }
+    }
+  ]
+}

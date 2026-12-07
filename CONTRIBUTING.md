@@ -1,9 +1,13 @@
-# 参与 FrontierLabBench
+# Contribute to FrontierLabBench
 
-在[题库](https://jinzijian.github.io/FrontierLabBench/#catalog)选一道题，从题卡里的入口创建预填题号的 Issue。也可以直接选择以下表单。
+Choose a task in the [catalog](https://jinzijian.github.io/FrontierLabBench/#catalog). Each task card links its report, identifies the required hardware, and opens a GitHub issue form with the task ID already filled in. Maintainers can follow up in the issue thread.
 
-- [贡献 verifier](https://github.com/jinzijian/FrontierLabBench/issues/new?template=verifier.yml)。描述固定工作量、独立参考和资源计数。提供一份可通过的补丁、一份应被拒绝的补丁，以及首个偏差的复现命令。
-- [贡献 Docker 环境](https://github.com/jinzijian/FrontierLabBench/issues/new?template=docker.yml)。注明架构、驱动、CUDA、依赖、模型 revision 和镜像 digest，给出离线启动及验证命令。
-- [贡献云硬件或实测](https://github.com/jinzijian/FrontierLabBench/issues/new?template=cloud.yml)。注明云服务、区域、实例型号、显卡数量与显存、NVMe 挂载和可用机时。M3 需要双卡型双向测量，X2 需要可归因的本地盘读数。
+| Contribution | What to include |
+| --- | --- |
+| [Build a verifier](https://github.com/jinzijian/FrontierLabBench/issues/new?template=verifier.yml) | Identify the work that must finish, the independent reference, and the resource counters. Describe one patch that should pass and one plausible error the verifier should catch. A command that reproduces the first discrepancy helps reviewers. |
+| [Package a Docker environment](https://github.com/jinzijian/FrontierLabBench/issues/new?template=docker.yml) | Give the target profile, base image digest, runtime and dependency versions, model revision, and an offline launch command. State which public starter and workload you ran. |
+| [Offer cloud hardware or measurements](https://github.com/jinzijian/FrontierLabBench/issues/new?template=cloud.yml) | Give the provider, region, instance type, GPU model and count, available time, and local storage. For X2, include the scratch mount and how you verified physical reads. For M3, explain how the runner accesses both card types and checks that both paths loaded identical weights. |
 
-Issue 内容公开。使用 GitHub 用户名跟进；访问凭据请通过所属平台的私有授权流程处理。公开开发样例位于 [starters](starters)。
+For example, an AWS hardware offer can specify the EC2 instance type, region, GPU memory, and whether the proposed scratch volume is local NVMe instance storage. A single GPU can support N01. M3's heterogeneous measurement requires both an A100 and an H100.
+
+When sharing results, include the task and version, profile, command, patch, seed, and run ID if a judge generated one. Label CPU checks, simulations, and GPU measurements explicitly. Issue threads are public. Share access credentials through your organization's private authorization process.

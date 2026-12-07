@@ -1,17 +1,36 @@
 # FrontierLabBench
 
-从前沿 LLM 技术报告提取可复测的 RL 基础设施问题，用固定负载评估 coding agent 提交的代码补丁。2026-12-06 快照含 34 道选题、14 份主要材料和 6 份辅助材料。
+FrontierLabBench tests whether a coding agent can fix a real RL infrastructure problem under a fixed workload and resource budget. Each task starts from a section, figure, or experiment in a technical report. The agent submits a patch, and an independent judge checks what work completed, whether its outputs are correct, and how much time and memory it used.
 
-[浏览题库](https://jinzijian.github.io/FrontierLabBench/) · [贡献指南](CONTRIBUTING.md) · [公开题卡 JSON](docs/catalog.json)
+[Browse the task catalog](https://jinzijian.github.io/FrontierLabBench/) · [Read the public task data](docs/catalog.json) · [Contribute](CONTRIBUTING.md)
 
-| 首批任务 | 可复现的开发工作 | 待贡献的真机校准 |
+The December 6, 2026 snapshot covers 34 tasks from 14 primary sources and six supporting sources. Three tasks have public starters that run offline with Python 3.9 or later and the standard library.
+
+| Task | What you can run locally | Hardware needed for calibration |
 | --- | --- | --- |
-| [N01](starters/N01) | 多轮重新分词，核对真实动作、loss 和梯度 | 单张 CUDA GPU，约 0.5B 模型 |
-| [M3](starters/M3) | 训练与增量采样的逐 token logprob | 一张 A100 加一张 H100，双方向比较 |
-| [X2](starters/X2) | 逐事件提供 KV 页，验证内容、容量和 attention 输出 | 一张 GPU 加 Linux 本地 NVMe，计量实际读取 |
+| [N01 · Rollout action alignment](starters/N01) | Inspect a tool conversation with two valid tokenizations of the same text, then run a training step on a tiny causal model. | One CUDA GPU for a full training step with Qwen2.5-0.5B. |
+| [M3 · Training and decoding probabilities](starters/M3) | Score the same target tokens via causal training and incremental decoding in a small numerical model. | One A100 and one H100 visible to the same runner for comparisons in both directions. |
+| [X2 · Paging the KV cache](starters/X2) | Replay page-reveal and consumption events and inspect the transfers requested by the cache planner. | A Linux CUDA host with local NVMe storage and a way to verify direct reads. |
 
-当前公开结果为开发验证；正式 GPU 档位仍待校准。维护者可从官网选取题号，通过 GitHub Issues 提供验证器、Docker 环境或云硬件。
+CPU development checks have run for all three tasks. Formal GPU calibration and release thresholds are pending.
 
-## 本地预览
+## Run a starter
 
-在仓库根目录执行 `python3 -m http.server --directory docs 8000`，打开 `http://localhost:8000`。每个 starter 自带运行说明。GitHub Pages 从 `main` 分支的 `/docs` 发布，提交到该分支后由 GitHub 更新。
+From the root of a clone, run the N01 example.
+
+```sh
+cd starters/N01
+python3 develop.py
+```
+
+The output shows the action count, loss, elapsed time, and sampled and retokenized IDs for each turn. Each starter README describes its editable file, profiler command, and patch format.
+
+## Preview the website locally
+
+From the repository root, run the following command and open [the local preview](http://localhost:8000).
+
+```sh
+python3 -m http.server --bind 127.0.0.1 --directory docs 8000
+```
+
+The hosted site uses GitHub Pages with the `main` branch and the `/docs` folder.

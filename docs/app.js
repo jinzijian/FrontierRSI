@@ -23,14 +23,14 @@ for (const [selector, date] of [
 }
 const cases = window.FLB_CASES;
 const repo = window.FLB_REPO || "https://github.com/jinzijian/FrontierRSI";
-const tabs = [...document.querySelectorAll("[data-example]")];
-const examples = {
-  X2: { area: localized("Storage I/O", "存储 I/O"), outcomes: ["passed", "passed", "rejected"] },
-  M3: {
-    area: localized("Numerical precision", "数值精度"),
-    outcomes: ["passed", "rejected", "limit"],
-  },
-  N01: { area: localized("Training data", "训练数据"), outcomes: ["passed", "rejected", "limit"] },
+const tabs = [...document.querySelectorAll(".case-tabs [data-example]")];
+const track = byId("case-panel");
+const slides = [...track.querySelectorAll(":scope > [data-slide]")];
+const resultsPanel = byId("demo-results");
+const outcomes = {
+  X2: ["passed", "passed", "rejected"],
+  M3: ["passed", "rejected", "limit"],
+  N01: ["passed", "rejected", "limit"],
 };
 const statusName = {
   executable: localized("CPU starter", "CPU 可运行"),
@@ -87,7 +87,7 @@ function renderOutput() {
   const lines = trace ? demo.steps : demo.evidence;
   byId("console-data").replaceChildren(
     ...lines.map((entry, index) => {
-      const type = trace ? "trace" : examples[state.example].outcomes[index];
+      const type = trace ? "trace" : outcomes[state.example][index];
       const marker = { passed: "✓", rejected: "×", limit: "·", trace: "›" }[
         type
       ];
@@ -105,7 +105,7 @@ function renderOutput() {
   );
 }
 
-function showExample(id, view = "checks") {
+function renderExample(id, view) {
   state.example = id;
   state.view = view;
   tabs.forEach((tab) => {
@@ -113,15 +113,18 @@ function showExample(id, view = "checks") {
     tab.setAttribute("aria-selected", String(selected));
     tab.tabIndex = selected ? 0 : -1;
   });
+  const index = slides.findIndex((slide) => slide.dataset.slide === id);
+  for (const slide of slides) {
+    const active = slide.dataset.slide === id;
+    if (!active && slide.contains(document.activeElement)) byId("tab-" + id).focus({ preventScroll: true });
+    slide.inert = !active;
+    slide.setAttribute("aria-hidden", String(!active));
+  }
+  byId("example-prev").disabled = index === 0;
+  byId("example-next").disabled = index === slides.length - 1;
+  byId("example-position").textContent = (index + 1) + " / " + slides.length;
+  resultsPanel.dataset.exampleActive = id;
   const demo = cases[id];
-  byId("case-panel").setAttribute("aria-labelledby", "tab-" + id);
-  byId("case-kind").textContent = examples[id].area;
-  byId("case-title").textContent = demo.name;
-  byId("case-task").textContent = demo.task;
-  byId("case-verify").textContent = demo.verify;
-  byId("case-card").href = "#case-" + id;
-  byId("case-source").textContent = demo.source.label + " ↗";
-  byId("case-source").href = demo.source.url;
   byId("case-artifact").href = demo.artifact;
   byId("starter-command").textContent = demo.command;
   byId("starter-files").href = repo + "/tree/main/starters/" + id;
@@ -129,9 +132,68 @@ function showExample(id, view = "checks") {
   renderOutput();
 }
 
+function writeExampleHash(id) {
+  const hash = "#example-" + id;
+  if (location.hash !== hash) history.replaceState(null, "", hash);
+}
+
+// Measure the distance between actual cards so gaps and fractional widths count.
+function slideOffset(slide) {
+  const offset = slide.getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
+  return Math.min(offset, track.scrollWidth - track.clientWidth);
+}
+
+let targetSlide = null;
+let scrollIdle = 0;
+function showExample(id, view = "checks", { fromControl = false } = {}) {
+  const slide = slides.find((item) => item.dataset.slide === id);
+  if (!slide) return;
+  renderExample(id, view);
+  if (fromControl) writeExampleHash(id);
+  clearTimeout(scrollIdle);
+  const left = slideOffset(slide);
+  const animate = fromControl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  targetSlide = animate && Math.abs(track.scrollLeft - left) > 2 ? slide : null;
+  track.scrollTo({ left, behavior: animate ? "smooth" : "instant" });
+}
+
+function commitScroll() {
+  clearTimeout(scrollIdle);
+  if (!track.clientWidth || detail.open) return;
+  // Ignore a delayed event from a previous move while an explicit target is
+  // still approaching. A pointer, wheel, or keyboard gesture cancels that target.
+  if (targetSlide && Math.abs(track.scrollLeft - slideOffset(targetSlide)) > 2) return;
+  targetSlide = null;
+  const nearest = slides.reduce((best, slide) =>
+    Math.abs(slideOffset(slide) - track.scrollLeft) < Math.abs(slideOffset(best) - track.scrollLeft) ? slide : best);
+  if (nearest.dataset.slide !== state.example) {
+    renderExample(nearest.dataset.slide, "checks");
+    writeExampleHash(nearest.dataset.slide);
+  }
+}
+for (const event of ["pointerdown", "wheel", "keydown"])
+  track.addEventListener(event, () => { targetSlide = null; }, { passive: true });
+if ("onscrollend" in track) {
+  track.addEventListener("scrollend", commitScroll);
+} else {
+  track.addEventListener("scroll", () => {
+    clearTimeout(scrollIdle);
+    scrollIdle = setTimeout(commitScroll, 150);
+  }, { passive: true });
+}
+
+let trackWidth = track.clientWidth;
+new ResizeObserver(() => {
+  if (trackWidth === track.clientWidth) return;
+  trackWidth = track.clientWidth;
+  const selected = slides.find((slide) => slide.dataset.slide === state.example);
+  targetSlide = null;
+  track.scrollTo({ left: slideOffset(selected), behavior: "instant" });
+}).observe(track);
+
 function selectExample(tab) {
-  showExample(tab.dataset.example);
-  history.replaceState(null, "", "#example-" + tab.dataset.example);
+  const id = tab.dataset.example;
+  showExample(id, id === state.example ? state.view : "checks", { fromControl: true });
 }
 
 tabs.forEach((tab, index) => {
@@ -145,13 +207,25 @@ tabs.forEach((tab, index) => {
     }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    tabs[next].focus();
+    tabs[next].focus({ preventScroll: true });
     selectExample(tabs[next]);
   });
 });
-byId("inspect-trace").addEventListener("click", () =>
-  showExample("X2", "trace"),
-);
+for (const [button, delta] of [["example-prev", -1], ["example-next", 1]]) {
+  byId(button).addEventListener("click", () => {
+    const index = tabs.findIndex((tab) => tab.dataset.example === state.example);
+    const next = tabs[index + delta];
+    if (next) selectExample(next);
+  });
+}
+for (const slide of slides) {
+  slide.querySelector("[data-trace]").addEventListener("click", (event) => {
+    event.preventDefault();
+    showExample(slide.dataset.slide, "trace", { fromControl: true });
+    byId("show-trace").focus({ preventScroll: true });
+    resultsPanel.scrollIntoView({ block: "start" });
+  });
+}
 for (const view of ["checks", "trace", "code"]) {
   byId("show-" + view).addEventListener("click", () => {
     state.view = view;
@@ -423,6 +497,7 @@ window.FLB_VIEW = {
       task: detail.open ? location.hash.slice("#case-".length) : null,
       previousHash,
       openerId: returnFocus?.id || "",
+      openerSlide: returnFocus?.closest("[data-slide]")?.dataset.slide || "",
       hardwareOpen: byId("hardware").open,
     };
   },
@@ -445,9 +520,9 @@ window.FLB_VIEW = {
       const prior = typeof saved.previousHash === "string" ? saved.previousHash : "";
       previousHash = /^#[\w-]*$/.test(prior) && !prior.startsWith("#case-") ? prior : "#catalog";
       const opener = typeof saved.openerId === "string" ? byId(saved.openerId) : null;
-      returnFocus = opener?.getAttribute("href") === dialogHash
-        ? opener
-        : byId("rows").querySelector(`a[href="${dialogHash}"]`);
+      const slideLink = saved.openerSlide === task.id && byId("panel-" + task.id)?.querySelector("[data-case-detail]");
+      returnFocus = opener?.getAttribute("href") === dialogHash ? opener
+        : slideLink || byId("rows").querySelector(`a[href="${dialogHash}"]`);
       // The previous browser-history entry can belong to the other language.
       openedHere = false;
       if (location.hash !== dialogHash) history.replaceState(null, "", dialogHash);

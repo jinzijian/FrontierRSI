@@ -1,12 +1,5 @@
 window.FLB_CASES = {
   "X2": {
-    "name": "Decode with six KV cache slots",
-    "task": "A decoder needs 19 distinct KV pages. Its device cache holds four, and its host cache holds two. Write a read-ahead and eviction policy that can act only after a layer reveals its page IDs.",
-    "verify": "The zero-fill patch produces all 12 outputs. The verifier hashes the bytes consumed by attention and catches the first wrong page at layer 0, page 3.",
-    "source": {
-      "label": "MiniMax M4 · §3.3.2, Fig. 11",
-      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf#page=21"
-    },
     "steps": [
       {
         "label": "Pages revealed",
@@ -42,13 +35,6 @@ window.FLB_CASES = {
     "artifact": "evidence/X2.json"
   },
   "M3": {
-    "name": "Score an action before forcing it",
-    "task": "The learner scores a full causal prefix. The sampler decodes one token at a time. Make the two paths agree on the log probability of each fixed target token, even when they use different reduction orders.",
-    "verify": "The CPU verifier compares 80 scores against a full-vocabulary reference. For token 27, forcing the target before scoring turns a 1.13% probability into 100%.",
-    "source": {
-      "label": "Microsoft Rocket · Numerical parity, Fig. 6",
-      "url": "https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/"
-    },
     "steps": [
       {
         "label": "Fixed target",
@@ -84,13 +70,6 @@ window.FLB_CASES = {
     "artifact": "evidence/M3.json"
   },
   "N01": {
-    "name": "Keep the two actions behind one token",
-    "task": "After a tool call, the chat template turns two sampled actions into one token with identical text. Build a training batch that preserves the context, token ID, and old log probability of every sampled action.",
-    "verify": "The verifier replays six turns and checks all 15 actions, the gradient, and one parameter update. Re-encoding the text drops an action and changes the gradient by 0.01837 at its worst coordinate.",
-    "source": {
-      "label": "Mistral Large 4 · §4.4.2, p. 15",
-      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf#page=15"
-    },
     "steps": [
       {
         "label": "Decoded text",

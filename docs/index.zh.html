@@ -21,14 +21,14 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=1.0-bilingual" />
+    <link rel="stylesheet" href="./style.css?v=1.0-examples" />
     <script defer src="./language.js?v=1"></script>
     <script defer src="./site-config.js?v=frontierrsi-1.0"></script>
     <script defer src="./catalog-data.zh.js?v=1.0-bilingual"></script>
-    <script defer src="./cases.zh.js"></script>
+    <script defer src="./cases.zh.js?v=2"></script>
     <script defer src="./starter-code.js"></script>
     <script defer src="./page-diagram.js?v=2"></script>
-    <script defer src="./app.js?v=1.0-bilingual"></script>
+    <script defer src="./app.js?v=1.0-examples"></script>
     <script defer src="./organization-rail.js?v=2"></script>
   </head>
   <body id="top">
@@ -81,7 +81,7 @@
       <section id="organizations" class="section organization-rail" aria-labelledby="organizations-title">
         <div class="section-head">
           <h2 id="organizations-title">这些题目来自哪里？</h2>
-          <a class="download" href="./sources.zh.html#reports">来源索引</a>
+          <div class="source-nav"><a class="download" href="./sources.zh.html#reports">来源索引</a><a class="download" href="./sources.zh.html#review">审核流程</a></div>
         </div>
         <p class="section-intro">
           1.0 版选题来自 13 家实验室的 14 份一手材料，包括模型技术报告、研究论文和系统工程文章。每道题都注明了原问题所在的章节、图表或实验。
@@ -187,27 +187,6 @@
           <!-- source-organizations:end -->
           </ul>
         </div>
-        <div class="source-story">
-          <article>
-            <p class="source-citation"><a href="./sources.zh.html#minimax-m4">MiniMax M4 · 第 3.3.2 节 · 图 11</a></p>
-            <h3>解码器能及时从 SSD 读回下一页吗？</h3>
-            <p>MiniMax 展示了长上下文解码时如何在 GPU 计算的同时从 SSD 读数据。X2 把这个问题搬进有限容量的缓存里。智能体只有在运行到相应层时才知道要读哪些页。验证器逐字节核对注意力算子实际用到的内容。</p>
-            <a class="text-link" href="./sources.zh.html#review">了解题目审核流程</a>
-          </article>
-          <figure class="drawing">
-            <canvas
-              id="page-diagram"
-              role="img"
-              aria-label="KV 缓存分层示意图，标出了 X2 首次请求需要的第 3 页和第 7 页。"
-            ></canvas>
-            <figcaption>
-              <span><b>X2</b> &nbsp;/&nbsp; KV 缓存页请求</span
-              ><a href="#examples" id="inspect-trace"
-                >查看事件轨迹 <span aria-hidden="true">↘</span></a
-              >
-            </figcaption>
-          </figure>
-        </div>
       </section>
 
       <section
@@ -217,7 +196,11 @@
       >
         <div class="section-head">
           <h2 id="examples-title">运行示例</h2>
-          <p class="meta-note">公开 CPU 实测 <span> / </span> 随机种子 42</p>
+          <div class="example-pager" role="group" aria-label="切换运行示例">
+            <button type="button" id="example-prev" aria-controls="case-panel" aria-label="上一个示例" disabled>←</button>
+            <span id="example-position" aria-hidden="true">1 / 3</span>
+            <button type="button" id="example-next" aria-controls="case-panel" aria-label="下一个示例">→</button>
+          </div>
         </div>
         <div class="case-box">
           <div
@@ -229,7 +212,7 @@
             <button
               id="tab-X2"
               role="tab"
-              aria-controls="case-panel"
+              aria-controls="panel-X2"
               aria-selected="true"
               data-example="X2"
             >
@@ -238,7 +221,7 @@
             <button
               id="tab-M3"
               role="tab"
-              aria-controls="case-panel"
+              aria-controls="panel-M3"
               aria-selected="false"
               data-example="M3"
               tabindex="-1"
@@ -248,7 +231,7 @@
             <button
               id="tab-N01"
               role="tab"
-              aria-controls="case-panel"
+              aria-controls="panel-N01"
               aria-selected="false"
               data-example="N01"
               tabindex="-1"
@@ -256,61 +239,94 @@
               <code>N01</code> 动作对齐
             </button>
           </div>
-          <div
-            class="case-panel"
-            id="case-panel"
-            role="tabpanel"
-            aria-labelledby="tab-X2"
-          >
-            <article class="brief">
-              <p id="case-kind" class="eyebrow"></p>
-              <h3 id="case-title"></h3>
-              <p id="case-task" class="case-task"></p>
-              <p id="case-verify" class="case-verify"></p>
-              <div class="brief-links">
-                <a class="text-link" id="case-card" href="#case-X2"
-                  >题目详情 <span aria-hidden="true">→</span></a
-                ><a class="source-link" id="case-source"></a>
+          <div class="case-panel" id="case-panel" role="region"
+               aria-roledescription="轮播" aria-labelledby="examples-title">
+            <article class="example-slide" data-slide="X2" id="panel-X2" role="tabpanel" aria-labelledby="tab-X2">
+              <div class="example-copy">
+                <a class="example-citation" href="https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf#page=21">MiniMax M4 · §3.3.2，图 11</a>
+                <h3>解码器能及时从 SSD 读回下一页吗？</h3>
+                <p>MiniMax 在长上下文解码时利用 GPU 计算的空档从 SSD 读回 KV 页。本例要访问 19 个不同的页，显存只能放 4 页，主存只能放 2 页。智能体要等当前层公布页号，才能安排读取。</p>
+                <p>用零填充冷页的补丁也能生成全部 12 个输出。裁判对注意力算子实际读到的字节计算摘要，在第 0 层消费第 3 页时检出了首处错误。</p>
+                <a class="text-link" id="case-detail-X2" data-case-detail href="#case-X2" aria-haspopup="dialog">题目详情</a>
               </div>
+              <figure class="example-figure">
+                <canvas id="page-diagram" role="img" aria-label="X2 的首个请求需要第 3 页和第 7 页，每页 4 KiB。"></canvas>
+                <figcaption>
+                  <span><b>X2</b> · KV 缓存页请求</span>
+                  <button type="button" data-trace aria-controls="demo-results">查看事件轨迹 ↘</button>
+                </figcaption>
+              </figure>
             </article>
-            <div class="console-wrap">
-              <div class="console">
-                <div class="console-heading">
-                  <span
-                    ><b class="terminal-symbol" aria-hidden="true">›_</b>
-                    <span id="console-title">裁判输出</span></span
-                  ><code id="console-scope">cpu-smoke</code>
-                </div>
-                <div
-                  class="console-tabs"
-                  role="group"
-                  aria-label="示例视图"
+            <article class="example-slide" data-slide="M3" id="panel-M3" role="tabpanel" aria-labelledby="tab-M3">
+              <div class="example-copy">
+                <a class="example-citation" href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/">Microsoft Rocket · 训推数值一致性，图 6</a>
+                <h3>采样器原本给这个词元多大的概率？</h3>
+                <p>微软 Rocket 报告测量了训练端和采样端给同一动作算出的概率偏差。本例中，训练端对完整前缀评分，采样端逐个词元解码。两端都要在强制追加目标词元之前读取它的概率。</p>
+                <p>CPU 裁判用全词表参考结果核对 80 个分数。词元 27 的概率约为 1.13%，如果先强制选中它再计算概率，结果会变成 100%。</p>
+                <a class="text-link" id="case-detail-M3" data-case-detail href="#case-M3" aria-haspopup="dialog">题目详情</a>
+              </div>
+              <figure class="example-figure">
+                <img src="./figures/case-m3.zh.svg" alt="强制选中前，词元 27 的对数概率为 −4.487366；强制选中后为 0。">
+                <figcaption>
+                  <span><b>M3</b> · 目标词元 27</span>
+                  <button type="button" data-trace aria-controls="demo-results">查看事件轨迹 ↘</button>
+                </figcaption>
+              </figure>
+            </article>
+            <article class="example-slide" data-slide="N01" id="panel-N01" role="tabpanel" aria-labelledby="tab-N01">
+              <div class="example-copy">
+                <a class="example-citation" href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf#page=15">Mistral Large 4 · §4.4.2，第 15 页</a>
+                <h3>文本相同，模型该用哪些词元训练？</h3>
+                <p>Mistral Large 4 报告记录了工具调用前后对话模板重新分词的问题。在本例中，两个采样词元和重新编码后的一个词元解码出相同文本。训练必须保留模型实际采样的动作及其当时可见的上下文。</p>
+                <p>裁判重放六轮对话，核对全部 15 个动作、梯度和一次参数更新。重新编码文本会漏掉一个动作，梯度分量的最大误差达到 0.01837。</p>
+                <a class="text-link" id="case-detail-N01" data-case-detail href="#case-N01" aria-haspopup="dialog">题目详情</a>
+              </div>
+              <figure class="example-figure">
+                <img src="./figures/case-n01.zh.svg" alt="采样 ID 220、65 和重新编码后的 ID 293 都解码成一个空格加字母 b。">
+                <figcaption>
+                  <span><b>N01</b> · 采样与重新编码的词元 ID</span>
+                  <button type="button" data-trace aria-controls="demo-results">查看事件轨迹 ↘</button>
+                </figcaption>
+              </figure>
+            </article>
+          </div>
+          <div id="demo-results" class="demo-results" data-example-active="X2">
+            <div class="console">
+              <div class="console-heading">
+                <span
+                  ><b class="terminal-symbol" aria-hidden="true">›_</b>
+                  <span id="console-title">裁判输出</span></span
+                ><code id="console-scope">cpu-smoke</code>
+              </div>
+              <div
+                class="console-tabs"
+                role="group"
+                aria-label="示例视图"
+              >
+                <button id="show-checks" aria-pressed="true">检查结果</button
+                ><button id="show-trace" aria-pressed="false">
+                  事件轨迹</button
+                ><button id="show-code" aria-pressed="false">
+                  起始代码
+                </button>
+              </div>
+              <div id="console-data" aria-live="polite"></div>
+              <div class="console-footer">
+                <span>Apple M4 · CPU · 随机种子 42</span
+                ><a id="case-artifact"
+                  >运行记录 <span aria-hidden="true">↗</span></a
                 >
-                  <button id="show-checks" aria-pressed="true">检查结果</button
-                  ><button id="show-trace" aria-pressed="false">
-                    事件轨迹</button
-                  ><button id="show-code" aria-pressed="false">
-                    起始代码
-                  </button>
-                </div>
-                <div id="console-data" aria-live="polite"></div>
-                <div class="console-footer">
-                  <span>Apple M4 · CPU</span
-                  ><a id="case-artifact"
-                    >运行记录 <span aria-hidden="true">↗</span></a
-                  >
-                </div>
               </div>
             </div>
-          </div>
-          <div class="run-strip" id="run">
-            <div>
-              <span class="eyebrow">在克隆的仓库中运行</span
-              ><code id="starter-command"></code>
-            </div>
-            <div class="run-actions">
-              <button class="copy" id="copy-command" type="button">复制</button
-              ><a id="starter-files">起始文件 ↗</a>
+            <div class="run-strip" id="run">
+              <div>
+                <span class="eyebrow">在克隆的仓库中运行</span
+                ><code id="starter-command"></code>
+              </div>
+              <div class="run-actions">
+                <button class="copy" id="copy-command" type="button">复制</button
+                ><a id="starter-files">起始文件 ↗</a>
+              </div>
             </div>
           </div>
         </div>

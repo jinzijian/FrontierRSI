@@ -19,13 +19,14 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=1.0-organizations" />
+    <link rel="stylesheet" href="./style.css?v=1.0-rail" />
     <script defer src="./site-config.js?v=frontierrsi-1.0"></script>
     <script defer src="./catalog-data.js?v=1.0-pretraining"></script>
     <script defer src="./cases.js"></script>
     <script defer src="./starter-code.js"></script>
     <script defer src="./page-diagram.js"></script>
     <script defer src="./app.js?v=1.0-pretraining"></script>
+    <script defer src="./organization-rail.js?v=1"></script>
   </head>
   <body id="top">
     <a class="skip" href="#catalog">Skip to task registry</a>
@@ -49,6 +50,112 @@
       </div>
     </header>
     <main class="shell">
+      <section id="organizations" class="organization-rail" aria-labelledby="organizations-title">
+        <div class="organization-rail-head">
+          <p id="organizations-title">Source companies &amp; research labs</p>
+          <div class="organization-tools">
+            <a href="./sources.html#reports">Source index ↗</a>
+            <button type="button" id="organization-toggle" aria-controls="organization-scroll" hidden>Pause</button>
+          </div>
+        </div>
+        <div id="organization-scroll" tabindex="0" role="region" aria-label="Scrollable list of source labs and publications">
+          <ul class="organization-grid">
+            <!-- source-organizations:start -->
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#olmicro">
+              <span class="organization-mark"><img src="./logos/ai2.png" alt="" decoding="async"></span>
+              <span class="organization-name">Allen Institute for AI</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#olmicro">Olmicro</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#qwen3-8-next">
+              <span class="organization-mark"><img src="./logos/alibaba.png" alt="" decoding="async"></span>
+              <span class="organization-name">Alibaba · Qwen</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#qwen3-8-next">Qwen3.8-Next</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#deepseek-v4-1-flash">
+              <span class="organization-mark"><img src="./logos/deepseek.png" alt="" decoding="async"></span>
+              <span class="organization-name">DeepSeek</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#deepseek-v4-1-flash">DeepSeek-V4.1-Flash</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#ling-ring-2-6">
+              <span class="organization-mark"><img src="./logos/inclusionai.png" alt="" decoding="async"></span>
+              <span class="organization-name">Ant Group · InclusionAI</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#ling-ring-2-6">Ling and Ring 2.6</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#longcat-deepresearch">
+              <span class="organization-mark"><img src="./logos/meituan.png" alt="" decoding="async"></span>
+              <span class="organization-name">Meituan</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#longcat-deepresearch">LongCat-DeepResearch</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#microsoft-rocket">
+              <span class="organization-mark"><img src="./logos/microsoft.png" alt="" decoding="async"></span>
+              <span class="organization-name">Microsoft AI</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#microsoft-rocket">Rocket</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#minimax-m4">
+              <span class="organization-mark"><img src="./logos/minimax.png" alt="" decoding="async"></span>
+              <span class="organization-name">MiniMax</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#minimax-m4">MiniMax M4</a> · <a href="./sources.html#minimax-forge-v2">Forge V2</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#mistral-large-4">
+              <span class="organization-mark"><img src="./logos/mistral.svg" alt="" decoding="async"></span>
+              <span class="organization-name">Mistral AI</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#mistral-large-4">Mistral Large 4</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#kimi-k3">
+              <span class="organization-mark"><img src="./logos/moonshot.png" alt="" decoding="async"></span>
+              <span class="organization-name">Moonshot AI</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#kimi-k3">Kimi K3</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#nemotron-3-5">
+              <span class="organization-mark"><img src="./logos/nvidia.svg" alt="" decoding="async"></span>
+              <span class="organization-name">NVIDIA</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#nemotron-3-5">Nemotron 3.5 Super and Lightning</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#reflection-beam">
+              <span class="organization-mark"><img src="./logos/reflection.svg" alt="" decoding="async"></span>
+              <span class="organization-name">Reflection AI</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#reflection-beam">Beam</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#inkling-2-small">
+              <span class="organization-mark"><img src="./logos/thinking-machines.png" alt="" decoding="async"></span>
+              <span class="organization-name">Thinking Machines Lab</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#inkling-2-small">Inkling 2 Small</a></div>
+          </li>
+          <li class="organization">
+            <a class="organization-brand" href="./sources.html#mimo-v2-6">
+              <span class="organization-mark"><img src="./logos/xiaomi.png" alt="" decoding="async"></span>
+              <span class="organization-name">Xiaomi</span>
+            </a>
+            <div class="organization-publications"><a href="./sources.html#mimo-v2-6">MiMo-V2.6</a></div>
+          </li>
+          <!-- source-organizations:end -->
+          </ul>
+        </div>
+      </section>
       <section id="overview" class="hero" aria-labelledby="hero-title">
         <div class="hero-text">
           <p class="eyebrow hero-kicker">
@@ -204,108 +311,7 @@
         </div>
       </section>
 
-      <section id="organizations" class="section" aria-labelledby="organizations-title">
-        <div class="section-head">
-          <h2 id="organizations-title">Companies &amp; research labs</h2>
-          <a class="download" href="./sources.html#reports">Source index ↗</a>
-        </div>
-        <p class="section-intro">FrontierRSI 1.0 draws on 14 primary publications from these 13 organizations. Open a publication to see its cited passages and tasks.</p>
-        <ul class="organization-grid">
-          <!-- source-organizations:start -->
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#olmicro">
-              <span class="organization-mark"><img src="./logos/ai2.png" alt="" decoding="async"></span>
-              <span class="organization-name">Allen Institute for AI</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#olmicro">Olmicro</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#qwen3-8-next">
-              <span class="organization-mark"><img src="./logos/alibaba.png" alt="" decoding="async"></span>
-              <span class="organization-name">Alibaba · Qwen</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#qwen3-8-next">Qwen3.8-Next</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#deepseek-v4-1-flash">
-              <span class="organization-mark"><img src="./logos/deepseek.png" alt="" decoding="async"></span>
-              <span class="organization-name">DeepSeek</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#deepseek-v4-1-flash">DeepSeek-V4.1-Flash</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#ling-ring-2-6">
-              <span class="organization-mark"><img src="./logos/inclusionai.png" alt="" decoding="async"></span>
-              <span class="organization-name">Ant Group · InclusionAI</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#ling-ring-2-6">Ling and Ring 2.6</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#longcat-deepresearch">
-              <span class="organization-mark"><img src="./logos/meituan.png" alt="" decoding="async"></span>
-              <span class="organization-name">Meituan</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#longcat-deepresearch">LongCat-DeepResearch</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#microsoft-rocket">
-              <span class="organization-mark"><img src="./logos/microsoft.png" alt="" decoding="async"></span>
-              <span class="organization-name">Microsoft AI</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#microsoft-rocket">Rocket</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#minimax-m4">
-              <span class="organization-mark"><img src="./logos/minimax.png" alt="" decoding="async"></span>
-              <span class="organization-name">MiniMax</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#minimax-m4">MiniMax M4</a> · <a href="./sources.html#minimax-forge-v2">Forge V2</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#mistral-large-4">
-              <span class="organization-mark"><img src="./logos/mistral.svg" alt="" decoding="async"></span>
-              <span class="organization-name">Mistral AI</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#mistral-large-4">Mistral Large 4</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#kimi-k3">
-              <span class="organization-mark"><img src="./logos/moonshot.png" alt="" decoding="async"></span>
-              <span class="organization-name">Moonshot AI</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#kimi-k3">Kimi K3</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#nemotron-3-5">
-              <span class="organization-mark"><img src="./logos/nvidia.svg" alt="" decoding="async"></span>
-              <span class="organization-name">NVIDIA</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#nemotron-3-5">Nemotron 3.5 Super and Lightning</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#reflection-beam">
-              <span class="organization-mark"><img src="./logos/reflection.svg" alt="" decoding="async"></span>
-              <span class="organization-name">Reflection AI</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#reflection-beam">Beam</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#inkling-2-small">
-              <span class="organization-mark"><img src="./logos/thinking-machines.png" alt="" decoding="async"></span>
-              <span class="organization-name">Thinking Machines Lab</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#inkling-2-small">Inkling 2 Small</a></div>
-          </li>
-          <li class="organization">
-            <a class="organization-brand" href="./sources.html#mimo-v2-6">
-              <span class="organization-mark"><img src="./logos/xiaomi.png" alt="" decoding="async"></span>
-              <span class="organization-name">Xiaomi</span>
-            </a>
-            <div class="organization-publications"><a href="./sources.html#mimo-v2-6">MiMo-V2.6</a></div>
-          </li>
-          <!-- source-organizations:end -->
-        </ul>
-      </section>
+
 
       <section id="catalog" class="section" aria-labelledby="catalog-title">
         <div class="section-head">

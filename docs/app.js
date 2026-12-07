@@ -4,7 +4,7 @@ const byId = (id) => document.getElementById(id);
 const catalog = window.FLB_CATALOG;
 const tasks = catalog.tasks;
 if (catalog.version) {
-  document.title = `FrontierLabBench ${catalog.version} — RL infrastructure tasks for coding agents`;
+  document.title = `FrontierRSI ${catalog.version} — Engineering problems from frontier AI labs`;
   for (const item of document.querySelectorAll("[data-edition]"))
     item.textContent = catalog.version;
 }
@@ -19,7 +19,7 @@ for (const [selector, date] of [
     });
 }
 const cases = window.FLB_CASES;
-const repo = window.FLB_REPO || "https://github.com/jinzijian/FrontierLabBench";
+const repo = window.FLB_REPO || "https://github.com/jinzijian/FrontierRSI";
 const tabs = [...document.querySelectorAll("[data-example]")];
 const examples = {
   X2: { area: "Storage I/O", outcomes: ["passed", "passed", "rejected"] },

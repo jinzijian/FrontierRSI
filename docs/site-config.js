@@ -1,1 +1,1 @@
-window.FLB_REPO = "https://github.com/jinzijian/FrontierLabBench";
+window.FLB_REPO = "https://github.com/jinzijian/FrontierRSI";

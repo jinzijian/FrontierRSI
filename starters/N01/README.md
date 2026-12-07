@@ -28,4 +28,4 @@ After editing, run this command from `starters/N01` to write a patch with paths 
 git diff --relative HEAD -- solution.py > ../../N01.patch
 ```
 
-[Task card and report source](https://jinzijian.github.io/FrontierLabBench/#case-N01) · [Contribution guide](../../CONTRIBUTING.md)
+[Task card and report source](https://jinzijian.github.io/FrontierRSI/#case-N01) · [Contribution guide](../../CONTRIBUTING.md)

@@ -1,10 +1,10 @@
-# FrontierLabBench
+# FrontierRSI
 
-FrontierLabBench tests whether a coding agent can fix a real RL infrastructure problem under a fixed workload and resource budget. Each task starts from a section, figure, or experiment in a technical report. The agent submits a patch. An independent judge checks what work completed, whether the outputs are correct, and how much time and memory the patch used.
+Can a coding agent solve the engineering problems frontier AI labs face? FrontierRSI evaluates the patches agents submit under a fixed workload and resource budget. Each task starts from a section, figure, or experiment in a technical report. An independent judge checks what work completed, whether the outputs are correct, and how much time and memory the patch used.
 
-[Browse the task catalog](https://jinzijian.github.io/FrontierLabBench/) · [Read the public task data](docs/catalog.json) · [Releases](https://github.com/jinzijian/FrontierLabBench/releases) · [Contribute](CONTRIBUTING.md) · [Sources and review](https://jinzijian.github.io/FrontierLabBench/sources.html)
+[Browse the task catalog](https://jinzijian.github.io/FrontierRSI/) · [Read the public task data](docs/catalog.json) · [Releases](https://github.com/jinzijian/FrontierRSI/releases) · [Contribute](CONTRIBUTING.md) · [Sources and review](https://jinzijian.github.io/FrontierRSI/sources.html)
 
-**Catalog 1.0 was published on December 6, 2026.** It covers 34 tasks from 14 primary and six supporting sources. Three public starters run offline with Python 3.9 or later and the standard library.
+**Catalog 1.0 was published on December 6, 2026.** The first edition focuses on RL infrastructure and covers 34 tasks from 14 primary and six supporting sources. Three public starters run offline with Python 3.9 or later and the standard library.
 
 | Task | Run locally | Hardware needed for calibration |
 | --- | --- | --- |
@@ -27,11 +27,11 @@ The output shows the action count, loss, elapsed time, and sampled and retokeniz
 
 ## Claim a task
 
-Open a task card in the catalog and follow its claim link. Comment on that task's issue with the part you want to own and the evidence you expect to deliver. A maintainer confirms the scope in the thread so contributors can coordinate. [Catalog](https://jinzijian.github.io/FrontierLabBench/#catalog) · [Task claims](https://github.com/jinzijian/FrontierLabBench/issues?q=is%3Aissue+label%3Atask-claim) · [Contribution guide](CONTRIBUTING.md)
+Open a task card in the catalog and follow its claim link. Comment on that task's issue with the part you want to own and the evidence you expect to deliver. A maintainer confirms the scope in the thread so contributors can coordinate. [Catalog](https://jinzijian.github.io/FrontierRSI/#catalog) · [Task claims](https://github.com/jinzijian/FrontierRSI/issues?q=is%3Aissue+label%3Atask-claim) · [Contribution guide](CONTRIBUTING.md)
 
 ## Catalog updates
 
-Maintainers review new reports, contributed implementations and run evidence every six months, on June 6 and December 6. The next review is **June 6, 2027**. Each release identifies the source window, changes to stable task IDs, and results verified on the declared hardware. [Release process](CONTRIBUTING.md#semiannual-release-review) · [Versioned releases](https://github.com/jinzijian/FrontierLabBench/releases)
+Future editions welcome reproducible engineering problems from other parts of model development and deployment. Maintainers review new reports, contributed implementations and run evidence every six months, on June 6 and December 6. The next review is **June 6, 2027**. Each release identifies the source window, changes to stable task IDs, and results verified on the declared hardware. [Release process](CONTRIBUTING.md#semiannual-release-review) · [Versioned releases](https://github.com/jinzijian/FrontierRSI/releases)
 
 ## Preview the website locally
 

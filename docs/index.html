@@ -19,7 +19,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=1.0-rail" />
+    <link rel="stylesheet" href="./style.css?v=1.0-sources" />
     <script defer src="./site-config.js?v=frontierrsi-1.0"></script>
     <script defer src="./catalog-data.js?v=1.0-pretraining"></script>
     <script defer src="./cases.js"></script>
@@ -37,9 +37,10 @@
           >FrontierRSI</a
         >
         <nav aria-label="Main navigation">
-          <a href="#examples">Examples</a><a href="#catalog">Task registry</a
-          ><a href="./sources.html">Sources</a
-          ><a href="#contribute">Contribute</a>
+          <a href="#organizations">Sources</a>
+          <a href="#examples">Examples</a>
+          <a href="#catalog">Tasks</a>
+          <a href="#contribute">Contribute</a>
           <a
             class="github-link"
             data-repo-path=""
@@ -50,13 +51,44 @@
       </div>
     </header>
     <main class="shell">
-      <section id="organizations" class="organization-rail" aria-labelledby="organizations-title">
-        <div class="organization-rail-head">
-          <p id="organizations-title">Source companies &amp; research labs</p>
-          <div class="organization-tools">
-            <a href="./sources.html#reports">Source index ↗</a>
-            <button type="button" id="organization-toggle" aria-controls="organization-scroll" hidden>Pause</button>
+      <section id="overview" class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <p class="eyebrow hero-kicker">
+            <span class="live-dot" aria-hidden="true"></span> AI agent benchmark
+            <span class="slash">/</span> Catalog
+            <time data-snapshot datetime="2026-12-06">2026-12-06</time>
+          </p>
+          <h1 id="hero-title">FrontierRSI <span class="edition-version" data-edition>1.0</span></h1>
+          <p class="lede">Can an AI agent solve the engineering problems frontier AI labs face?</p>
+        </div>
+        <div class="hero-brief">
+          <p class="hero-summary">
+            The catalog covers 34 tasks across pretraining, post-training and
+            inference. Each asks an agent to patch an open-source system under a
+            fixed resource budget. An independent verifier checks the result.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#examples">Explore examples</a>
+            <a class="button secondary" href="#catalog">Claim a task</a>
           </div>
+          <p class="release-line">New editions every June and December. Next update
+            <time data-next-update datetime="2027-06-06">2027-06-06</time>.</p>
+        </div>
+      </section>
+
+      <section id="organizations" class="section organization-rail" aria-labelledby="organizations-title">
+        <div class="section-head">
+          <h2 id="organizations-title">Where the tasks come from</h2>
+          <a class="download" href="./sources.html#reports">Source index</a>
+        </div>
+        <p class="section-intro">
+          Version 1.0 draws on 14 primary publications from 13 labs, including model
+          technical reports, research papers and engineering write-ups. Each task
+          cites the section, figure or experiment that describes the original problem.
+        </p>
+        <div class="organization-rail-head">
+          <h3>Source companies &amp; research labs</h3>
+          <button type="button" id="organization-toggle" aria-controls="organization-scroll" hidden>Pause</button>
         </div>
         <div id="organization-scroll" tabindex="0" role="region" aria-label="Scrollable list of source labs and publications">
           <ul class="organization-grid">
@@ -155,54 +187,30 @@
           <!-- source-organizations:end -->
           </ul>
         </div>
-      </section>
-      <section id="overview" class="hero" aria-labelledby="hero-title">
-        <div class="hero-text">
-          <p class="eyebrow hero-kicker">
-            <span class="live-dot" aria-hidden="true"></span> AI agent benchmark
-            <span class="slash">/</span> Catalog
-            <time data-snapshot datetime="2026-12-06">2026-12-06</time>
-          </p>
-          <h1 id="hero-title">
-            FrontierRSI
-            <span class="edition-version" data-edition>1.0</span>
-          </h1>
-          <p class="lede">
-            Can an AI agent solve the engineering problems frontier AI labs face?
-          </p>
-          <p class="hero-summary">
-            The 34 tasks span <a href="#pretraining-task">pretraining</a>,
-            post-training (including RL), and inference systems. Drawn from
-            <a href="./sources.html">14 primary sources</a> across
-            <a href="#organizations">13 labs</a>, each task
-            asks an agent to submit a patch that an independent verifier can test.
-          </p>
-          <div class="hero-actions">
-            <a class="button primary" href="#catalog"
-              >Browse tasks <span aria-hidden="true">↓</span></a
-            ><a class="button secondary" href="#run"
-              >Run a starter
-              <span class="prompt-icon" aria-hidden="true">›_</span></a
-            >
-          </div>
-          <p class="release-line">
-            Catalog updates on June 6 and December 6 · Next update
-            <time data-next-update datetime="2027-06-06">2027-06-06</time>.
-          </p>
+        <div class="source-story">
+          <article>
+            <p class="source-citation"><a href="./sources.html#minimax-m4">MiniMax M4 · §3.3.2 · Figure 11</a></p>
+            <h3>Can a decoder get the next page from SSD in time?</h3>
+            <p>MiniMax shows how to overlap SSD reads with GPU computation during
+              long-context decoding. In task X2, the agent gets a limited cache and
+              learns which pages a layer needs as it runs. The verifier checks
+              the bytes that attention actually consumes.</p>
+            <a class="text-link" href="./sources.html#review">How we review tasks</a>
+          </article>
+          <figure class="drawing">
+            <canvas
+              id="page-diagram"
+              role="img"
+              aria-label="Exploded KV cache schematic highlighting pages 3 and 7 in the first X2 request."
+            ></canvas>
+            <figcaption>
+              <span><b>X2</b> &nbsp;/&nbsp; KV page request</span
+              ><a href="#examples" id="inspect-trace"
+                >Inspect trace <span aria-hidden="true">↘</span></a
+              >
+            </figcaption>
+          </figure>
         </div>
-        <figure class="drawing">
-          <canvas
-            id="page-diagram"
-            role="img"
-            aria-label="Exploded KV cache schematic highlighting pages 3 and 7 in the first X2 request."
-          ></canvas>
-          <figcaption>
-            <span><b>X2</b> &nbsp;/&nbsp; KV page request</span
-            ><a href="#examples" id="inspect-trace"
-              >Inspect trace <span aria-hidden="true">↘</span></a
-            >
-          </figcaption>
-        </figure>
       </section>
 
       <section
@@ -311,19 +319,17 @@
         </div>
       </section>
 
-
-
       <section id="catalog" class="section" aria-labelledby="catalog-title">
         <div class="section-head">
-          <h2 id="catalog-title">Task registry <small>34</small></h2>
+          <h2 id="catalog-title">Claim a task <small>34</small></h2>
           <a class="download" href="./catalog.json"
             >Catalog JSON <span aria-hidden="true">↗</span></a
           >
         </div>
         <p class="section-intro">
-          Three RL infrastructure tasks have measured CPU examples and public
-          starters. The remaining 31 are proposed tasks. Select a title for the
-          specification or claim a task in its GitHub issue.
+          Choose a task and comment on its GitHub issue with your contribution. We need
+          verifiers, Docker environments and hardware runs. Three tasks have
+          public CPU starters and measured examples. The other 31 are open proposals.
         </p>
         <aside id="pretraining-task" class="pretraining-task" aria-labelledby="pretraining-title">
           <div class="pretraining-label">

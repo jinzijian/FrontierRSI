@@ -17,9 +17,13 @@
 
 When sharing measurements, include the task ID and version, profile, command, patch, seed, and run ID if a judge generated one. Identify CPU checks, simulations and GPU measurements explicitly. Share credentials through your organization's private authorization process.
 
-## Semiannual release review
+## Propose a task
 
-The first edition focuses on RL infrastructure. For future editions, propose engineering problems from frontier AI labs wherever an open implementation can reproduce the reported mechanism and independently test a patch.
+We welcome engineering problems from pretraining, reinforcement learning, model serving, and other areas of frontier-lab work. Cite the report revision and passage, explain which bottleneck a smaller workload should retain, and describe how a verifier could check the result. Search existing tasks for the same mechanism before opening a proposal. [Open a task proposal](https://github.com/jinzijian/FrontierRSI/issues/new?template=task-proposal.yml)
+
+N10 is an existing pretraining proposal. It draws on the sharded Muon optimizer in Qwen3.8-Next §3.1 and the “Scaling Muon” section of Microsoft’s *Frontier Pre-training at Microsoft AI*. A contributor can claim the implementation or design the check that compares each parameter and momentum update with the full-matrix reference. [N10 task](https://jinzijian.github.io/FrontierRSI/#case-N10) · [Claim issue](https://github.com/jinzijian/FrontierRSI/issues/30)
+
+## Semiannual release review
 
 Catalog 1.0 is dated **2026-12-06**. Reviews take place on June 6 and December 6. The next cutoff is **2027-06-06** and covers reports first made public after 2026-12-06 and through 2027-06-06.
 

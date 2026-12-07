@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f4">
-  <meta name="description" content="Explore the reports behind the RL infrastructure tasks in FrontierRSI 1.0, with source revisions, evidence locations, and the checks required before a task can be scored.">
+  <meta name="description" content="Explore the pretraining, post-training and inference evidence behind FrontierRSI 1.0, from sharded Muon updates to rollout correctness and KV paging.">
   <title>Sources &amp; review — FrontierRSI 1.0</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=1.0">
+  <link rel="stylesheet" href="./style.css?v=1.0-pretraining">
   <link rel="stylesheet" href="./sources.css">
 </head>
 <body class="source-page" id="top">
@@ -23,7 +23,7 @@
       <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Catalog 1.0 &nbsp;/&nbsp; Research methods</p>
       <h1>Sources &amp; review</h1>
       <p class="source-lede">Where do the 34 tasks come from, and what does it take for one to count?</p>
-      <p class="source-intro">The first edition focuses on RL infrastructure. We traced its tasks to 14 primary publications from 13 labs. Ten are model technical reports. The others are Ai2’s Olmicro research paper, Microsoft AI’s Rocket and MiniMax’s Forge V2 engineering notes, and Thinking Machines Lab’s Inkling 2 Small release article. Six supporting records preserve earlier versions and companion evidence.</p>
+      <p class="source-intro">The first edition covers pretraining, post-training and inference systems. We traced the 34 tasks to 14 primary publications from 13 labs. Ten are model technical reports. The others are Ai2’s Olmicro research paper, Microsoft AI’s Rocket and MiniMax’s Forge V2 engineering notes, and Thinking Machines Lab’s Inkling 2 Small release article. Six supporting records preserve earlier versions and companion evidence. For the proposed <a href="./index.html#case-N10">N10 pretraining task</a>, Qwen’s optimizer implementation and Microsoft’s <a href="#microsoft-mai-base-2">Scaling Muon</a> section document the cost of updating sharded matrices.</p>
       <div class="source-jumps"><a class="button primary" href="#reports">Source index ↓</a><a class="button secondary" href="#review">Review criteria ↓</a><a class="source-dataset" href="./sources.json">Source data (JSON) ↗</a></div>
     </header>
     <section aria-label="From evidence to evaluation" class="method-figures">
@@ -336,7 +336,7 @@
         <li><h3>Calibrate on target hardware</h3><p>Separate the public, calibration, and final workloads. Interleave runs at least three times by default, check transfer and negative controls, and repeat when noise obscures the result. M3 needs an A100 and an H100, the same weights, and comparisons in both directions. <a href="./index.html#case-M3">M3 specification ↗</a></p></li>
         <li><h3>Freeze the scoring contract</h3><p>Pin the starter, dependencies, weights, workload, judge, budgets, and thresholds. Record seeds, hardware, raw timings and failure reasons. Stop the clock after the final valid work and outstanding transfers complete. A leaderboard result needs a released task and a measured run on its specified profile.</p></li>
       </ol>
-      <aside class="scope-note"><strong>Where 1.0 stands</strong><p>31 tasks are catalogued proposals. N01, M3, and X2 have executable public CPU starters. All three still need target-hardware calibration. The catalog version identifies the source snapshot and task specifications.</p></aside>
+      <aside class="scope-note"><strong>Where 1.0 stands</strong><p>31 tasks are catalogued proposals, including N10 on the pretraining optimizer. N01, M3, and X2 are the measured RL infrastructure examples with executable public CPU starters. All three still need target-hardware calibration. The catalog version identifies the source snapshot and task specifications.</p></aside>
     </section>
   </main>
   <footer><div class="shell footer-inner"><a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>FrontierRSI</a><span>Catalog 1.0 &nbsp;/&nbsp; 2026-12-06</span><a href="#top">Back to top ↑</a></div></footer>

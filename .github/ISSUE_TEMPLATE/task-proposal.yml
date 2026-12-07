@@ -1,0 +1,25 @@
+name: Propose an engineering task
+description: Bring an engineering problem from a frontier AI lab report into the benchmark.
+title: "[Proposal] "
+body:
+  - type: textarea
+    id: source
+    attributes:
+      label: Report and evidence
+      description: Link the report and identify the section, figure, or experiment.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What should the agent build or fix?
+      description: Describe the engineering decision and the information available to the agent. Pretraining, post-training, inference, and other parts of model development are in scope.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Reproduction and verification
+      description: Describe a starter, feasible workload, target resources, and how a verifier could distinguish a correct patch from a shortcut.
+    validations:
+      required: true

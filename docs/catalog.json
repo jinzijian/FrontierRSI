@@ -643,6 +643,7 @@
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
+        "Pretraining",
         "Distributed training",
         "Numerical precision"
       ],
@@ -677,6 +678,7 @@
       "maturity": "catalogued",
       "wave": "D",
       "topics": [
+        "Pretraining",
         "Distributed training",
         "Attention kernels"
       ],

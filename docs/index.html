@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f8f8f4" />
     <meta
       name="description"
-      content="FrontierRSI tests coding agents on engineering problems from frontier AI labs. Edition 1.0 covers 34 RL infrastructure tasks with three runnable CPU starters."
+      content="FrontierRSI tests AI agents on engineering problems from frontier labs. Explore 34 tasks spanning pretraining, post-training and inference, with three measured CPU examples."
     />
     <title>
       FrontierRSI 1.0 — Engineering problems from frontier AI labs
@@ -19,13 +19,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=1.0-claims" />
+    <link rel="stylesheet" href="./style.css?v=1.0-pretraining" />
     <script defer src="./site-config.js?v=frontierrsi-1.0"></script>
-    <script defer src="./catalog-data.js?v=frontierrsi-1.0"></script>
+    <script defer src="./catalog-data.js?v=1.0-pretraining"></script>
     <script defer src="./cases.js"></script>
     <script defer src="./starter-code.js"></script>
     <script defer src="./page-diagram.js"></script>
-    <script defer src="./app.js?v=frontierrsi-1.0"></script>
+    <script defer src="./app.js?v=1.0-pretraining"></script>
   </head>
   <body id="top">
     <a class="skip" href="#catalog">Skip to task registry</a>
@@ -52,7 +52,7 @@
       <section id="overview" class="hero" aria-labelledby="hero-title">
         <div class="hero-text">
           <p class="eyebrow hero-kicker">
-            <span class="live-dot" aria-hidden="true"></span> Coding agent benchmark
+            <span class="live-dot" aria-hidden="true"></span> AI agent benchmark
             <span class="slash">/</span> Catalog
             <time data-snapshot datetime="2026-12-06">2026-12-06</time>
           </p>
@@ -61,13 +61,13 @@
             <span class="edition-version" data-edition>1.0</span>
           </h1>
           <p class="lede">
-            Can a coding agent solve the engineering problems frontier AI labs face?
+            Can an AI agent solve the engineering problems frontier AI labs face?
           </p>
           <p class="hero-summary">
-            The first edition covers 34 RL infrastructure tasks drawn from
-            <a href="./sources.html">14 primary sources across 13 labs</a>.
-            Agents submit patches. Independent verifiers check the work, the
-            outputs, and the resources each patch uses.
+            The 34 tasks span <a href="#pretraining-task">pretraining</a>,
+            post-training (including RL), and inference systems. Drawn from
+            <a href="./sources.html">14 primary sources across 13 labs</a>, each task
+            asks an agent to submit a patch that an independent verifier can test.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#catalog"
@@ -104,7 +104,7 @@
       >
         <div class="section-head">
           <h2 id="examples-title">Worked examples</h2>
-          <p class="meta-note">Public split <span> / </span> Seed 42</p>
+          <p class="meta-note">Public CPU runs <span> / </span> Seed 42</p>
         </div>
         <div class="case-box">
           <div
@@ -211,10 +211,26 @@
           >
         </div>
         <p class="section-intro">
-          Three tasks have public CPU starters. The remaining 31 await
-          implementation. Select a title for the specification or claim a task
-          in its GitHub issue. GPU performance thresholds await calibration.
+          Three RL infrastructure tasks have measured CPU examples and public
+          starters. The remaining 31 are proposed tasks. Select a title for the
+          specification or claim a task in its GitHub issue.
         </p>
+        <aside id="pretraining-task" class="pretraining-task" aria-labelledby="pretraining-title">
+          <div class="pretraining-label">
+            <span class="eyebrow">Pretraining</span>
+            <span class="status" id="pretraining-status">Proposed</span>
+          </div>
+          <div>
+            <h3><a id="pretraining-title" href="#case-N10" aria-haspopup="dialog">N10 · Balance full-matrix Muon updates across ranks</a></h3>
+            <p>Two GPUs can hold the same number of parameters yet take different
+              times to update them. Can an agent distribute the matrices so the
+              slowest rank finishes sooner while preserving every Muon update?</p>
+            <div class="pretraining-sources">
+              <a href="./sources.html#qwen3-8-next">Qwen3.8-Next §3.1</a>
+              <a href="./sources.html#microsoft-mai-base-2">Frontier Pre-training at Microsoft AI · Scaling Muon</a>
+            </div>
+          </div>
+        </aside>
         <div class="filter-bar">
           <label class="search-field"
             ><span class="lens" aria-hidden="true"></span
@@ -285,9 +301,9 @@
           >
           and comment with the verifier, Docker environment, or hardware run you
           can contribute. Coordinate scope with a maintainer, then link your
-          pull request in the thread. For future editions, suggest engineering
-          problems from other parts of model development and deployment in the
-          <a href="https://github.com/jinzijian/FrontierRSI/issues">issue tracker</a>.
+          pull request in the thread. Have a different pretraining, post-training,
+          or inference problem? <a data-repo-path="/issues/new?template=task-proposal.yml"
+          href="https://github.com/jinzijian/FrontierRSI/issues/new?template=task-proposal.yml">Propose a task</a>.
         </p>
         <div class="tracks">
           <article>

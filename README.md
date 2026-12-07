@@ -1,10 +1,14 @@
 # FrontierRSI
 
-Can a coding agent solve the engineering problems frontier AI labs face? FrontierRSI evaluates the patches agents submit under a fixed workload and resource budget. Each task starts from a section, figure, or experiment in a technical report. An independent judge checks what work completed, whether the outputs are correct, and how much time and memory the patch used.
+Can an AI agent solve the engineering problems frontier AI labs face? FrontierRSI evaluates the patches agents submit under a fixed workload and resource budget. Each task starts from a section, figure, or experiment in a technical report. An independent judge checks what work completed, whether the outputs are correct, and how much time and memory the patch used.
 
 [Browse the task catalog](https://jinzijian.github.io/FrontierRSI/) · [Read the public task data](docs/catalog.json) · [Releases](https://github.com/jinzijian/FrontierRSI/releases) · [Contribute](CONTRIBUTING.md) · [Sources and review](https://jinzijian.github.io/FrontierRSI/sources.html)
 
-**Catalog 1.0 was published on December 6, 2026.** The first edition focuses on RL infrastructure and covers 34 tasks from 14 primary and six supporting sources. Three public starters run offline with Python 3.9 or later and the standard library.
+**Catalog 1.0 was published on December 6, 2026.** Its 34 engineering tasks cover pretraining, reinforcement learning, and model serving, drawing on 14 primary publications and six supporting sources.
+
+The pretraining proposal N10 asks how to distribute Muon optimizer updates when splitting work by element count leaves workers with uneven computation because the matrices have different shapes. The Qwen3.8-Next report describes the imbalance in §3.1. Microsoft’s *Frontier Pre-training at Microsoft AI* describes how it reassembles full matrices for the update. N10 is open for implementation. [N10 specification and sources](https://jinzijian.github.io/FrontierRSI/#case-N10) · [Claim N10](https://github.com/jinzijian/FrontierRSI/issues/30)
+
+Three public CPU starters cover rollout training data, training and decoding probabilities, and KV paging. Each runs offline with Python 3.9 or later and the standard library.
 
 | Task | Run locally | Hardware needed for calibration |
 | --- | --- | --- |
@@ -31,7 +35,7 @@ Open a task card in the catalog and follow its claim link. Comment on that task'
 
 ## Catalog updates
 
-Future editions welcome reproducible engineering problems from other parts of model development and deployment. Maintainers review new reports, contributed implementations and run evidence every six months, on June 6 and December 6. The next review is **June 6, 2027**. Each release identifies the source window, changes to stable task IDs, and results verified on the declared hardware. [Release process](CONTRIBUTING.md#semiannual-release-review) · [Versioned releases](https://github.com/jinzijian/FrontierRSI/releases)
+Contributors can propose new tasks in pretraining, reinforcement learning, model serving, or other areas of frontier-lab engineering. Include a report passage, a workload that reproduces the problem, and a way to check a proposed solution. [Propose a task](CONTRIBUTING.md#propose-a-task) Maintainers review new reports, contributed implementations and run evidence every six months, on June 6 and December 6. The next review is **June 6, 2027**. Each release identifies the source window, changes to stable task IDs, and results verified on the declared hardware. [Release process](CONTRIBUTING.md#semiannual-release-review) · [Versioned releases](https://github.com/jinzijian/FrontierRSI/releases)
 
 ## Preview the website locally
 

@@ -6,7 +6,7 @@
   "tasks": [
     {
       "id": "N01",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/1",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/1",
       "title": "重新分词后，仍按策略实际采样的动作训练",
       "prompt": "采样器用两个 token 生成一段文本。工具返回后，聊天模板把同一段文本编码成一个 token。请用每轮记录的实际输入和动作 ID 构造训练批次，保留采样时的对数概率，并在损失中屏蔽提示、工具回复和填充位置。",
       "maturity": "executable",
@@ -41,7 +41,7 @@
     },
     {
       "id": "M3",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/2",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/2",
       "title": "在异构 GPU 上对齐训练与解码的动作概率",
       "prompt": "分别在 A100 和 H100 上，用 verl 训练前向和 vLLM 增量解码给相同目标 token 评分。固定权重、前缀和采样设置，调整算子、累加精度或批布局。每步先读取目标 token 的原始概率，再追加指定 token。",
       "maturity": "executable",
@@ -83,7 +83,7 @@
     },
     {
       "id": "X2",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/3",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/3",
       "title": "解码需要 KV 页时，及时从 SSD 读回正确内容",
       "prompt": "固定选块器随解码进度公开页 ID。请在缓存容量限制内设计 I/O 策略，将选中的 KV 页实际交给注意力算子。可利用当前计算的时间读取已公开页号对应的数据。",
       "maturity": "executable",
@@ -118,7 +118,7 @@
     },
     {
       "id": "M4",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/4",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/4",
       "title": "限制异步 GRPO 组内样本的策略版本滞后",
       "prompt": "一条慢轨迹可能拖住整组 GRPO 样本，此时训练端仍在更新。请调度在途工作、设置新旧请求优先级，让固定样本组在策略版本滞后上限内完成规定更新。",
       "maturity": "catalogued",
@@ -152,7 +152,7 @@
     },
     {
       "id": "N04",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/24",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/24",
       "title": "按来源收齐每次更新所需的有效采样组",
       "prompt": "不同数据源的耗时和接受率各异，每次更新须按来源收齐规定数量的有效组。在保持各来源候选顺序不变的前提下，调整派发顺序及并发数。",
       "maturity": "catalogued",
@@ -181,7 +181,7 @@
     },
     {
       "id": "N05",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/25",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/25",
       "title": "让参考策略评分借用空闲显存",
       "prompt": "训练端累积梯度时，需要用驻留在主存的参考策略评分。调度临时存储、权重搬运和缓冲区复用，保护仍在使用的梯度。",
       "maturity": "catalogued",
@@ -215,7 +215,7 @@
     },
     {
       "id": "T3",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/17",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/17",
       "title": "在等待工具返回期间保留会话 KV",
       "prompt": "在两个采样副本之间路由多轮会话。决定工具执行期间哪些 KV 留在 HBM、哪些转入主存，并处理截断、上下文增长和策略权重更新。",
       "maturity": "catalogued",
@@ -244,7 +244,7 @@
     },
     {
       "id": "X3",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/10",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/10",
       "title": "根据工具返回情况调度预填充与解码",
       "prompt": "三个 SGLang 工作进程可切换预填充和解码角色。请根据工具启动、已完成事件、当前队列和历史耗时分配 GPU，使所有轨迹尽早完成。",
       "maturity": "catalogued",
@@ -283,7 +283,7 @@
     },
     {
       "id": "M5",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/5",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/5",
       "title": "向不同分片布局的采样副本发布完整权重",
       "prompt": "将新策略从一个训练端分发到两个张量布局不同的采样副本。实现打包、转发、完整性校验和版本提交，使副本在传输部分完成时仍能使用上一个完整版本服务。",
       "maturity": "catalogued",
@@ -322,7 +322,7 @@
     },
     {
       "id": "M6",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/6",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/6",
       "title": "恢复中断的强化学习服务，确保样本只训练一次",
       "prompt": "从有效快照恢复中断的训练端、采样端或控制器。重新连接组件、重试在途组并去除重复记录，使每个已确认样本恰好入训一次。",
       "maturity": "catalogued",
@@ -361,7 +361,7 @@
     },
     {
       "id": "N02",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/22",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/22",
       "title": "在两张 GPU 间完成全词表蒸馏",
       "prompt": "一张 GPU 运行冻结教师，另一张运行学生。固定词表、token 及 KL 散度方向，改进教师信息传输、损失分块或计算与传输的重叠。",
       "maturity": "catalogued",
@@ -395,7 +395,7 @@
     },
     {
       "id": "N03",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/23",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/23",
       "title": "把大型采样轨迹张量送到对应训练分片",
       "prompt": "主控进程内存有限，接收的长轨迹包含 token、MoE 路由和图像。改进载荷传输、缓存和分片端取数，使训练器在指定的训练包中消费每个张量。",
       "maturity": "catalogued",
@@ -424,7 +424,7 @@
     },
     {
       "id": "N08",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/28",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/28",
       "title": "在请求仍在途时切换蒸馏配方",
       "prompt": "异步作业运行时切换教师和数据配比。切换前已接收的请求归旧配方，之后接收的请求归新配方。持续跟踪每个请求的归属和完成回执直至入训。",
       "maturity": "catalogued",
@@ -453,7 +453,7 @@
     },
     {
       "id": "N12",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/32",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/32",
       "title": "从乱序工具日志还原各分支可见的训练样本",
       "prompt": "研究智能体的并行分支会产生乱序工具事件。还原每个分支实际可见的上下文、动作及损失掩码，处理部分完成及失败的执行。",
       "maturity": "catalogued",
@@ -482,7 +482,7 @@
     },
     {
       "id": "R4",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/21",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/21",
       "title": "训练期间异步保存可恢复的快照",
       "prompt": "保持固定保存频率，让快照捕获和写盘与训练重叠。管理缓冲区生命周期并提交完整分片，使作业在复制或写盘期间中断后仍可恢复。",
       "maturity": "catalogued",
@@ -511,7 +511,7 @@
     },
     {
       "id": "X6",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/12",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/12",
       "title": "用两个常驻槽位完成八个教师版本的评分",
       "prompt": "八个相关教师版本同时最多只能驻留两个。调度权重加载、预取、淘汰和请求组批，缩短全部 token 的评分时间。",
       "maturity": "catalogued",
@@ -550,7 +550,7 @@
     },
     {
       "id": "M7",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/7",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/7",
       "title": "用低精度 KV 缓存容纳更长的上下文",
       "prompt": "为兼有局部和全局注意力的模型选择 KV 存储布局、反量化与舍入实现。在给定显存和近似误差上限内，支持尽可能长的上下文。",
       "maturity": "catalogued",
@@ -579,7 +579,7 @@
     },
     {
       "id": "N07",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/27",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/27",
       "title": "有限回放后恢复丢失的局部 KV",
       "prompt": "会话保留了全局 KV，但滑动窗口状态已经丢失。在给定持久存储预算内决定回放多少历史，允许在公布的质量容差内近似恢复。",
       "maturity": "catalogued",
@@ -608,7 +608,7 @@
     },
     {
       "id": "N09",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/29",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/29",
       "title": "从主存按需获取 n-gram 嵌入行",
       "prompt": "由输入决定访问行的 n-gram 表超出显存容量。为长预填充和增量解码实现行查找、批量传输和计算重叠，每个解码步只能使用当时已生成的 token。",
       "maturity": "catalogued",
@@ -637,7 +637,7 @@
     },
     {
       "id": "N10",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/30",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/30",
       "title": "平衡各进程的整矩阵 Muon 更新",
       "prompt": "Muon 必须按整矩阵更新，元素数相同的参数分片却可能有不同计算开销。对不同长宽比的矩阵安排重组、跨进程分配和通信。",
       "maturity": "catalogued",
@@ -672,7 +672,7 @@
     },
     {
       "id": "N11",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/31",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/31",
       "title": "在线性注意力的序列分片之间传递循环状态",
       "prompt": "在多张 GPU 间划分变长序列以运行线性注意力。传递边界状态并调度前向与反向计算，使不同样本的状态彼此隔离。",
       "maturity": "catalogued",
@@ -702,7 +702,7 @@
     },
     {
       "id": "R2",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/19",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/19",
       "title": "把长度悬殊的采样序列装入双卡训练批次",
       "prompt": "将固定训练步中的变长序列分配到两张 GPU，并在优化器运行时准备下一批。保留逐 token 元数据、样本权重和样本间的注意力边界。",
       "maturity": "catalogued",
@@ -731,7 +731,7 @@
     },
     {
       "id": "R3",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/20",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/20",
       "title": "按采样时的候选集归一化长轨迹的动作概率",
       "prompt": "用每个采样步记录的候选 token 集计算长序列的训练对数概率和梯度。输出头及中间结果须满足固定显存限额。",
       "maturity": "catalogued",
@@ -760,7 +760,7 @@
     },
     {
       "id": "T1",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/16",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/16",
       "title": "压缩 MoE 专家输出的跨卡回传",
       "prompt": "在小型 MoE 的 combine 阶段编码、传输并汇总专家输出。输入偶尔含有异常值，优化时须保持前向和反向结果。",
       "maturity": "catalogued",
@@ -794,7 +794,7 @@
     },
     {
       "id": "X1",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/9",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/9",
       "title": "为长上下文解码选出有用的历史块",
       "prompt": "历史块对当前解码步的贡献各不相同。为冻结模型设计索引和选块器，全部历史 KV 常驻显存，在给定质量与显存预算内完成固定负载。",
       "maturity": "catalogued",
@@ -828,7 +828,7 @@
     },
     {
       "id": "X7",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/13",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/13",
       "title": "在分叉训练轨迹间共享前缀计算",
       "prompt": "多条工具轨迹共享大段前缀，随后分叉。设计批布局、注意力掩码和反向执行方式，用共享计算加快一个完整训练步。",
       "maturity": "catalogued",
@@ -867,7 +867,7 @@
     },
     {
       "id": "X8",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/14",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/14",
       "title": "用采样路由记录调整 MoE 专家放置",
       "prompt": "根据上一轮采样的 token 到专家路由，在多张 GPU 间放置专家或临时副本。保持路由固定，将权重搬运与副本同步计入训练步。",
       "maturity": "catalogued",
@@ -906,7 +906,7 @@
     },
     {
       "id": "X9",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/15",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/15",
       "title": "在采样和训练之间复用视觉特征",
       "prompt": "同一张图可能在多轮工具交互和不同训练批次中重复出现。缓存和传输冻结视觉编码器的特征，在缓存键中区分裁剪参数、预处理和模型版本。",
       "maturity": "catalogued",
@@ -945,7 +945,7 @@
     },
     {
       "id": "M8",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/8",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/8",
       "title": "在运行中为强化学习作业增减工作进程",
       "prompt": "为运行中的强化学习作业增加或移除一个工作进程。决定何时排空工作、应用符合拓扑的分配，并从有效配置边界恢复执行。",
       "maturity": "catalogued",
@@ -974,7 +974,7 @@
     },
     {
       "id": "N06",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/26",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/26",
       "title": "草稿被拒绝后恢复正确的循环状态",
       "prompt": "投机验证可能使循环层状态越过最后一个被接受的 token。调整状态的保存、提交及恢复，使下一解码步从已接受前缀继续。",
       "maturity": "catalogued",
@@ -1013,7 +1013,7 @@
     },
     {
       "id": "N13",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/33",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/33",
       "title": "缩短变长训练的算子调优冷启动",
       "prompt": "变长强化学习训练包会反复触发算子配置搜索。从空编译和调优缓存启动，在固定调优预算内决定搜索哪些配置、哪些可以复用。",
       "maturity": "catalogued",
@@ -1042,7 +1042,7 @@
     },
     {
       "id": "N14",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/34",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/34",
       "title": "前缀缓存命中后恢复草稿头所需状态",
       "prompt": "混合模型命中了前缀缓存，但草稿头还需要目标模型最后一个隐藏状态。在固定缓存预算内，决定检查点位置、淘汰策略及恢复方式。",
       "maturity": "catalogued",
@@ -1071,7 +1071,7 @@
     },
     {
       "id": "T4",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/18",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/18",
       "title": "为投机解码的三个阶段分配 CUDA Graph 显存",
       "prompt": "在预填充、生成草稿和验证之间分配固定的 CUDA Graph 显存。随批次组成变化，选择捕获形状、图复用方式和未命中时的回退策略。",
       "maturity": "catalogued",
@@ -1100,7 +1100,7 @@
     },
     {
       "id": "X5",
-      "claim_issue_url": "https://github.com/jinzijian/FrontierRSI/issues/11",
+      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/11",
       "title": "把拖慢整组更新的采样轨迹转到快速解码通道",
       "prompt": "少数长轨迹会拖延整组更新。决定何时把在途轨迹从普通通道迁到容量固定的快速解码通道，并计入 KV 状态重建或迁移开销。",
       "maturity": "catalogued",

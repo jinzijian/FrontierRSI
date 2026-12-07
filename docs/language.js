@@ -2,8 +2,8 @@
 (() => {
   "use strict";
   const language = document.documentElement.lang;
-  const preferenceKey = "frontierrsi.language";
-  const readingKey = "frontierrsi.language-switch";
+  const preferenceKey = "report2rsi.language";
+  const readingKey = "report2rsi.language-switch";
   const url = new URL(location.href);
 
   function remember(languageTag) {

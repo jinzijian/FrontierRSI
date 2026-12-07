@@ -1,18 +1,20 @@
-# FrontierRSI
+# Report2RSI
 
-**Website** · <https://jinzijian.github.io/FrontierRSI/> · [Simplified Chinese](README.zh-CN.md)
+Verifiable RSI Tasks Extracted from Frontier LLM Technical Reports
+
+**Website** · <https://jinzijian.github.io/Report2RSI/> · [Simplified Chinese](README.zh-CN.md)
 
 Recursive self-improvement (RSI) begins when agents build more capable successors and those successors accelerate the research that produces the next generation. To close that loop, agents must first be able to do the engineering work of a frontier AI lab on their own.
 
-FrontierRSI v1.0 draws 34 engineering challenges from public technical reports that frontier labs published in the six months leading up to this release. We use reproducible results to measure how well agents handle core engineering tasks in large-model training and inference. We update the benchmark every six months to reflect the latest challenges those labs face.
+Report2RSI v1.0 draws 34 engineering challenges from public technical reports that frontier labs published in the six months leading up to this release. We use reproducible results to measure how well agents handle core engineering tasks in large-model training and inference. We update the benchmark every six months to reflect the latest challenges those labs face.
 
 ## Task catalog
 
-[Browse the task catalog](https://jinzijian.github.io/FrontierRSI/index.html#catalog) · [Read the public task data](docs/catalog.json) · [Releases](https://github.com/jinzijian/FrontierRSI/releases) · [Contribute](CONTRIBUTING.md) · [Sources and review](https://jinzijian.github.io/FrontierRSI/sources.html)
+[Browse the task catalog](https://jinzijian.github.io/Report2RSI/index.html#catalog) · [Read the public task data](docs/catalog.json) · [Releases](https://github.com/jinzijian/Report2RSI/releases) · [Contribute](CONTRIBUTING.md) · [Sources and review](https://jinzijian.github.io/Report2RSI/sources.html)
 
 **Catalog 1.0 was published on December 6, 2026.** Its 34 engineering tasks cover pretraining, reinforcement learning, and model serving, drawing on 14 primary publications and six supporting sources.
 
-The pretraining proposal N10 asks how to distribute Muon optimizer updates when splitting work by element count leaves workers with uneven computation because the matrices have different shapes. The Qwen3.8-Next report describes the imbalance in §3.1. Microsoft’s *Frontier Pre-training at Microsoft AI* describes how it reassembles full matrices for the update. N10 is open for implementation. [N10 specification and sources](https://jinzijian.github.io/FrontierRSI/index.html#case-N10) · [Claim N10](https://github.com/jinzijian/FrontierRSI/issues/30)
+The pretraining proposal N10 asks how to distribute Muon optimizer updates when splitting work by element count leaves workers with uneven computation because the matrices have different shapes. The Qwen3.8-Next report describes the imbalance in §3.1. Microsoft’s *Frontier Pre-training at Microsoft AI* describes how it reassembles full matrices for the update. N10 is open for implementation. [N10 specification and sources](https://jinzijian.github.io/Report2RSI/index.html#case-N10) · [Claim N10](https://github.com/jinzijian/Report2RSI/issues/30)
 
 Three public CPU starters cover rollout training data, training and decoding probabilities, and KV paging. Each runs offline with Python 3.9 or later and the standard library.
 
@@ -37,11 +39,11 @@ The output shows the action count, loss, elapsed time, and sampled and retokeniz
 
 ## Claim a task
 
-Open a task card in the catalog and follow its claim link. Comment on that task's issue with the part you want to own and the evidence you expect to deliver. A maintainer confirms the scope in the thread so contributors can coordinate. [Catalog](https://jinzijian.github.io/FrontierRSI/index.html#catalog) · [Task claims](https://github.com/jinzijian/FrontierRSI/issues?q=is%3Aissue+label%3Atask-claim) · [Contribution guide](CONTRIBUTING.md)
+Open a task card in the catalog and follow its claim link. Comment on that task's issue with the part you want to own and the evidence you expect to deliver. A maintainer confirms the scope in the thread so contributors can coordinate. [Catalog](https://jinzijian.github.io/Report2RSI/index.html#catalog) · [Task claims](https://github.com/jinzijian/Report2RSI/issues?q=is%3Aissue+label%3Atask-claim) · [Contribution guide](CONTRIBUTING.md)
 
 ## Catalog updates
 
-Contributors can propose new tasks in pretraining, reinforcement learning, model serving, or other areas of frontier-lab engineering. Include a report passage, a workload that reproduces the problem, and a way to check a proposed solution. [Propose a task](CONTRIBUTING.md#propose-a-task) Maintainers review new reports, contributed implementations and run evidence every six months, on June 6 and December 6. The next review is **June 6, 2027**. Each release identifies the source window, changes to stable task IDs, and results verified on the declared hardware. [Release process](CONTRIBUTING.md#semiannual-release-review) · [Versioned releases](https://github.com/jinzijian/FrontierRSI/releases)
+Contributors can propose new tasks in pretraining, reinforcement learning, model serving, or other areas of frontier-lab engineering. Include a report passage, a workload that reproduces the problem, and a way to check a proposed solution. [Propose a task](CONTRIBUTING.md#propose-a-task) Maintainers review new reports, contributed implementations and run evidence every six months, on June 6 and December 6. The next review is **June 6, 2027**. Each release identifies the source window, changes to stable task IDs, and results verified on the declared hardware. [Release process](CONTRIBUTING.md#semiannual-release-review) · [Versioned releases](https://github.com/jinzijian/Report2RSI/releases)
 
 ## Preview the website locally
 

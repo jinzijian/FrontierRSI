@@ -30,4 +30,4 @@ After editing, run this command from `starters/M3`.
 git diff --relative HEAD -- solution.py > ../../M3.patch
 ```
 
-[Task card and report sources](https://jinzijian.github.io/FrontierRSI/#case-M3) · [Contribution guide](../../CONTRIBUTING.md)
+[Task card and report sources](https://jinzijian.github.io/Report2RSI/#case-M3) · [Contribution guide](../../CONTRIBUTING.md)

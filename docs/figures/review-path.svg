@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="title desc">
-  <title id="title">Review gates for each FrontierRSI task</title>
+  <title id="title">Review gates for each Report2RSI task</title>
   <desc id="desc">The review sequence starts by verifying the report version and locator. Maintainers check for an existing mechanism, scale the workload and profile its bottleneck, and replay patches against an independent reference. They calibrate on the target hardware before freezing thresholds and publishing a versioned task. The diagram shows the required process.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">

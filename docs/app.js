@@ -6,8 +6,6 @@ const tasks = catalog.tasks;
 const chineseUI = document.documentElement.lang.toLowerCase().startsWith("zh");
 const localized = (english, chinese) => chineseUI ? chinese : english;
 if (catalog.version) {
-  document.title = `FrontierRSI ${catalog.version} — ` +
-    localized("Engineering problems from frontier AI labs", "前沿 AI 实验室的工程问题");
   for (const item of document.querySelectorAll("[data-edition]"))
     item.textContent = catalog.version;
 }
@@ -22,7 +20,7 @@ for (const [selector, date] of [
     });
 }
 const cases = window.FLB_CASES;
-const repo = window.FLB_REPO || "https://github.com/jinzijian/FrontierRSI";
+const repo = window.FLB_REPO || "https://github.com/jinzijian/Report2RSI";
 const tabs = [...document.querySelectorAll(".case-tabs [data-example]")];
 const track = byId("case-panel");
 const slides = [...track.querySelectorAll(":scope > [data-slide]")];

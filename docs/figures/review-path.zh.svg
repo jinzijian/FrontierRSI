@@ -1,5 +1,5 @@
 <svg xml:lang="zh-Hans" xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" role="img" aria-labelledby="title desc">
-  <title id="title">FrontierRSI 逐题审核流程</title>
+  <title id="title">Report2RSI 逐题审核流程</title>
   <desc id="desc">审核从核实报告版本和原文位置开始。维护者按机制去重，缩小负载并验证瓶颈，用独立参考复测补丁，在目标硬件上校准后冻结阈值与版本。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="8" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">

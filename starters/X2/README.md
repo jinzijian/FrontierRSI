@@ -35,4 +35,4 @@ After editing, run this command from `starters/X2`.
 git diff --relative HEAD -- solution.py > ../../X2.patch
 ```
 
-[Task card and report source](https://jinzijian.github.io/FrontierRSI/#case-X2) · [Contribution guide](../../CONTRIBUTING.md)
+[Task card and report source](https://jinzijian.github.io/Report2RSI/#case-X2) · [Contribution guide](../../CONTRIBUTING.md)

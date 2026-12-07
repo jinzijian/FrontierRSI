@@ -11,6 +11,8 @@
     <title>
       FrontierRSI 1.0 — Engineering problems from frontier AI labs
     </title>
+    <link rel="alternate" hreflang="en" href="./index.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="./index.zh.html" />
     <link rel="icon" href="./favicon.svg?v=english" type="image/svg+xml" />
     <link
       rel="preload"
@@ -19,14 +21,15 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./style.css?v=1.0-claims" />
+    <link rel="stylesheet" href="./style.css?v=1.0-bilingual" />
+    <script defer src="./language.js?v=1"></script>
     <script defer src="./site-config.js?v=frontierrsi-1.0"></script>
     <script defer src="./catalog-data.js?v=1.0-pretraining"></script>
     <script defer src="./cases.js"></script>
     <script defer src="./starter-code.js"></script>
-    <script defer src="./page-diagram.js"></script>
-    <script defer src="./app.js?v=1.0-claims"></script>
-    <script defer src="./organization-rail.js?v=1"></script>
+    <script defer src="./page-diagram.js?v=2"></script>
+    <script defer src="./app.js?v=1.0-bilingual"></script>
+    <script defer src="./organization-rail.js?v=2"></script>
   </head>
   <body id="top">
     <a class="skip" href="#catalog">Skip to task registry</a>
@@ -36,6 +39,7 @@
           ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
           >FrontierRSI</a
         >
+        <a class="language-switch" data-language-switch lang="zh-Hans" hreflang="zh-Hans" href="./index.zh.html">中文</a>
         <nav aria-label="Main navigation">
           <a href="#organizations">Sources</a>
           <a href="#examples">Examples</a>
@@ -488,8 +492,9 @@
     </footer>
     <dialog id="detail" aria-labelledby="detail-title">
       <div class="dialog-bar">
-        <span class="eyebrow">Task specification</span
-        ><button id="close-detail" aria-label="Close task details">
+        <span class="eyebrow">Task specification</span>
+        <a class="language-switch" data-language-switch lang="zh-Hans" hreflang="zh-Hans" href="./index.zh.html">中文</a>
+        <button id="close-detail" aria-label="Close task details">
           Close ×
         </button>
       </div>

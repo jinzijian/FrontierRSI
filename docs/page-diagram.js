@@ -6,6 +6,7 @@
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const chinese = document.documentElement.lang.toLowerCase().startsWith("zh");
 
     const ink = "#262721";
     const vermilion = "#f34b20";
@@ -132,7 +133,7 @@
       ctx.fillStyle = ink;
       ctx.fill();
       ctx.font =
-        '11px "SFMono-Regular", Consolas, "Liberation Mono", monospace';
+        '11px "SFMono-Regular", Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei", monospace';
       ctx.textAlign = align;
       ctx.textBaseline = "middle";
       ctx.fillText(label, end[0] + (align === "left" ? 5 : -5), end[1]);
@@ -174,10 +175,10 @@
       }
       ctx.setLineDash([]);
       for (const layer of [55, 43, 29, 0]) plate(layer, layer === 0);
-      callout("Page 3", gridPoint(3.5, 0.47), [167, 17], [108, 17], "right");
-      callout("Page 7", gridPoint(7.5, 0.48), [329, 53], [354, 53], "left");
+      callout(chinese ? "第 3 页" : "Page 3", gridPoint(3.5, 0.47), [167, 17], [108, 17], "right");
+      callout(chinese ? "第 7 页" : "Page 7", gridPoint(7.5, 0.48), [329, 53], [354, 53], "left");
       callout(
-        "4 KiB / page",
+        chinese ? "每页 4 KiB" : "4 KiB / page",
         gridPoint(6.5, 2.89, 55),
         [162, 207],
         [134, 207],

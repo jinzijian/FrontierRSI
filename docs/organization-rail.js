@@ -7,6 +7,7 @@
     const toggle = section?.querySelector("#organization-toggle");
     const original = rail?.querySelector(".organization-grid");
     if (!original || !original.children.length || !toggle) return;
+    const chinese = document.documentElement.lang.toLowerCase().startsWith("zh");
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const copies = [];
@@ -56,8 +57,11 @@
 
     function setPlaying(value) {
       playing = value;
-      toggle.textContent = value ? "Pause" : "Play";
-      toggle.setAttribute("aria-label", (value ? "Pause" : "Play") + " automatic logo scrolling");
+      const action = value ? (chinese ? "暂停" : "Pause") : (chinese ? "播放" : "Play");
+      toggle.textContent = action;
+      toggle.setAttribute("aria-label", chinese
+        ? (value ? "暂停机构标志自动滚动" : "启动机构标志自动滚动")
+        : action + " automatic logo scrolling");
       sync();
     }
 

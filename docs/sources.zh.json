@@ -1,0 +1,907 @@
+{
+  "edition": "1.0",
+  "snapshot": "2026-12-06",
+  "primary": [
+    {
+      "id": "olmicro",
+      "lab": "艾伦人工智能研究所",
+      "title": "Olmicro：用小模型加速语言模型研究",
+      "authors": [
+        "Yashas Samaga",
+        "Saumya Malik",
+        "Malia Morgan",
+        "Jacob Morrison",
+        "Tyler Murray",
+        "Michael Noukhovitch",
+        "Jackson Petty",
+        "Noah A. Smith",
+        "William Merrill"
+      ],
+      "kind": "研究论文",
+      "date": "2026-11-30",
+      "date_basis": "官方发布文章《Introducing Olmicro》标明日期并链接论文。",
+      "date_evidence": "https://allenai.org/blog/olmicro",
+      "revision_date": null,
+      "version": "Ai2 于 2026-12-06 提供的 PDF",
+      "url": "https://allenai.org/papers/olmicro",
+      "locator": "附录 H 第 53 页，FLA 配置的冷启动自动调优，以及单卡上八个 pack 的对照实验。",
+      "task_ids": [
+        "N13"
+      ],
+      "evidence": [
+        {
+          "task": "N13",
+          "title": "缩短变长训练的算子调优冷启动",
+          "locator": "附录 H 第 53 页，变长 pack 的 FLA 自动调优和单卡八个 pack 的对照实验。"
+        }
+      ],
+      "related_sources": [],
+      "artifact_url": "https://allenai.org/papers/olmicro",
+      "artifact_sha256": "b474778f2b12cda56c949125d07453709138028b95c58905bd7dcc3d02289ef0",
+      "artifact_format": "pdf"
+    },
+    {
+      "id": "qwen3-8-next",
+      "lab": "阿里巴巴 · 通义千问",
+      "title": "Qwen3.8-Next 架构设计：评估、效率与训练稳定性",
+      "authors": [
+        "Zihan Qiu, Zekun Wang, Xiao Li et al. (Qwen Team)"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-08-31",
+      "date_basis": "日期取自 arXiv 版本记录中 v1 的首次提交日期。",
+      "date_evidence": "https://arxiv.org/abs/2608.30320",
+      "revision_date": null,
+      "version": "arXiv:2608.30320v1",
+      "url": "https://arxiv.org/html/2608.30320v1",
+      "locator": "第 2.3 节的 n-gram 嵌入，以及第 3.1 节的优化器实现段落。",
+      "task_ids": [
+        "N09",
+        "N10"
+      ],
+      "evidence": [
+        {
+          "task": "N09",
+          "title": "从主存按需获取 n-gram 嵌入行",
+          "locator": "第 2.3 节，n-gram 嵌入与由输入 token 决定的查表位置。"
+        },
+        {
+          "task": "N10",
+          "title": "平衡各进程的整矩阵 Muon 更新",
+          "locator": "第 3.1 节「优化器」的实现段落，讨论按元素数均分矩阵后的负载不均。"
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2608.30320v1"
+    },
+    {
+      "id": "deepseek-v4-1-flash",
+      "lab": "深度求索",
+      "title": "DeepSeek-V4.1-Flash：探索 KV 缓存压缩的极限",
+      "authors": [
+        "DeepSeek-AI"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-09-10",
+      "date_basis": "官方公告署期并链接到报告仓库。9 月 10 日 05:33:07 UTC 首次上传 PDF，9 月 17 日提交 arXiv。",
+      "date_evidence": "https://deepseek.com/en/news/deepseek-v4-1-flash/",
+      "revision_date": "2026-09-17",
+      "version": "arXiv:2609.19969v1",
+      "url": "https://arxiv.org/html/2609.19969v1",
+      "locator": "第 3.2.1–3.2.2 节的滑窗注意力有限回放，以及第 5.2.4 节的大规模同策略蒸馏。",
+      "task_ids": [
+        "N07",
+        "N08"
+      ],
+      "evidence": [
+        {
+          "task": "N07",
+          "title": "有限回放后恢复丢失的局部 KV",
+          "locator": "第 3.2.1–3.2.2 节，通过编码器滑窗注意力的有限回放近似恢复状态。"
+        },
+        {
+          "task": "N08",
+          "title": "在请求仍在途时切换蒸馏配方",
+          "locator": "第 5.2.4 节，动态切换配置后，新旧配置的请求同时在途。"
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2609.19969v1",
+      "first_report_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/97fcff464d0daf011178cd857397845aaf5f88fb/DeepSeek_V41_Tech_Report.pdf",
+      "model_release_date": "2026-09-10",
+      "arxiv_v1_date": "2026-09-17",
+      "note": "模型仓库在 9 月 10 日已经提供 PDF。题卡的小节定位采用 9 月 17 日的 arXiv 版本。"
+    },
+    {
+      "id": "ling-ring-2-6",
+      "lab": "蚂蚁集团 · InclusionAI",
+      "title": "Ling 与 Ring 2.6 技术报告：万亿参数规模的高效实时智能体",
+      "authors": [
+        "Ling Team (Inclusion AI)"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-06-13",
+      "date_basis": "日期取自 arXiv 版本记录中 v1 的首次提交日期。",
+      "date_evidence": "https://arxiv.org/abs/2606.15079",
+      "revision_date": null,
+      "version": "arXiv:2606.15079v1",
+      "url": "https://arxiv.org/html/2606.15079v1",
+      "locator": "第 4.1.1 节图 10 的 Lightning Attention 上下文并行，以及第 4.1.2 节的变长序列算子融合。",
+      "task_ids": [
+        "N11"
+      ],
+      "evidence": [
+        {
+          "task": "N11",
+          "title": "在线性注意力的序列分片之间传递循环状态",
+          "locator": "第 4.1.1 节图 10 的 Lightning Attention 上下文并行；第 4.1.2 节的变长序列算子融合。"
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2606.15079v1"
+    },
+    {
+      "id": "longcat-deepresearch",
+      "lab": "美团",
+      "title": "LongCat-DeepResearch 技术报告",
+      "authors": [
+        "Meituan LongCat Team"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-09-28",
+      "date_basis": "日期取自 arXiv 版本记录中 v1 的首次提交日期。",
+      "date_evidence": "https://arxiv.org/abs/2609.36071",
+      "revision_date": null,
+      "version": "arXiv:2609.36071v1",
+      "url": "https://arxiv.org/html/2609.36071v1",
+      "locator": "第 3.1–3.2 节的研究运行框架与数据构建，见图 2–3。",
+      "task_ids": [
+        "N12"
+      ],
+      "evidence": [
+        {
+          "task": "N12",
+          "title": "从乱序工具日志还原各分支可见的训练样本",
+          "locator": "第 3.1–3.2 节、图 2–3，涉及研究运行框架、数据构建，以及部分完成和失败的轨迹。"
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2609.36071v1"
+    },
+    {
+      "id": "microsoft-rocket",
+      "lab": "微软 AI",
+      "title": "Microsoft AI 的强化学习基础设施",
+      "authors": [
+        "Microsoft AI"
+      ],
+      "kind": "工程技术说明",
+      "date": "2026-11-23",
+      "date_basis": "日期见微软官方工程文章。",
+      "date_evidence": "https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/",
+      "revision_date": null,
+      "version": "2026-11-23 工程文章及配套 PDF",
+      "url": "https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/",
+      "locator": "图 3–7，以及策略权重传输、容错与弹性伸缩段落。",
+      "task_ids": [
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
+      "evidence": [
+        {
+          "task": "M3",
+          "title": "在异构 GPU 上对齐训练与解码的动作概率",
+          "locator": "图 5–6 的数值精度与训推数值一致性实验。"
+        },
+        {
+          "task": "M4",
+          "title": "限制异步 GRPO 组内样本的策略版本滞后",
+          "locator": "图 3–4 的异步 GRPO。在组内仍有慢轨迹时，将已就绪的组派发给训练端。"
+        },
+        {
+          "task": "M5",
+          "title": "向不同分片布局的采样副本发布完整权重",
+          "locator": "图 4 后的权重传输段落介绍两阶段传输。"
+        },
+        {
+          "task": "M6",
+          "title": "恢复中断的强化学习服务，确保样本只训练一次",
+          "locator": "长时间运行作业的容错段落，重点是组件故障后的恢复。"
+        },
+        {
+          "task": "M7",
+          "title": "用低精度 KV 缓存容纳更长的上下文",
+          "locator": "图 5 的数值精度实验，包含 MAI Base 2 的权重与 KV 存储格式。"
+        },
+        {
+          "task": "M8",
+          "title": "在运行中为强化学习作业增减工作进程",
+          "locator": "计算资源弹性与运行时伸缩段落，见图 7。"
+        }
+      ],
+      "related_sources": [],
+      "artifact_url": "https://microsoft.ai/pdf/RL-Infrastructure-at-Microsoft-AI.pdf",
+      "artifact_sha256": "4d0991344677190711c3e37a85dd0ecf87336624113430483d1149c2b8aa7f0f",
+      "artifact_format": "pdf"
+    },
+    {
+      "id": "minimax-m4",
+      "lab": "MiniMax",
+      "title": "MiniMax-M4：在算力约束下提升模型能力",
+      "authors": [
+        "MiniMax"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-12-03",
+      "date_basis": "仓库首次提交该 PDF 的时间为 14:37:30 UTC，同日 15:24:58 UTC 提交了修订版。",
+      "date_evidence": "https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee",
+      "revision_date": "2026-12-03",
+      "version": "8ec83a291b93a335f62850d78fb46895af75c4b7",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
+      "locator": "第 2.1、3.1、3.3.2、6.4.1–6.4.2 节，图 6、11、22–26。",
+      "task_ids": [
+        "X1",
+        "X2",
+        "X3",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9"
+      ],
+      "evidence": [
+        {
+          "task": "X1",
+          "title": "为长上下文解码选出有用的历史块",
+          "locator": "第 2.1 节的 MSA2 与第 3.1 节图 6 的稀疏算子相对吞吐量。"
+        },
+        {
+          "task": "X2",
+          "title": "解码需要 KV 页时，及时从 SSD 读回正确内容",
+          "locator": "第 3.3.2 节，21–22 页的 MFlashKV，图 11 为执行时间线。"
+        },
+        {
+          "task": "X3",
+          "title": "根据工具返回情况调度预填充与解码",
+          "locator": "第 6.4.1 节，45–47 页；图 22 描述预测式 rollout 调度与 prefill/decode 在线切换。"
+        },
+        {
+          "task": "X5",
+          "title": "把拖慢整组更新的采样轨迹转到快速解码通道",
+          "locator": "第 6.4.1 节，46–47 页；通过 Fast MegaEngine 为半异步强化学习中的慢轨迹提供快速通道。"
+        },
+        {
+          "task": "X6",
+          "title": "用两个常驻槽位完成八个教师版本的评分",
+          "locator": "第 6.4.1 节，48–49 页，图 23–24 的多教师切换。"
+        },
+        {
+          "task": "X7",
+          "title": "在分叉训练轨迹间共享前缀计算",
+          "locator": "第 6.4.2 节，50 页，图 25 的树形轨迹训练。"
+        },
+        {
+          "task": "X8",
+          "title": "用采样路由记录调整 MoE 专家放置",
+          "locator": "第 6.4.2 节，51 页，图 26 的专家负载均衡。"
+        },
+        {
+          "task": "X9",
+          "title": "在采样和训练之间复用视觉特征",
+          "locator": "第 6.4.2 节，52–53 页的共享视觉编码器。"
+        }
+      ],
+      "related_sources": [
+        "minimax-m4-initial",
+        "minimax-forge-v2",
+        "minimax-partner-day"
+      ],
+      "artifact_url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
+      "artifact_sha256": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
+      "artifact_format": "pdf",
+      "model_release_date": "2026-12-03",
+      "model_release_url": "https://x.com/MiniMax_AI/status/2128508504067436763",
+      "immutable_url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf",
+      "note": "报告于 12 月 3 日首次提交，题卡依据同日稍后提交的修订版。"
+    },
+    {
+      "id": "minimax-forge-v2",
+      "lab": "MiniMax",
+      "title": "Forge V2.0：支撑 MiniMax M4 的集群级智能体强化学习系统与算法",
+      "authors": [
+        "MiniMax"
+      ],
+      "kind": "工程技术说明",
+      "date": "2026-12-04",
+      "date_basis": "日期见官方文章署期。",
+      "date_evidence": "https://www.minimax.io/blog/forge-v2",
+      "revision_date": null,
+      "version": "2026-12-04 网页版",
+      "url": "https://www.minimax.io/blog/forge-v2",
+      "locator": "图 2、3、5、6、7，以及训推对齐、共享视觉编码器、容错与稳定性段落。",
+      "task_ids": [
+        "M3",
+        "M6",
+        "X3",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9"
+      ],
+      "evidence": [
+        {
+          "task": "M3",
+          "title": "在异构 GPU 上对齐训练与解码的动作概率",
+          "locator": "训练与推理系统一节中关于逐位一致的段落。"
+        },
+        {
+          "task": "M6",
+          "title": "恢复中断的强化学习服务，确保样本只训练一次",
+          "locator": "容错与稳定性一节中的故障处理和备用资源。"
+        },
+        {
+          "task": "X3",
+          "title": "根据工具返回情况调度预填充与解码",
+          "locator": "图 2 的预测式 rollout 调度。"
+        },
+        {
+          "task": "X5",
+          "title": "把拖慢整组更新的采样轨迹转到快速解码通道",
+          "locator": "图 3 的 Fast MegaEngine 与半异步迭代时间线。"
+        },
+        {
+          "task": "X6",
+          "title": "用两个常驻槽位完成八个教师版本的评分",
+          "locator": "图 5 的按需专家热切换。"
+        },
+        {
+          "task": "X7",
+          "title": "在分叉训练轨迹间共享前缀计算",
+          "locator": "图 6 的树形 MSA 与第一版前缀合并策略的对比。"
+        },
+        {
+          "task": "X8",
+          "title": "用采样路由记录调整 MoE 专家放置",
+          "locator": "图 7 利用 rollout 路由记录平衡专家负载。"
+        },
+        {
+          "task": "X9",
+          "title": "在采样和训练之间复用视觉特征",
+          "locator": "共享视觉编码器一节描述 rollout 与训练端如何复用特征。"
+        }
+      ],
+      "related_sources": [
+        "minimax-m4"
+      ],
+      "artifact_url": "https://www.minimax.io/blog/forge-v2",
+      "artifact_sha256": "0fc5c20807b9f1db791269d294f67ee950ae1c641f026c8833491f74fb5e3d8d",
+      "artifact_format": "html"
+    },
+    {
+      "id": "mistral-large-4",
+      "lab": "Mistral AI",
+      "title": "Mistral Large 4 技术报告",
+      "authors": [
+        "Mistral AI"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-11-02",
+      "date_basis": "报告首次提交时间为 15:50:36 UTC，修订版 PDF 提交于同日 18:30:59 UTC。模型仓库已于 10 月 29 日发布。",
+      "date_evidence": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d",
+      "revision_date": "2026-11-02",
+      "version": "af26e7869af601441d5cdf75a1272469ddc3d059",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
+      "locator": "第 4.4.2 节，14–15 页，第 15 页给出重新分词示例；第 4.5.2 节第 18 页介绍远程教师。",
+      "task_ids": [
+        "N01",
+        "N02"
+      ],
+      "evidence": [
+        {
+          "task": "N01",
+          "title": "重新分词后，仍按策略实际采样的动作训练",
+          "locator": "第 4.4.2 节，14–15 页；重新分词的示例位于第 15 页。"
+        },
+        {
+          "task": "N02",
+          "title": "在两张 GPU 间完成全词表蒸馏",
+          "locator": "第 4.5.2 节第 18 页，远程教师系统与基于全词表 logits 的 KL 散度。"
+        }
+      ],
+      "related_sources": [
+        "mistral-large-4-initial"
+      ],
+      "artifact_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
+      "artifact_sha256": "29e174cbd28b8ed85fa964dc2ab87fc5bf8b266a1672be7501e4a4b17d6a2b56",
+      "artifact_format": "pdf",
+      "model_release_date": "2026-10-29",
+      "model_release_url": "https://legal.mistral.ai/ai-governance/models/mistral-large-4/",
+      "immutable_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
+      "note": "模型仓库于 10 月 29 日发布。报告在 11 月 2 日首次提交，并于当天修订。"
+    },
+    {
+      "id": "kimi-k3",
+      "lab": "月之暗面",
+      "title": "Kimi K3：开放的前沿模型",
+      "authors": [
+        "Kimi Team (Moonshot AI)"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-07-27",
+      "date_basis": "日期取自 arXiv 版本记录中 v1 的首次提交日期。",
+      "date_evidence": "https://arxiv.org/abs/2607.24653",
+      "revision_date": "2026-08-07",
+      "version": "arXiv:2607.24653v2",
+      "url": "https://arxiv.org/html/2607.24653v2",
+      "locator": "第 5.3.1 节复用梯度缓冲区执行非策略模型前向；第 5.4.2 节验证投机解码的循环状态。",
+      "task_ids": [
+        "N05",
+        "N06"
+      ],
+      "evidence": [
+        {
+          "task": "N05",
+          "title": "让参考策略评分借用空闲显存",
+          "locator": "第 5.3.1 节，复用梯度缓冲区执行非策略模型前向。"
+        },
+        {
+          "task": "N06",
+          "title": "草稿被拒绝后恢复正确的循环状态",
+          "locator": "第 5.4.2 节，投机验证后保留最后一个已接受 token 的循环状态。"
+        }
+      ],
+      "related_sources": [
+        "kimi-k3-v1"
+      ],
+      "immutable_url": "https://arxiv.org/html/2607.24653v2",
+      "note": "arXiv 于 7 月 27 日收到首版提交。题卡引用 8 月 7 日修订版的小节。"
+    },
+    {
+      "id": "nemotron-3-5",
+      "lab": "英伟达",
+      "title": "Nemotron 3.5 Super 与 Lightning：面向智能体的开放高效 Mamba–Transformer 混合专家模型",
+      "authors": [
+        "NVIDIA"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-10-14",
+      "date_basis": "官方项目页标明日期并链接报告。获取的 PDF 封面日期晚于项目页，早期版本的文件内容仍待核实。",
+      "date_evidence": "https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/",
+      "revision_date": "2026-10-27",
+      "version": "PDF 封面日期为 2026-10-27",
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf",
+      "locator": "第 5.3 节第 46 页的中间隐藏态，以及第 5.4 节第 47–48 页和第 48 页表 24。",
+      "task_ids": [
+        "N06",
+        "N14"
+      ],
+      "evidence": [
+        {
+          "task": "N06",
+          "title": "草稿被拒绝后恢复正确的循环状态",
+          "locator": "第 5.4 节，47–48 页。表 24 位于第 48 页，对比开启和关闭 ReplaySSM。"
+        },
+        {
+          "task": "N14",
+          "title": "前缀缓存命中后恢复草稿头所需状态",
+          "locator": "第 5.3 节第 46 页，混合模型的缓存检查点与草稿头缺失末步中间隐藏态。"
+        }
+      ],
+      "related_sources": [],
+      "artifact_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf",
+      "artifact_sha256": "6ce6f95fb154935eed1a2f6149715cde6849b1459d32bab185085eb9bd4ea045",
+      "artifact_format": "pdf",
+      "note": "10 月 14 日的项目页链接了报告。所读 PDF 标注 10 月 27 日，尚未取得早期版本的原始文件。"
+    },
+    {
+      "id": "reflection-beam",
+      "lab": "Reflection AI",
+      "title": "Beam 模型技术报告",
+      "authors": [
+        "Reflection Team"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-11-19",
+      "date_basis": "日期取自 arXiv 版本记录中 v1 的首次提交日期。",
+      "date_evidence": "https://arxiv.org/abs/2611.26358",
+      "revision_date": null,
+      "version": "arXiv:2611.26358v1",
+      "url": "https://arxiv.org/html/2611.26358v1",
+      "locator": "第 4.4 节的训练服务、第 4.4.2 节的生产经验，以及第 6.7.3–6.7.5 节。",
+      "task_ids": [
+        "M5",
+        "M6",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "evidence": [
+        {
+          "task": "M5",
+          "title": "向不同分片布局的采样副本发布完整权重",
+          "locator": "第 4.4 节训练服务中的权重分发段落。"
+        },
+        {
+          "task": "M6",
+          "title": "恢复中断的强化学习服务，确保样本只训练一次",
+          "locator": "第 4.4 节训练服务的检查点与恢复，以及第 6.7.4–6.7.5 节。"
+        },
+        {
+          "task": "R2",
+          "title": "把长度悬殊的采样序列装入双卡训练批次",
+          "locator": "第 4.4 节的批次准备与装箱，见图 34；第 4.4.2 节给出长轨迹数据。"
+        },
+        {
+          "task": "R3",
+          "title": "按采样时的候选集归一化长轨迹的动作概率",
+          "locator": "第 4.4 节的采样一致性与内存效率，第 4.4.2 节给出轨迹长度。"
+        },
+        {
+          "task": "R4",
+          "title": "训练期间异步保存可恢复的快照",
+          "locator": "第 6.7.3 节的异步检查点，以及第 4.4 节训练服务的检查点与恢复。"
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2611.26358v1"
+    },
+    {
+      "id": "inkling-2-small",
+      "lab": "Thinking Machines Lab",
+      "title": "Inkling 2 Small 发布介绍",
+      "authors": [
+        "Thinking Machines Lab"
+      ],
+      "kind": "模型发布文章",
+      "date": "2026-11-05",
+      "date_basis": "采用文章署期。权重发布的更新单独标注为 11 月 12 日。",
+      "date_evidence": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "revision_date": null,
+      "version": "2026-11-05 文章，附 11 月 12 日权重更新",
+      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "locator": "训练 Inkling 2 Small 一节的强化学习内容，以及基准测试一节之前的系统说明。",
+      "task_ids": [
+        "M3",
+        "M4",
+        "M5",
+        "T1",
+        "T3",
+        "T4"
+      ],
+      "evidence": [
+        {
+          "task": "M3",
+          "title": "在异构 GPU 上对齐训练与解码的动作概率",
+          "locator": "训练一节中关于 NVFP4 训练与采样的强化学习系统段落。"
+        },
+        {
+          "task": "M4",
+          "title": "限制异步 GRPO 组内样本的策略版本滞后",
+          "locator": "训练一节中的异步强化学习与 rollout 耗时分位数。"
+        },
+        {
+          "task": "M5",
+          "title": "向不同分片布局的采样副本发布完整权重",
+          "locator": "训练一节中的 GPUDirect RDMA 与不受并行布局影响的校验和。"
+        },
+        {
+          "task": "T1",
+          "title": "压缩 MoE 专家输出的跨卡回传",
+          "locator": "训练一节中关于低精度专家层的说明。"
+        },
+        {
+          "task": "T3",
+          "title": "在等待工具返回期间保留会话 KV",
+          "locator": "训练一节中的会话粘性路由与 KV 缓存向 DRAM 的卸载。"
+        },
+        {
+          "task": "T4",
+          "title": "为投机解码的三个阶段分配 CUDA Graph 显存",
+          "locator": "强化学习采样段落描述 prefill、草拟和验证阶段的图执行。"
+        }
+      ],
+      "related_sources": [
+        "inkling-low-precision"
+      ],
+      "artifact_url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "artifact_sha256": "895c2db01951ce57de07d633ceca8914b74eb57c028d9ff18f6794de7b3d61bc",
+      "artifact_format": "html",
+      "model_release_date": "2026-11-05",
+      "note": "11 月 5 日的文章介绍了强化学习和采样系统，11 月 12 日的更新涉及权重。"
+    },
+    {
+      "id": "mimo-v2-6",
+      "lab": "小米",
+      "title": "MiMo-V2.6：扩展强化学习以实现自我改进",
+      "authors": [
+        "Xiaomi LLM-Core Team"
+      ],
+      "kind": "模型技术报告",
+      "date": "2026-10-08",
+      "date_basis": "日期取自 arXiv 版本记录中 v1 的首次提交日期。",
+      "date_evidence": "https://arxiv.org/abs/2610.11959",
+      "revision_date": null,
+      "version": "arXiv:2610.11959v1",
+      "url": "https://arxiv.org/html/2610.11959v1",
+      "locator": "第 6.2 节的大体积轨迹数据，第 6.3 节图 15–16 的样本混合。",
+      "task_ids": [
+        "N03",
+        "N04"
+      ],
+      "evidence": [
+        {
+          "task": "N03",
+          "title": "把大型采样轨迹张量送到对应训练分片",
+          "locator": "第 6.2 节，轨迹数据量、驱动进程内存与多模态数据。"
+        },
+        {
+          "task": "N04",
+          "title": "按来源收齐每次更新所需的有效采样组",
+          "locator": "第 6.3 节图 15–16 的样本混合器；图 16 使用六个数据源的轨迹回放模拟。"
+        }
+      ],
+      "related_sources": [],
+      "immutable_url": "https://arxiv.org/html/2610.11959v1"
+    }
+  ],
+  "supporting": [
+    {
+      "id": "microsoft-mai-base-2",
+      "lab": "微软 AI",
+      "title": "Microsoft AI 的前沿模型预训练",
+      "authors": [
+        "Microsoft AI"
+      ],
+      "kind": "配套工程说明",
+      "date": "2026-10-15",
+      "date_basis": "日期见微软官方文章署期。",
+      "date_evidence": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
+      "revision_date": null,
+      "version": "2026-10-15 文章及配套 PDF",
+      "url": "https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/",
+      "locator": "「Scaling Muon」一节中的完整动量矩阵重分片与实测结果。",
+      "task_ids": [
+        "N10"
+      ],
+      "evidence": [
+        {
+          "task": "N10",
+          "title": "平衡各进程的整矩阵 Muon 更新",
+          "locator": "「Scaling Muon」一节，对完整矩阵执行 Newton–Schulz 迭代并通过 all-to-all 重分片。"
+        }
+      ],
+      "related_sources": [
+        "qwen3-8-next"
+      ],
+      "artifact_url": "https://microsoft.ai/pdf/Frontier-Pre-training-at-Microsoft-AI.pdf",
+      "artifact_sha256": "da382bd82589c3c7f14a4994d7fd3b969d2afb735506cd5c25dc0ee7076b4d75",
+      "artifact_format": "pdf"
+    },
+    {
+      "id": "minimax-m4-initial",
+      "lab": "MiniMax",
+      "title": "MiniMax-M4：在算力约束下提升模型能力（初版）",
+      "authors": [
+        "MiniMax"
+      ],
+      "kind": "报告的早期版本",
+      "date": "2026-12-03",
+      "date_basis": "仓库首次提交该 PDF 的时间为 14:37:30 UTC，同日 15:24:58 UTC 提交了修订版。",
+      "date_evidence": "https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee",
+      "revision_date": "2026-12-03",
+      "version": "834ee3a9b3e95d3412c7429e762e7474cf3809ee",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf",
+      "locator": "第 2.1、3.1、3.3.2、6.4.1–6.4.2 节，图 6、11、22–26。",
+      "task_ids": [
+        "X1",
+        "X2",
+        "X3",
+        "X5",
+        "X6",
+        "X7",
+        "X8",
+        "X9"
+      ],
+      "evidence": [
+        {
+          "task": "X1",
+          "title": "为长上下文解码选出有用的历史块",
+          "locator": "首次发布的 PDF。第 2.1 节的 MSA2 与第 3.1 节图 6 的稀疏算子相对吞吐量。"
+        },
+        {
+          "task": "X2",
+          "title": "解码需要 KV 页时，及时从 SSD 读回正确内容",
+          "locator": "首次发布的 PDF。第 3.3.2 节，21–22 页的 MFlashKV，图 11 为执行时间线。"
+        },
+        {
+          "task": "X3",
+          "title": "根据工具返回情况调度预填充与解码",
+          "locator": "首次发布的 PDF。第 6.4.1 节，45–47 页；图 22 描述预测式 rollout 调度与 prefill/decode 在线切换。"
+        },
+        {
+          "task": "X5",
+          "title": "把拖慢整组更新的采样轨迹转到快速解码通道",
+          "locator": "首次发布的 PDF。第 6.4.1 节，46–47 页；通过 Fast MegaEngine 为半异步强化学习中的慢轨迹提供快速通道。"
+        },
+        {
+          "task": "X6",
+          "title": "用两个常驻槽位完成八个教师版本的评分",
+          "locator": "首次发布的 PDF。第 6.4.1 节，48–49 页，图 23–24 的多教师切换。"
+        },
+        {
+          "task": "X7",
+          "title": "在分叉训练轨迹间共享前缀计算",
+          "locator": "首次发布的 PDF。第 6.4.2 节，50 页，图 25 的树形轨迹训练。"
+        },
+        {
+          "task": "X8",
+          "title": "用采样路由记录调整 MoE 专家放置",
+          "locator": "首次发布的 PDF。第 6.4.2 节，51 页，图 26 的专家负载均衡。"
+        },
+        {
+          "task": "X9",
+          "title": "在采样和训练之间复用视觉特征",
+          "locator": "首次发布的 PDF。第 6.4.2 节，52–53 页的共享视觉编码器。"
+        }
+      ],
+      "related_sources": [
+        "minimax-m4"
+      ],
+      "artifact_url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf",
+      "artifact_sha256": "8d007695d73db1c5360ff05b601f909417beccd2f575b5d43241387918eb5ac9",
+      "artifact_format": "pdf",
+      "model_release_date": "2026-12-03",
+      "model_release_url": "https://x.com/MiniMax_AI/status/2128508504067436763",
+      "immutable_url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf"
+    },
+    {
+      "id": "minimax-partner-day",
+      "lab": "MiniMax",
+      "title": "MiniMax 闫俊杰：从 M3 失利到 M4 领头羊，但它只有 50 分｜演讲全文",
+      "authors": [
+        "闫俊杰（演讲）",
+        "智能纪元AGI（整理）"
+      ],
+      "kind": "演讲整理稿",
+      "date": "2026-12-06",
+      "date_basis": "采用演讲日期并参照整理稿的发布信息。该记录为编辑整理稿。",
+      "date_evidence": "https://m.sohu.com/a/1111065513_553580",
+      "revision_date": null,
+      "version": "2026-12-06 演讲整理稿",
+      "url": "https://m.sohu.com/a/1111065513_553580",
+      "locator": "强化学习系统讨论中，让慢轨迹切换到更快推理通道的段落。",
+      "task_ids": [
+        "X5"
+      ],
+      "evidence": [
+        {
+          "task": "X5",
+          "title": "把拖慢整组更新的采样轨迹转到快速解码通道",
+          "locator": "将慢轨迹迁移到更快推理通道的段落。整理稿里的音译词与英文产品名的对应关系仍待核实。"
+        }
+      ],
+      "related_sources": [
+        "minimax-forge-v2",
+        "minimax-m4"
+      ],
+      "artifact_url": "https://m.sohu.com/a/1111065513_553580",
+      "artifact_sha256": "85bd21d574359d1eeb5937f470dbd5f6beac1103dc2ee3700cc0159ad67a0ac2",
+      "artifact_format": "html",
+      "note": "X5 的工程依据来自 Forge 图 3。中文整理稿里的音译名称尚未与英文产品名建立确切对应。"
+    },
+    {
+      "id": "mistral-large-4-initial",
+      "lab": "Mistral AI",
+      "title": "Mistral Large 4 技术报告（初版）",
+      "authors": [
+        "Mistral AI"
+      ],
+      "kind": "报告的早期版本",
+      "date": "2026-11-02",
+      "date_basis": "报告首次提交时间为 15:50:36 UTC，修订版 PDF 提交于同日 18:30:59 UTC。模型仓库已于 10 月 29 日发布。",
+      "date_evidence": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d",
+      "revision_date": "2026-11-02",
+      "version": "eb92e221eb3ca49a6e722f58aebcf10d346be70d",
+      "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf",
+      "locator": "第 4.4.2 节，14–15 页，第 15 页给出重新分词示例；第 4.5.2 节第 18 页介绍远程教师。",
+      "task_ids": [
+        "N01",
+        "N02"
+      ],
+      "evidence": [
+        {
+          "task": "N01",
+          "title": "重新分词后，仍按策略实际采样的动作训练",
+          "locator": "首次发布的 PDF。第 4.4.2 节，14–15 页；重新分词的示例位于第 15 页。"
+        },
+        {
+          "task": "N02",
+          "title": "在两张 GPU 间完成全词表蒸馏",
+          "locator": "首次发布的 PDF。第 4.5.2 节第 18 页，远程教师系统与基于全词表 logits 的 KL 散度。"
+        }
+      ],
+      "related_sources": [
+        "mistral-large-4"
+      ],
+      "artifact_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf",
+      "artifact_sha256": "cda5aa4c3bbe62b8d2158c8320632722bf467519807a4d3ab49b35c6d6bc1082",
+      "artifact_format": "pdf",
+      "model_release_date": "2026-10-29",
+      "model_release_url": "https://legal.mistral.ai/ai-governance/models/mistral-large-4/",
+      "immutable_url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf"
+    },
+    {
+      "id": "kimi-k3-v1",
+      "lab": "月之暗面",
+      "title": "Kimi K3：开放的前沿模型（初版）",
+      "authors": [
+        "Kimi Team (Moonshot AI)"
+      ],
+      "kind": "报告的早期版本",
+      "date": "2026-07-27",
+      "date_basis": "日期取自 arXiv 版本记录中 v1 的首次提交日期。",
+      "date_evidence": "https://arxiv.org/abs/2607.24653",
+      "revision_date": null,
+      "version": "arXiv:2607.24653v1",
+      "url": "https://arxiv.org/html/2607.24653v1",
+      "locator": "版本记录中的首次提交。题卡的小节定位采用 v2 阅读版。",
+      "task_ids": [
+        "N05",
+        "N06"
+      ],
+      "evidence": [
+        {
+          "task": "N05",
+          "title": "让参考策略评分借用空闲显存",
+          "locator": "早期版本。第 5.3.1 节，复用梯度缓冲区执行非策略模型前向。题卡采用 v2。"
+        },
+        {
+          "task": "N06",
+          "title": "草稿被拒绝后恢复正确的循环状态",
+          "locator": "早期版本。第 5.4.2 节，投机验证后保留最后一个已接受 token 的循环状态。题卡采用 v2。"
+        }
+      ],
+      "related_sources": [
+        "kimi-k3"
+      ],
+      "immutable_url": "https://arxiv.org/html/2607.24653v1"
+    },
+    {
+      "id": "inkling-low-precision",
+      "lab": "Thinking Machines Lab",
+      "title": "端到端 4 位训练",
+      "authors": [
+        "Jack Cook with collaborators at Thinking Machines Lab"
+      ],
+      "kind": "配套实验",
+      "date": "2026-11-13",
+      "date_basis": "日期取自配套实验文章的作者署名和发布日期。",
+      "date_evidence": "https://thinkingmachines.ai/blog/end-to-end-4-bit-training/",
+      "revision_date": null,
+      "version": "2026-11-13 网页版",
+      "url": "https://thinkingmachines.ai/blog/end-to-end-4-bit-training/",
+      "locator": "量化通信一节图 5，对比专家结果合并的数据量与完整 MoE 层耗时。",
+      "task_ids": [
+        "T1"
+      ],
+      "evidence": [
+        {
+          "task": "T1",
+          "title": "压缩 MoE 专家输出的跨卡回传",
+          "locator": "量化通信一节图 5，专家结果合并的数据搬运量和 MoE 整层时间。"
+        }
+      ],
+      "related_sources": [
+        "inkling-2-small"
+      ],
+      "artifact_url": "https://thinkingmachines.ai/blog/end-to-end-4-bit-training/",
+      "artifact_sha256": "6e4b2ecd338feb42b6a0b8d49d7dabe2f2b4f5f34a01d9fc122f8ff5af2aa87f",
+      "artifact_format": "html"
+    }
+  ]
+}

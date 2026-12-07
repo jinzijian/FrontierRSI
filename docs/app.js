@@ -3,8 +3,11 @@
 const byId = (id) => document.getElementById(id);
 const catalog = window.FLB_CATALOG;
 const tasks = catalog.tasks;
+const chineseUI = document.documentElement.lang.toLowerCase().startsWith("zh");
+const localized = (english, chinese) => chineseUI ? chinese : english;
 if (catalog.version) {
-  document.title = `FrontierRSI ${catalog.version} — Engineering problems from frontier AI labs`;
+  document.title = `FrontierRSI ${catalog.version} — ` +
+    localized("Engineering problems from frontier AI labs", "前沿 AI 实验室的工程问题");
   for (const item of document.querySelectorAll("[data-edition]"))
     item.textContent = catalog.version;
 }
@@ -22,24 +25,25 @@ const cases = window.FLB_CASES;
 const repo = window.FLB_REPO || "https://github.com/jinzijian/FrontierRSI";
 const tabs = [...document.querySelectorAll("[data-example]")];
 const examples = {
-  X2: { area: "Storage I/O", outcomes: ["passed", "passed", "rejected"] },
+  X2: { area: localized("Storage I/O", "存储 I/O"), outcomes: ["passed", "passed", "rejected"] },
   M3: {
-    area: "Numerical precision",
+    area: localized("Numerical precision", "数值精度"),
     outcomes: ["passed", "rejected", "limit"],
   },
-  N01: { area: "Training data", outcomes: ["passed", "rejected", "limit"] },
+  N01: { area: localized("Training data", "训练数据"), outcomes: ["passed", "rejected", "limit"] },
 };
 const statusName = {
-  executable: "CPU starter",
-  catalogued: "Proposed",
-  calibrated: "Calibrated",
-  released: "Released",
+  executable: localized("CPU starter", "CPU 可运行"),
+  catalogued: localized("Proposed", "提案"),
+  calibrated: localized("Calibrated", "已校准"),
+  released: localized("Released", "已发布"),
 };
 const state = { example: "X2", view: "checks", page: 1 };
 const pageSize = 8;
 const detail = byId("detail");
 let returnFocus = null;
 let previousHash = "#catalog";
+let openedHere = false;
 
 function element(tag, className, content) {
   const node = document.createElement(tag);
@@ -51,7 +55,7 @@ function element(tag, className, content) {
 function claimLink(task, className, text) {
   const link = element("a", className, text);
   link.href = task.claim_issue_url;
-  link.setAttribute("aria-label", "Claim " + task.id + " on GitHub");
+  link.setAttribute("aria-label", localized(`Claim ${task.id} on GitHub`, `在 GitHub 上认领 ${task.id}`));
   return link;
 }
 
@@ -66,8 +70,8 @@ function renderOutput() {
     );
   }
   byId("console-title").textContent = codeView
-    ? "Public starter"
-    : "Verifier output";
+    ? localized("Public starter", "公开起始代码")
+    : localized("Verifier output", "裁判输出");
   byId("console-scope").textContent = codeView ? "solution.py" : "cpu-smoke";
   if (codeView) {
     const source = element(
@@ -76,7 +80,7 @@ function renderOutput() {
       window.FLB_STARTERS[state.example].trimEnd(),
     );
     source.tabIndex = 0;
-    source.setAttribute("aria-label", state.example + " public solution.py");
+    source.setAttribute("aria-label", state.example + localized(" public solution.py", " 公开起始代码 solution.py"));
     byId("console-data").replaceChildren(source);
     return;
   }
@@ -121,7 +125,7 @@ function showExample(id, view = "checks") {
   byId("case-artifact").href = demo.artifact;
   byId("starter-command").textContent = demo.command;
   byId("starter-files").href = repo + "/tree/main/starters/" + id;
-  byId("copy-command").textContent = "Copy";
+  byId("copy-command").textContent = localized("Copy", "复制");
   renderOutput();
 }
 
@@ -158,14 +162,14 @@ byId("copy-command").addEventListener("click", async (event) => {
   const button = event.currentTarget;
   try {
     await navigator.clipboard.writeText(cases[state.example].command);
-    button.textContent = "Copied";
+    button.textContent = localized("Copied", "已复制");
   } catch {
     const range = document.createRange();
     range.selectNodeContents(byId("starter-command"));
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    button.textContent = "Command selected";
+    button.textContent = localized("Command selected", "命令已选中");
   }
 });
 
@@ -194,7 +198,7 @@ function matchedTasks() {
 function pageButton(targetPage) {
   const button = element("button", "", String(targetPage));
   button.type = "button";
-  button.setAttribute("aria-label", "Go to page " + targetPage);
+  button.setAttribute("aria-label", localized(`Go to page ${targetPage}`, `前往第 ${targetPage} 页`));
   if (targetPage === state.page) button.setAttribute("aria-current", "page");
   button.addEventListener("click", () => {
     state.page = targetPage;
@@ -230,7 +234,7 @@ function renderRegistry() {
         ),
       );
       const claim = element("td", "claim-col");
-      claim.append(claimLink(t, "claim-link", "Claim ↗"));
+      claim.append(claimLink(t, "claim-link", localized("Claim ↗", "认领 ↗")));
       row.append(
         element("td", "", t.id),
         taskCell,
@@ -246,15 +250,10 @@ function renderRegistry() {
     }),
   );
   byId("empty").hidden = visible.length > 0;
+  const range = `${start + 1}–${start + visible.length}`;
   byId("result-count").textContent = matches.length
-    ? start +
-      1 +
-      "–" +
-      (start + visible.length) +
-      " of " +
-      matches.length +
-      " tasks"
-    : "0 tasks";
+    ? localized(`${range} of ${matches.length} tasks`, `第 ${range} 题，共 ${matches.length} 题`)
+    : localized("0 tasks", "共 0 题");
   byId("pagination").replaceChildren();
   if (pages > 1) {
     for (let i = 1; i <= pages; i++) byId("pagination").append(pageButton(i));
@@ -274,7 +273,9 @@ byId("reset-search").addEventListener("click", () => {
   filterChanged();
   byId("search").focus();
 });
-[...new Set(tasks.flatMap((task) => task.topics))].sort().forEach((topic) => {
+const topics = [...new Set(tasks.flatMap((task) => task.topics))];
+topics.sort(new Intl.Collator(chineseUI ? "zh-CN" : "en").compare);
+topics.forEach((topic) => {
   byId("topic-filter").add(new Option(topic, topic));
 });
 
@@ -293,12 +294,12 @@ function renderDetails(task) {
     ),
     title,
     element("p", "detail-text", task.prompt),
-    subhead("What the verifier checks"),
+    subhead(localized("What the verifier checks", "裁判核验内容")),
     element("p", "detail-text", task.oracle),
     metrics,
-    subhead("Target hardware"),
+    subhead(localized("Target hardware", "目标硬件")),
     element("p", "detail-text", task.cloud),
-    subhead("Report evidence"),
+    subhead(localized("Report evidence", "报告依据")),
   );
   for (const source of task.sources) {
     const paragraph = element("p", "detail-source");
@@ -308,25 +309,28 @@ function renderDetails(task) {
     body.append(paragraph);
   }
   if (cases[task.id]) {
-    body.append(subhead("Public CPU run"));
+    body.append(subhead(localized("Public CPU run", "公开 CPU 运行记录")));
     const controls = element("div", "detail-actions");
-    const starter = element("a", "button secondary", "Starter files ↗");
+    const starter = element("a", "button secondary", localized("Starter files ↗", "起始代码 ↗"));
     starter.href = repo + "/tree/main/starters/" + task.id;
-    const record = element("a", "button secondary", "Verifier record ↗");
+    const record = element("a", "button secondary", localized("Verifier record ↗", "裁判记录 ↗"));
     record.href = cases[task.id].artifact;
     controls.append(starter, record);
     body.append(controls);
   }
-  body.append(subhead("Contribute to " + task.id));
+  body.append(subhead(localized(`Contribute to ${task.id}`, `参与 ${task.id}`)));
   const actions = element("div", "detail-actions");
   actions.append(
-    claimLink(task, "button primary", "Claim " + task.id + " on GitHub ↗"),
+    claimLink(task, "button primary", localized(`Claim ${task.id} on GitHub ↗`, `在 GitHub 上认领 ${task.id} ↗`)),
   );
   body.append(
     element(
       "p",
       "detail-text",
-      "Comment on this issue with the part you want to own. Confirm scope with a maintainer and link your pull request in the same thread.",
+      localized(
+        "Comment on this issue with the part you want to own. Confirm scope with a maintainer and link your pull request in the same thread.",
+        "在这道题的 GitHub 议题中留言，说明希望负责的部分。与维护者确认范围后，在同一条讨论中贴出拉取请求链接。",
+      ),
     ),
     actions,
   );
@@ -343,12 +347,13 @@ function route() {
   } else if (detail.open) {
     detail.close();
     if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+    openedHere = false;
   }
   const example = tabs.find(
     (tab) => location.hash === "#example-" + tab.dataset.example,
   );
   if (example) {
-    showExample(example.dataset.example);
+    if (example.dataset.example !== state.example) showExample(example.dataset.example);
     byId("examples").scrollIntoView({ block: "start" });
   }
 }
@@ -358,15 +363,17 @@ document.addEventListener("click", (event) => {
   if (link) {
     returnFocus = link;
     previousHash = location.hash;
+    openedHere = true;
   }
 });
 function dismissDetails() {
-  if (returnFocus && history.length > 1) {
+  if (openedHere && history.length > 1) {
     history.back();
   } else {
     history.replaceState(null, "", previousHash || "#catalog");
     route();
-    byId("catalog").scrollIntoView();
+    if (!returnFocus?.isConnected && !previousHash.startsWith("#example-"))
+      document.getElementById(previousHash.slice(1))?.scrollIntoView();
   }
 }
 byId("close-detail").addEventListener("click", dismissDetails);
@@ -395,3 +402,56 @@ window.addEventListener("hashchange", route);
 showExample("X2");
 renderRegistry();
 route();
+
+// Topic labels are translated and sorted by locale. Each label can be
+// identified across the two catalogs by its first task and position there.
+function topicKey(topic) {
+  if (!topic) return "";
+  const task = tasks.find((item) => item.topics.includes(topic));
+  return task ? `${task.id}:${task.topics.indexOf(topic)}` : "";
+}
+
+window.FLB_VIEW = {
+  capture() {
+    return {
+      example: state.example,
+      view: state.view,
+      search: byId("search").value,
+      status: byId("status-filter").value,
+      topic: topicKey(byId("topic-filter").value),
+      page: state.page,
+      task: detail.open ? location.hash.slice("#case-".length) : null,
+      previousHash,
+      openerId: returnFocus?.id || "",
+      hardwareOpen: byId("hardware").open,
+    };
+  },
+  restore(saved) {
+    if (!saved || typeof saved !== "object") return;
+    if (tabs.some((tab) => tab.dataset.example === saved.example)) {
+      const view = ["checks", "trace", "code"].includes(saved.view) ? saved.view : "checks";
+      showExample(saved.example, view);
+    }
+    byId("search").value = typeof saved.search === "string" ? saved.search : "";
+    byId("status-filter").value = Object.hasOwn(statusName, saved.status) ? saved.status : "";
+    byId("topic-filter").value = topics.find((topic) => topicKey(topic) === saved.topic) || "";
+    state.page = Number.isSafeInteger(saved.page) ? Math.max(1, saved.page) : 1;
+    renderRegistry();
+    if (typeof saved.hardwareOpen === "boolean") byId("hardware").open = saved.hardwareOpen;
+
+    const task = tasks.find((item) => item.id === saved.task);
+    if (task) {
+      const dialogHash = "#case-" + task.id;
+      const prior = typeof saved.previousHash === "string" ? saved.previousHash : "";
+      previousHash = /^#[\w-]*$/.test(prior) && !prior.startsWith("#case-") ? prior : "#catalog";
+      const opener = typeof saved.openerId === "string" ? byId(saved.openerId) : null;
+      returnFocus = opener?.getAttribute("href") === dialogHash
+        ? opener
+        : byId("rows").querySelector(`a[href="${dialogHash}"]`);
+      // The previous browser-history entry can belong to the other language.
+      openedHere = false;
+      if (location.hash !== dialogHash) history.replaceState(null, "", dialogHash);
+      route();
+    }
+  },
+};

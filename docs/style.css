@@ -1393,3 +1393,61 @@ body:has(dialog[open]) {
   .organization-name { font-size: 14px; }
   .organization-publications { font-size: 10px; }
 }
+
+/* Keep the language control within reach while reading a source or a task. */
+:root { scroll-padding-top: 72px; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--paper);
+}
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 13px/1.4 var(--sans);
+  white-space: nowrap;
+}
+.language-switch:hover, .language-switch:focus-visible {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+.top-inner .language-switch { margin-inline-start: auto; }
+.dialog-bar { gap: 10px; }
+.dialog-bar .language-switch { margin-inline-start: auto; }
+html[lang="zh-Hans"] {
+  --sans: Geist, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", monospace;
+}
+:lang(zh-Hans):is(h2, h3, .lede, .organization-name) {
+  letter-spacing: -.02em;
+}
+@media (max-width: 720px) {
+  :root { scroll-padding-top: 86px; }
+  .top-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    justify-content: start;
+    align-items: center;
+    gap: 6px 12px;
+    padding-block: 7px;
+  }
+  .top-inner nav {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px 15px;
+  }
+  .top-inner nav .github-link {
+    position: static;
+    margin-inline-start: auto;
+    padding-inline-start: 8px;
+    border: 0;
+  }
+}

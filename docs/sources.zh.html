@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="查阅 FrontierRSI 1.0 的题源与审核流程，从预训练的 Muon 矩阵分片、后训练的轨迹对齐，到推理时的 KV 分页。">
+  <title>来源与审核 — FrontierRSI 1.0</title>
+  <link rel="alternate" hreflang="en" href="./sources.html">
+  <link rel="alternate" hreflang="zh-Hans" href="./sources.zh.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=1.0-bilingual">
+  <link rel="stylesheet" href="./sources.css">
+  <script defer src="./language.js?v=1"></script>
+</head>
+<body class="source-page" id="top">
+  <a class="skip" href="#reports">跳至来源索引</a>
+  <header class="topbar">
+    <div class="shell top-inner">
+      <a href="./index.zh.html" class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>FrontierRSI</a>
+      <a class="language-switch" data-language-switch lang="en" hreflang="en" href="./sources.html">English</a>
+      <nav aria-label="主导航"><a href="./sources.zh.html" aria-current="page">题目来源</a><a href="./index.zh.html#examples">运行示例</a><a href="./index.zh.html#catalog">任务目录</a><a href="./index.zh.html#contribute">参与贡献</a><a class="github-link" href="https://github.com/jinzijian/FrontierRSI">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="sources-hero">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> 题库 1.0 &nbsp;/&nbsp; 研究方法</p>
+      <h1>来源与审核</h1>
+      <p class="source-lede">34 道题从哪里来？一道题要通过哪些检查，才能用来评分？</p>
+      <p class="source-intro">首版覆盖预训练、后训练和推理系统。34 道题可追溯到 13 家实验室的 14 份主要材料。其中 10 份是模型技术报告，另外 4 份是 Ai2 的 Olmicro 研究论文、微软 AI 的 Rocket 和 MiniMax 的 Forge V2 工程说明，以及 Thinking Machines Lab 的 Inkling 2 Small 发布文章。另有 6 份辅助材料，记录早期版本与配套证据。例如，候选<a href="./index.zh.html#case-N10">预训练题 N10</a> 依据通义千问的优化器实现和微软的<a href="#microsoft-mai-base-2">「Scaling Muon」一节</a>，考察分片矩阵更新的开销。</p>
+      <div class="source-jumps"><a class="button primary" href="#reports">浏览题源 ↓</a><a class="button secondary" href="#review">审核标准 ↓</a><a class="source-dataset" href="./index.zh.html#organizations">公司与研究团队 ↗</a><a class="source-dataset" href="./sources.zh.json">题源数据（JSON）↗</a></div>
+    </header>
+    <section aria-label="从报告证据到任务评测" class="method-figures">
+      <figure>
+        <a href="./figures/evidence-x3.zh.svg" aria-label="查看 X3 的两份来源如何归为一道题的大图"><img src="./figures/evidence-x3.zh.svg" alt="MiniMax M4 图 22 与 Forge V2 图 2 描述相同的预填充和解码调度决策，共同支持 X3。"></a>
+        <figcaption><strong>两份材料，一道题。</strong>MiniMax M4 图 22 和 Forge V2 图 2 描述同一种调度决策。X3 的调度器可以看到工具启动事件和当前队列，工具真正返回的时刻由裁判掌握。<a href="./index.zh.html#case-X3">查看 X3 ↗</a></figcaption>
+      </figure>
+      <figure>
+        <a href="./figures/review-path.zh.svg" aria-label="查看逐题审核流程大图"><img src="./figures/review-path.zh.svg" alt="核实原文、按机制去重、缩小规模并测量瓶颈、独立复测补丁、在目标硬件上校准，再冻结版本。"></a>
+        <figcaption><strong>从报告到可评分的补丁。</strong>来源和规格记录完整后，任务就可以进入题库。只有完成独立复测、硬件校准和版本冻结，才开始正式评分。<a href="#review">查看审核标准 ↓</a></figcaption>
+      </figure>
+    </section>
+    <section id="reports" class="source-section" aria-labelledby="reports-title">
+      <div class="section-head"><h2 id="reports-title">主要材料 <small>14</small></h2><span class="meta-note">2026 年 6 月 6 日至 12 月 6 日</span></div>
+      <p class="section-intro">展开一项可以查看所读版本、日期依据与每道题引用的原文位置。对于 arXiv 论文，若有证据表明报告更早公开，则记录更早日期；其余采用 arXiv 首次提交日期。</p>
+      <div class="source-head" aria-hidden="true"><span>机构</span><span>材料名称</span><span>首次公开日期</span></div>
+      <div class="source-list" id="primary-list"><details class="source-row" id="olmicro">
+      <summary><span class="source-lab">艾伦人工智能研究所</span>
+        <span class="source-name">Olmicro：用小模型加速语言模型研究<small>研究论文</small></span>
+        <time datetime="2026-11-30">2026-11-30</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://allenai.org/papers/olmicro">阅读原文 ↗</a>
+          <p>阅读版本 · Ai2 于 2026-12-06 提供的 PDF</p>
+          <p>官方发布文章《Introducing Olmicro》标明日期并链接论文。 <a href="https://allenai.org/blog/olmicro">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N13">N13</a><span>附录 H 第 53 页，变长 pack 的 FLA 自动调优和单卡八个 pack 的对照实验。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="qwen3-8-next">
+      <summary><span class="source-lab">阿里巴巴 · 通义千问</span>
+        <span class="source-name">Qwen3.8-Next 架构设计：评估、效率与训练稳定性<small>模型技术报告</small></span>
+        <time datetime="2026-08-31">2026-08-31</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2608.30320v1">阅读原文 ↗</a>
+          <p>阅读版本 · arXiv:2608.30320v1</p>
+          <p>日期取自 arXiv 版本记录中 v1 的首次提交日期。 <a href="https://arxiv.org/abs/2608.30320">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N09">N09</a><span>第 2.3 节，n-gram 嵌入与由输入 token 决定的查表位置。</span></li><li><a class="spec-id" href="./index.zh.html#case-N10">N10</a><span>第 3.1 节「优化器」的实现段落，讨论按元素数均分矩阵后的负载不均。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="deepseek-v4-1-flash">
+      <summary><span class="source-lab">深度求索</span>
+        <span class="source-name">DeepSeek-V4.1-Flash：探索 KV 缓存压缩的极限<small>模型技术报告</small></span>
+        <time datetime="2026-09-10">2026-09-10</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2609.19969v1">阅读原文 ↗</a>
+          <p>阅读版本 · arXiv:2609.19969v1 · 修订日期 2026-09-17</p>
+          <p>官方公告署期并链接到报告仓库。9 月 10 日 05:33:07 UTC 首次上传 PDF，9 月 17 日提交 arXiv。 <a href="https://deepseek.com/en/news/deepseek-v4-1-flash/">日期依据 ↗</a></p>
+<p>模型仓库在 9 月 10 日已经提供 PDF。题卡的小节定位采用 9 月 17 日的 arXiv 版本。</p>
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N07">N07</a><span>第 3.2.1–3.2.2 节，通过编码器滑窗注意力的有限回放近似恢复状态。</span></li><li><a class="spec-id" href="./index.zh.html#case-N08">N08</a><span>第 5.2.4 节，动态切换配置后，新旧配置的请求同时在途。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="ling-ring-2-6">
+      <summary><span class="source-lab">蚂蚁集团 · InclusionAI</span>
+        <span class="source-name">Ling 与 Ring 2.6 技术报告：万亿参数规模的高效实时智能体<small>模型技术报告</small></span>
+        <time datetime="2026-06-13">2026-06-13</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2606.15079v1">阅读原文 ↗</a>
+          <p>阅读版本 · arXiv:2606.15079v1</p>
+          <p>日期取自 arXiv 版本记录中 v1 的首次提交日期。 <a href="https://arxiv.org/abs/2606.15079">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N11">N11</a><span>第 4.1.1 节图 10 的 Lightning Attention 上下文并行；第 4.1.2 节的变长序列算子融合。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="longcat-deepresearch">
+      <summary><span class="source-lab">美团</span>
+        <span class="source-name">LongCat-DeepResearch 技术报告<small>模型技术报告</small></span>
+        <time datetime="2026-09-28">2026-09-28</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2609.36071v1">阅读原文 ↗</a>
+          <p>阅读版本 · arXiv:2609.36071v1</p>
+          <p>日期取自 arXiv 版本记录中 v1 的首次提交日期。 <a href="https://arxiv.org/abs/2609.36071">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N12">N12</a><span>第 3.1–3.2 节、图 2–3，涉及研究运行框架、数据构建，以及部分完成和失败的轨迹。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="microsoft-rocket">
+      <summary><span class="source-lab">微软 AI</span>
+        <span class="source-name">Microsoft AI 的强化学习基础设施<small>工程技术说明</small></span>
+        <time datetime="2026-11-23">2026-11-23</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/">阅读原文 ↗</a>
+          <p>阅读版本 · 2026-11-23 工程文章及配套 PDF</p>
+          <p>日期见微软官方工程文章。 <a href="https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-M3">M3</a><span>图 5–6 的数值精度与训推数值一致性实验。</span></li><li><a class="spec-id" href="./index.zh.html#case-M4">M4</a><span>图 3–4 的异步 GRPO。在组内仍有慢轨迹时，将已就绪的组派发给训练端。</span></li><li><a class="spec-id" href="./index.zh.html#case-M5">M5</a><span>图 4 后的权重传输段落介绍两阶段传输。</span></li><li><a class="spec-id" href="./index.zh.html#case-M6">M6</a><span>长时间运行作业的容错段落，重点是组件故障后的恢复。</span></li><li><a class="spec-id" href="./index.zh.html#case-M7">M7</a><span>图 5 的数值精度实验，包含 MAI Base 2 的权重与 KV 存储格式。</span></li><li><a class="spec-id" href="./index.zh.html#case-M8">M8</a><span>计算资源弹性与运行时伸缩段落，见图 7。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="minimax-m4">
+      <summary><span class="source-lab">MiniMax</span>
+        <span class="source-name">MiniMax-M4：在算力约束下提升模型能力<small>模型技术报告</small></span>
+        <time datetime="2026-12-03">2026-12-03</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://github.com/MiniMax-AI/MiniMax-M4/blob/8ec83a291b93a335f62850d78fb46895af75c4b7/docs/MiniMax_M4_Technical_Report.pdf">阅读原文 ↗</a>
+          <p>阅读版本 · 8ec83a291b93a335f62850d78fb46895af75c4b7 · 修订日期 2026-12-03</p>
+          <p>仓库首次提交该 PDF 的时间为 14:37:30 UTC，同日 15:24:58 UTC 提交了修订版。 <a href="https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee">日期依据 ↗</a></p>
+<p>报告于 12 月 3 日首次提交，题卡依据同日稍后提交的修订版。</p>
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-X1">X1</a><span>第 2.1 节的 MSA2 与第 3.1 节图 6 的稀疏算子相对吞吐量。</span></li><li><a class="spec-id" href="./index.zh.html#case-X2">X2</a><span>第 3.3.2 节，21–22 页的 MFlashKV，图 11 为执行时间线。</span></li><li><a class="spec-id" href="./index.zh.html#case-X3">X3</a><span>第 6.4.1 节，45–47 页；图 22 描述预测式 rollout 调度与 prefill/decode 在线切换。</span></li><li><a class="spec-id" href="./index.zh.html#case-X5">X5</a><span>第 6.4.1 节，46–47 页；通过 Fast MegaEngine 为半异步强化学习中的慢轨迹提供快速通道。</span></li><li><a class="spec-id" href="./index.zh.html#case-X6">X6</a><span>第 6.4.1 节，48–49 页，图 23–24 的多教师切换。</span></li><li><a class="spec-id" href="./index.zh.html#case-X7">X7</a><span>第 6.4.2 节，50 页，图 25 的树形轨迹训练。</span></li><li><a class="spec-id" href="./index.zh.html#case-X8">X8</a><span>第 6.4.2 节，51 页，图 26 的专家负载均衡。</span></li><li><a class="spec-id" href="./index.zh.html#case-X9">X9</a><span>第 6.4.2 节，52–53 页的共享视觉编码器。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="minimax-forge-v2">
+      <summary><span class="source-lab">MiniMax</span>
+        <span class="source-name">Forge V2.0：支撑 MiniMax M4 的集群级智能体强化学习系统与算法<small>工程技术说明</small></span>
+        <time datetime="2026-12-04">2026-12-04</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://www.minimax.io/blog/forge-v2">阅读原文 ↗</a>
+          <p>阅读版本 · 2026-12-04 网页版</p>
+          <p>日期见官方文章署期。 <a href="https://www.minimax.io/blog/forge-v2">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-M3">M3</a><span>训练与推理系统一节中关于逐位一致的段落。</span></li><li><a class="spec-id" href="./index.zh.html#case-M6">M6</a><span>容错与稳定性一节中的故障处理和备用资源。</span></li><li><a class="spec-id" href="./index.zh.html#case-X3">X3</a><span>图 2 的预测式 rollout 调度。</span></li><li><a class="spec-id" href="./index.zh.html#case-X5">X5</a><span>图 3 的 Fast MegaEngine 与半异步迭代时间线。</span></li><li><a class="spec-id" href="./index.zh.html#case-X6">X6</a><span>图 5 的按需专家热切换。</span></li><li><a class="spec-id" href="./index.zh.html#case-X7">X7</a><span>图 6 的树形 MSA 与第一版前缀合并策略的对比。</span></li><li><a class="spec-id" href="./index.zh.html#case-X8">X8</a><span>图 7 利用 rollout 路由记录平衡专家负载。</span></li><li><a class="spec-id" href="./index.zh.html#case-X9">X9</a><span>共享视觉编码器一节描述 rollout 与训练端如何复用特征。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="mistral-large-4">
+      <summary><span class="source-lab">Mistral AI</span>
+        <span class="source-name">Mistral Large 4 技术报告<small>模型技术报告</small></span>
+        <time datetime="2026-11-02">2026-11-02</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf">阅读原文 ↗</a>
+          <p>阅读版本 · af26e7869af601441d5cdf75a1272469ddc3d059 · 修订日期 2026-11-02</p>
+          <p>报告首次提交时间为 15:50:36 UTC，修订版 PDF 提交于同日 18:30:59 UTC。模型仓库已于 10 月 29 日发布。 <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d">日期依据 ↗</a></p>
+<p>模型仓库于 10 月 29 日发布。报告在 11 月 2 日首次提交，并于当天修订。</p>
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N01">N01</a><span>第 4.4.2 节，14–15 页；重新分词的示例位于第 15 页。</span></li><li><a class="spec-id" href="./index.zh.html#case-N02">N02</a><span>第 4.5.2 节第 18 页，远程教师系统与基于全词表 logits 的 KL 散度。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="kimi-k3">
+      <summary><span class="source-lab">月之暗面</span>
+        <span class="source-name">Kimi K3：开放的前沿模型<small>模型技术报告</small></span>
+        <time datetime="2026-07-27">2026-07-27</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2607.24653v2">阅读原文 ↗</a>
+          <p>阅读版本 · arXiv:2607.24653v2 · 修订日期 2026-08-07</p>
+          <p>日期取自 arXiv 版本记录中 v1 的首次提交日期。 <a href="https://arxiv.org/abs/2607.24653">日期依据 ↗</a></p>
+<p>arXiv 于 7 月 27 日收到首版提交。题卡引用 8 月 7 日修订版的小节。</p>
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N05">N05</a><span>第 5.3.1 节，复用梯度缓冲区执行非策略模型前向。</span></li><li><a class="spec-id" href="./index.zh.html#case-N06">N06</a><span>第 5.4.2 节，投机验证后保留最后一个已接受 token 的循环状态。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="nemotron-3-5">
+      <summary><span class="source-lab">英伟达</span>
+        <span class="source-name">Nemotron 3.5 Super 与 Lightning：面向智能体的开放高效 Mamba–Transformer 混合专家模型<small>模型技术报告</small></span>
+        <time datetime="2026-10-14">2026-10-14</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Super-and-Lightning-Technical-Report.pdf">阅读原文 ↗</a>
+          <p>阅读版本 · PDF 封面日期为 2026-10-27 · 修订日期 2026-10-27</p>
+          <p>官方项目页标明日期并链接报告。获取的 PDF 封面日期晚于项目页，早期版本的文件内容仍待核实。 <a href="https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/">日期依据 ↗</a></p>
+<p>10 月 14 日的项目页链接了报告。所读 PDF 标注 10 月 27 日，尚未取得早期版本的原始文件。</p>
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N06">N06</a><span>第 5.4 节，47–48 页。表 24 位于第 48 页，对比开启和关闭 ReplaySSM。</span></li><li><a class="spec-id" href="./index.zh.html#case-N14">N14</a><span>第 5.3 节第 46 页，混合模型的缓存检查点与草稿头缺失末步中间隐藏态。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="reflection-beam">
+      <summary><span class="source-lab">Reflection AI</span>
+        <span class="source-name">Beam 模型技术报告<small>模型技术报告</small></span>
+        <time datetime="2026-11-19">2026-11-19</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2611.26358v1">阅读原文 ↗</a>
+          <p>阅读版本 · arXiv:2611.26358v1</p>
+          <p>日期取自 arXiv 版本记录中 v1 的首次提交日期。 <a href="https://arxiv.org/abs/2611.26358">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-M5">M5</a><span>第 4.4 节训练服务中的权重分发段落。</span></li><li><a class="spec-id" href="./index.zh.html#case-M6">M6</a><span>第 4.4 节训练服务的检查点与恢复，以及第 6.7.4–6.7.5 节。</span></li><li><a class="spec-id" href="./index.zh.html#case-R2">R2</a><span>第 4.4 节的批次准备与装箱，见图 34；第 4.4.2 节给出长轨迹数据。</span></li><li><a class="spec-id" href="./index.zh.html#case-R3">R3</a><span>第 4.4 节的采样一致性与内存效率，第 4.4.2 节给出轨迹长度。</span></li><li><a class="spec-id" href="./index.zh.html#case-R4">R4</a><span>第 6.7.3 节的异步检查点，以及第 4.4 节训练服务的检查点与恢复。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="inkling-2-small">
+      <summary><span class="source-lab">Thinking Machines Lab</span>
+        <span class="source-name">Inkling 2 Small 发布介绍<small>模型发布文章</small></span>
+        <time datetime="2026-11-05">2026-11-05</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://thinkingmachines.ai/news/inkling-2-small/">阅读原文 ↗</a>
+          <p>阅读版本 · 2026-11-05 文章，附 11 月 12 日权重更新</p>
+          <p>采用文章署期。权重发布的更新单独标注为 11 月 12 日。 <a href="https://thinkingmachines.ai/news/inkling-2-small/">日期依据 ↗</a></p>
+<p>11 月 5 日的文章介绍了强化学习和采样系统，11 月 12 日的更新涉及权重。</p>
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-M3">M3</a><span>训练一节中关于 NVFP4 训练与采样的强化学习系统段落。</span></li><li><a class="spec-id" href="./index.zh.html#case-M4">M4</a><span>训练一节中的异步强化学习与 rollout 耗时分位数。</span></li><li><a class="spec-id" href="./index.zh.html#case-M5">M5</a><span>训练一节中的 GPUDirect RDMA 与不受并行布局影响的校验和。</span></li><li><a class="spec-id" href="./index.zh.html#case-T1">T1</a><span>训练一节中关于低精度专家层的说明。</span></li><li><a class="spec-id" href="./index.zh.html#case-T3">T3</a><span>训练一节中的会话粘性路由与 KV 缓存向 DRAM 的卸载。</span></li><li><a class="spec-id" href="./index.zh.html#case-T4">T4</a><span>强化学习采样段落描述 prefill、草拟和验证阶段的图执行。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="mimo-v2-6">
+      <summary><span class="source-lab">小米</span>
+        <span class="source-name">MiMo-V2.6：扩展强化学习以实现自我改进<small>模型技术报告</small></span>
+        <time datetime="2026-10-08">2026-10-08</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2610.11959v1">阅读原文 ↗</a>
+          <p>阅读版本 · arXiv:2610.11959v1</p>
+          <p>日期取自 arXiv 版本记录中 v1 的首次提交日期。 <a href="https://arxiv.org/abs/2610.11959">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N03">N03</a><span>第 6.2 节，轨迹数据量、驱动进程内存与多模态数据。</span></li><li><a class="spec-id" href="./index.zh.html#case-N04">N04</a><span>第 6.3 节图 15–16 的样本混合器；图 16 使用六个数据源的轨迹回放模拟。</span></li></ul>
+      </div>
+    </details></div>
+      <details class="supporting-index" id="supporting">
+        <summary>辅助材料 <span>6</span></summary>
+        <p class="section-intro">包括 3 份报告早期版本、2 份配套技术材料和 1 篇伙伴日演讲整理稿。演讲为 X5 提供背景，其工程依据来自 M4 主报告和 Forge V2 图 3。</p>
+        <div class="source-list" id="supporting-list"><details class="source-row" id="microsoft-mai-base-2">
+      <summary><span class="source-lab">微软 AI</span>
+        <span class="source-name">Microsoft AI 的前沿模型预训练<small>配套工程说明</small></span>
+        <time datetime="2026-10-15">2026-10-15</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/">阅读原文 ↗</a>
+          <p>阅读版本 · 2026-10-15 文章及配套 PDF</p>
+          <p>日期见微软官方文章署期。 <a href="https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N10">N10</a><span>「Scaling Muon」一节，对完整矩阵执行 Newton–Schulz 迭代并通过 all-to-all 重分片。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="minimax-m4-initial">
+      <summary><span class="source-lab">MiniMax</span>
+        <span class="source-name">MiniMax-M4：在算力约束下提升模型能力（初版）<small>报告的早期版本</small></span>
+        <time datetime="2026-12-03">2026-12-03</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://github.com/MiniMax-AI/MiniMax-M4/blob/834ee3a9b3e95d3412c7429e762e7474cf3809ee/docs/MiniMax_M4_Technical_Report.pdf">阅读原文 ↗</a>
+          <p>阅读版本 · 834ee3a9b3e95d3412c7429e762e7474cf3809ee · 修订日期 2026-12-03</p>
+          <p>仓库首次提交该 PDF 的时间为 14:37:30 UTC，同日 15:24:58 UTC 提交了修订版。 <a href="https://github.com/MiniMax-AI/MiniMax-M4/commit/834ee3a9b3e95d3412c7429e762e7474cf3809ee">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-X1">X1</a><span>首次发布的 PDF。第 2.1 节的 MSA2 与第 3.1 节图 6 的稀疏算子相对吞吐量。</span></li><li><a class="spec-id" href="./index.zh.html#case-X2">X2</a><span>首次发布的 PDF。第 3.3.2 节，21–22 页的 MFlashKV，图 11 为执行时间线。</span></li><li><a class="spec-id" href="./index.zh.html#case-X3">X3</a><span>首次发布的 PDF。第 6.4.1 节，45–47 页；图 22 描述预测式 rollout 调度与 prefill/decode 在线切换。</span></li><li><a class="spec-id" href="./index.zh.html#case-X5">X5</a><span>首次发布的 PDF。第 6.4.1 节，46–47 页；通过 Fast MegaEngine 为半异步强化学习中的慢轨迹提供快速通道。</span></li><li><a class="spec-id" href="./index.zh.html#case-X6">X6</a><span>首次发布的 PDF。第 6.4.1 节，48–49 页，图 23–24 的多教师切换。</span></li><li><a class="spec-id" href="./index.zh.html#case-X7">X7</a><span>首次发布的 PDF。第 6.4.2 节，50 页，图 25 的树形轨迹训练。</span></li><li><a class="spec-id" href="./index.zh.html#case-X8">X8</a><span>首次发布的 PDF。第 6.4.2 节，51 页，图 26 的专家负载均衡。</span></li><li><a class="spec-id" href="./index.zh.html#case-X9">X9</a><span>首次发布的 PDF。第 6.4.2 节，52–53 页的共享视觉编码器。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="minimax-partner-day">
+      <summary><span class="source-lab">MiniMax</span>
+        <span class="source-name">MiniMax 闫俊杰：从 M3 失利到 M4 领头羊，但它只有 50 分｜演讲全文<small>演讲整理稿</small></span>
+        <time datetime="2026-12-06">2026-12-06</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://m.sohu.com/a/1111065513_553580">阅读原文 ↗</a>
+          <p>阅读版本 · 2026-12-06 演讲整理稿</p>
+          <p>采用演讲日期并参照整理稿的发布信息。该记录为编辑整理稿。 <a href="https://m.sohu.com/a/1111065513_553580">日期依据 ↗</a></p>
+<p>X5 的工程依据来自 Forge 图 3。中文整理稿里的音译名称尚未与英文产品名建立确切对应。</p>
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-X5">X5</a><span>将慢轨迹迁移到更快推理通道的段落。整理稿里的音译词与英文产品名的对应关系仍待核实。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="mistral-large-4-initial">
+      <summary><span class="source-lab">Mistral AI</span>
+        <span class="source-name">Mistral Large 4 技术报告（初版）<small>报告的早期版本</small></span>
+        <time datetime="2026-11-02">2026-11-02</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf">阅读原文 ↗</a>
+          <p>阅读版本 · eb92e221eb3ca49a6e722f58aebcf10d346be70d · 修订日期 2026-11-02</p>
+          <p>报告首次提交时间为 15:50:36 UTC，修订版 PDF 提交于同日 18:30:59 UTC。模型仓库已于 10 月 29 日发布。 <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N01">N01</a><span>首次发布的 PDF。第 4.4.2 节，14–15 页；重新分词的示例位于第 15 页。</span></li><li><a class="spec-id" href="./index.zh.html#case-N02">N02</a><span>首次发布的 PDF。第 4.5.2 节第 18 页，远程教师系统与基于全词表 logits 的 KL 散度。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="kimi-k3-v1">
+      <summary><span class="source-lab">月之暗面</span>
+        <span class="source-name">Kimi K3：开放的前沿模型（初版）<small>报告的早期版本</small></span>
+        <time datetime="2026-07-27">2026-07-27</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://arxiv.org/html/2607.24653v1">阅读原文 ↗</a>
+          <p>阅读版本 · arXiv:2607.24653v1</p>
+          <p>日期取自 arXiv 版本记录中 v1 的首次提交日期。 <a href="https://arxiv.org/abs/2607.24653">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-N05">N05</a><span>早期版本。第 5.3.1 节，复用梯度缓冲区执行非策略模型前向。题卡采用 v2。</span></li><li><a class="spec-id" href="./index.zh.html#case-N06">N06</a><span>早期版本。第 5.4.2 节，投机验证后保留最后一个已接受 token 的循环状态。题卡采用 v2。</span></li></ul>
+      </div>
+    </details>
+<details class="source-row" id="inkling-low-precision">
+      <summary><span class="source-lab">Thinking Machines Lab</span>
+        <span class="source-name">端到端 4 位训练<small>配套实验</small></span>
+        <time datetime="2026-11-13">2026-11-13</time></summary>
+      <div class="source-body">
+        <div class="source-provenance">
+          <a class="paper-link" href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">阅读原文 ↗</a>
+          <p>阅读版本 · 2026-11-13 网页版</p>
+          <p>日期取自配套实验文章的作者署名和发布日期。 <a href="https://thinkingmachines.ai/blog/end-to-end-4-bit-training/">日期依据 ↗</a></p>
+
+        </div>
+        <ul class="location-list" aria-label="各题引用位置"><li><a class="spec-id" href="./index.zh.html#case-T1">T1</a><span>量化通信一节图 5，专家结果合并的数据搬运量和 MoE 整层时间。</span></li></ul>
+      </div>
+    </details></div>
+      </details>
+    </section>
+    <section id="review" class="source-section review-section" aria-labelledby="review-title">
+      <div class="section-head"><h2 id="review-title">审核时检查什么</h2></div>
+      <p class="section-intro">研究问题来自原报告。出题人定义输入、资源预算、独立裁判，以及他人复现分数所需的条件。</p>
+      <ol class="review-checks">
+        <li><h3>核实来源</h3><p>记录作者、公开日期及其依据、实际阅读的版本和引用的小节、图号或页码。以 Mistral Large 4 为例，API 预览和模型发布都早于 11 月 2 日首次上传的报告。<a href="#mistral-large-4">查看来源 ↗</a></p></li>
+        <li><h3>识别机制并去重</h3><p>比较瓶颈、作出决策时可见的信号，以及必须完成的工作。机制相同就沿用题号。Forge 图 2 支持 X3 的工作进程角色切换；图 3 对应 X5，要决定何时把慢轨迹迁入更快的解码通道。<a href="#minimax-forge-v2">查看来源 ↗</a></p></li>
+        <li><h3>复现系统瓶颈</h3><p>缩小模型或减少设备，再测量负载能否重现所研究的瓶颈。X2 的工作集必须超过两层缓存的合计容量。用缓存充足的负载，以及没有计算时间可与读盘重叠的负载，分别做对照。<a href="./index.zh.html#case-X2">X2 题卡 ↗</a></p></li>
+        <li><h3>验证裁判判定</h3><p>从干净的起始代码应用补丁，重放固定工作量，并与独立参考逐项核对。既运行较强的正确实现，也运行可能伪造收益的错误实现。N01 的错误补丁生成了相同文本，却只保留了 15 个采样动作中的 14 个，梯度核验失败。<a href="./evidence/N01.json">CPU 运行记录 ↗</a></p></li>
+        <li><h3>在目标硬件上校准</h3><p>划分公开开发、维护者校准和最终盲测负载。默认交错运行至少三次，测试迁移负载及负对照；若噪声掩盖差异，就增加重复次数。M3 需要一张 A100 和一张 H100，加载相同权重，并分别测量两个跨卡方向。<a href="./index.zh.html#case-M3">M3 题卡 ↗</a></p></li>
+        <li><h3>冻结评分条件</h3><p>固定起始代码、依赖、权重、负载、裁判、预算和阈值，记录种子、硬件、原始计时与失败原因。最后一份有效工作和全部在途传输完成后才停表。只有已发布的任务在指定硬件档位的实测，才可进入榜单。</p></li>
+      </ol>
+      <aside class="scope-note"><strong>1.0 当前进展</strong><p>31 道题处于候选阶段，包括预训练优化器题 N10。N01、M3、X2 已有可在 CPU 上运行的公开起始代码和实测记录，均待目标硬件校准。题库版本标识本次来源快照与任务规格。</p></aside>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><a class="wordmark" href="./index.zh.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>FrontierRSI</a><span>题库 1.0 &nbsp;/&nbsp; 2026-12-06</span><a href="#top">返回顶部 ↑</a></div></footer>
+  <script src="./source-links.js"></script>
+</body>
+</html>

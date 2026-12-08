@@ -7,7 +7,7 @@ body:
     attributes:
       label: Task ID
       description: Use the stable ID from the catalog.
-      placeholder: N01
+      placeholder: M3
     validations:
       required: true
   - type: textarea

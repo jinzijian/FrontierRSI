@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f4">
-  <meta name="description" content="Explore the pretraining, post-training and inference evidence behind Report2RSI 1.0, from sharded Muon updates to rollout correctness and KV paging.">
+  <meta name="description" content="Explore the pretraining, post-training and inference evidence behind Report2RSI 1.0, from sharded Muon updates to training and decoding probabilities and KV paging.">
   <title>Sources &amp; review — Report2RSI 1.0</title>
   <link rel="alternate" hreflang="en" href="./sources.html">
   <link rel="alternate" hreflang="zh-Hans" href="./sources.zh.html">
@@ -26,8 +26,8 @@
     <header class="sources-hero">
       <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Catalog 1.0 &nbsp;/&nbsp; Research methods</p>
       <h1>Sources &amp; review</h1>
-      <p class="source-lede">Where do the 34 tasks come from, and what does it take for one to count?</p>
-      <p class="source-intro">The first edition covers pretraining, post-training and inference systems. We traced the 34 tasks to 14 primary publications from 13 labs. Ten are model technical reports. The others are Ai2’s Olmicro research paper, Microsoft AI’s Rocket and MiniMax’s Forge V2 engineering notes, and Thinking Machines Lab’s Inkling 2 Small release article. Six supporting records preserve earlier versions and companion evidence. For the proposed <a href="./index.html#case-N10">N10 pretraining task</a>, Qwen’s optimizer implementation and Microsoft’s <a href="#microsoft-mai-base-2">Scaling Muon</a> section document the cost of updating sharded matrices.</p>
+      <p class="source-lede">Where do the 33 tasks come from, and what does it take for one to count?</p>
+      <p class="source-intro">The first edition covers pretraining, post-training and inference systems. We traced the 33 tasks to 14 primary publications from 13 labs. Ten are model technical reports. The others are Ai2’s Olmicro research paper, Microsoft AI’s Rocket and MiniMax’s Forge V2 engineering notes, and Thinking Machines Lab’s Inkling 2 Small release article. Six supporting records preserve earlier versions and companion evidence. For the proposed <a href="./index.html#case-N10">N10 pretraining task</a>, Qwen’s optimizer implementation and Microsoft’s <a href="#microsoft-mai-base-2">Scaling Muon</a> section document the cost of updating sharded matrices.</p>
       <div class="source-jumps"><a class="button primary" href="#reports">Source index ↓</a><a class="button secondary" href="#review">Review criteria ↓</a><a class="source-dataset" href="./index.html#organizations">Companies &amp; research labs ↗</a><a class="source-dataset" href="./sources.json">Source data (JSON) ↗</a></div>
     </header>
     <section aria-label="From evidence to evaluation" class="method-figures">
@@ -167,7 +167,7 @@
           <p>First report commit at 15:50:36 UTC; revised PDF at 18:30:59 UTC. Initial model repository release was 10-29. <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d">Date evidence ↗</a></p>
 <p>The model repository release was October 29. The report was first committed and then revised on November 2.</p>
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N01">N01</a><span>§4.4.2 pp.14–15, the retokenization example on p.15.</span></li><li><a class="spec-id" href="./index.html#case-N02">N02</a><span>§4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N02">N02</a><span>§4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="kimi-k3">
@@ -296,7 +296,7 @@
           <p>First report commit at 15:50:36 UTC; revised PDF at 18:30:59 UTC. Initial model repository release was 10-29. <a href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/commit/eb92e221eb3ca49a6e722f58aebcf10d346be70d">Date evidence ↗</a></p>
 
         </div>
-        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N01">N01</a><span>First published PDF; §4.4.2 pp.14–15, the retokenization example on p.15.</span></li><li><a class="spec-id" href="./index.html#case-N02">N02</a><span>First published PDF; §4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
+        <ul class="location-list" aria-label="Cited locations by task"><li><a class="spec-id" href="./index.html#case-N02">N02</a><span>First published PDF; §4.5.2 p.18, remote teacher infrastructure and full-logit KL.</span></li></ul>
       </div>
     </details>
 <details class="source-row" id="kimi-k3-v1">
@@ -336,11 +336,11 @@
         <li><h3>Verify the source</h3><p>Record the authors, publication date and its evidence, reading revision, and exact section, figure, or page. For Mistral Large 4, the API preview and model release preceded the report’s first upload on November 2. <a href="#mistral-large-4">Source record ↗</a></p></li>
         <li><h3>Identify the mechanism</h3><p>Compare the bottleneck, the signals visible at decision time, and the work that must finish. Reuse a task ID when those match. Forge figure 2 supports X3’s worker-role decision. Figure 3 supports X5’s distinct decision to move a slow trajectory to a faster lane. <a href="#minimax-forge-v2">Source record ↗</a></p></li>
         <li><h3>Reproduce the bottleneck</h3><p>Reduce the model or device count, profile the workload, and test whether it still stresses the intended resource. X2 needs more KV data than the two cache tiers can hold. Compare it with ample cache and with a workload that leaves no time to overlap reads. <a href="./index.html#case-X2">X2 specification ↗</a></p></li>
-        <li><h3>Challenge the verifier</h3><p>Apply a patch to a clean starter and replay fixed work against an independent reference. Test a strong correct implementation and a plausible shortcut. N01’s shortcut reproduces the text but retains only 14 of 15 sampled actions. Its gradient fails the reference check. <a href="./evidence/N01.json">CPU run record ↗</a></p></li>
+        <li><h3>Challenge the verifier</h3><p>Apply a patch to a clean starter and replay fixed work against an independent reference. Test a strong correct implementation and a plausible shortcut. M3’s incorrect patch forces the target token before scoring it. For token 27, it returns a probability of 100% when the independent reference gives 1.13%. <a href="./evidence/M3.json">CPU run record ↗</a></p></li>
         <li><h3>Calibrate on target hardware</h3><p>Separate the public, calibration, and final workloads. Interleave runs at least three times by default, check transfer and negative controls, and repeat when noise obscures the result. M3 needs an A100 and an H100, the same weights, and comparisons in both directions. <a href="./index.html#case-M3">M3 specification ↗</a></p></li>
         <li><h3>Freeze the scoring contract</h3><p>Pin the starter, dependencies, weights, workload, judge, budgets, and thresholds. Record seeds, hardware, raw timings and failure reasons. Stop the clock after the final valid work and outstanding transfers complete. A leaderboard result needs a released task and a measured run on its specified profile.</p></li>
       </ol>
-      <aside class="scope-note"><strong>Where 1.0 stands</strong><p>31 tasks are catalogued proposals, including N10 on the pretraining optimizer. N01, M3, and X2 are the measured RL infrastructure examples with executable public CPU starters. All three still need target-hardware calibration. The catalog version identifies the source snapshot and task specifications.</p></aside>
+      <aside class="scope-note"><strong>Where 1.0 stands</strong><p>31 tasks are catalogued proposals, including N10 on the pretraining optimizer. M3 and X2 are the measured RL infrastructure examples with executable public CPU starters. Both still need target-hardware calibration. The catalog version identifies the source snapshot and task specifications.</p></aside>
     </section>
   </main>
   <footer><div class="shell footer-inner"><a class="wordmark" href="./index.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Report2RSI</a><span>Catalog 1.0 &nbsp;/&nbsp; 2026-12-06</span><a href="#top">Back to top ↑</a></div></footer>

@@ -5,41 +5,6 @@
   "next_update": "2027-06-06",
   "tasks": [
     {
-      "id": "N01",
-      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/1",
-      "title": "Train on the actions the policy actually sampled",
-      "prompt": "A sampler emits two tokens for a piece of text. After a tool call, the chat template encodes that text as one token. Build batches from the recorded prompt and action IDs for each turn, preserving the sampling log probabilities and masking prompts, tool replies and padding.",
-      "maturity": "executable",
-      "wave": "A",
-      "topics": [
-        "Policy gradients",
-        "Training data"
-      ],
-      "hardware": [
-        "cpu-smoke",
-        "cuda-single"
-      ],
-      "cloud": "CPU smoke uses a deterministic tiny causal model and the Qwen tokenizer. The target run uses one CUDA GPU and Qwen2.5-0.5B. Record peak GPU memory and the exact model revision.",
-      "oracle": "Teacher-force each original action against the exact prefix that produced it. Check the action IDs and mask, current and recorded log probabilities, loss normalized by valid action count, gradients and one optimizer update.",
-      "metrics": [
-        "First mismatch by sample, turn and action",
-        "Maximum absolute error in log probabilities, loss, gradients and updated parameters",
-        "Wall time for one complete update with the same actions"
-      ],
-      "sources": [
-        {
-          "title": "Mistral Large 4",
-          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
-          "locator": "§4.4.2 pp.14–15, the retokenization example on p.15."
-        },
-        {
-          "title": "Mistral Large 4",
-          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf",
-          "locator": "First published PDF; §4.4.2 pp.14–15, the retokenization example on p.15."
-        }
-      ]
-    },
-    {
       "id": "M3",
       "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/2",
       "title": "Match learner and decoder log probabilities across GPUs",

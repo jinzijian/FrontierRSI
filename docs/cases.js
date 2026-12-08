@@ -68,40 +68,5 @@ window.FLB_CASES = {
     ],
     "command": "cd starters/M3 && python3 worker.py < example.json",
     "artifact": "evidence/M3.json"
-  },
-  "N01": {
-    "steps": [
-      {
-        "label": "Decoded text",
-        "value": "\" b\"",
-        "note": "A space followed by a lowercase b."
-      },
-      {
-        "label": "During sampling",
-        "value": "[220, 65]",
-        "note": "Two actions with separate sampling log probabilities."
-      },
-      {
-        "label": "Re-encoded text",
-        "value": "[293]",
-        "note": "One token produces the same two characters."
-      }
-    ],
-    "evidence": [
-      {
-        "label": "Original actions",
-        "value": "15/15 · gradient error 9.13 × 10⁻¹²"
-      },
-      {
-        "label": "Re-encoded actions",
-        "value": "14/15 · gradient error 0.01837"
-      },
-      {
-        "label": "Gradient error limit",
-        "value": "3 × 10⁻⁷"
-      }
-    ],
-    "command": "cd starters/N01 && python3 develop.py",
-    "artifact": "evidence/N01.json"
   }
 };

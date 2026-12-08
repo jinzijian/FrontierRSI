@@ -26,19 +26,5 @@ window.FLB_CASES = {
     ],
     command: "cd starters/M3 && python3 worker.py < example.json",
     artifact: "evidence/M3.json",
-  },
-  N01: {
-    steps: [
-      { label: "解码文本", value: '" b"', note: "一个空格，后接小写字母 b。" },
-      { label: "采样时", value: "[220, 65]", note: "两个动作各有自己的采样对数概率。" },
-      { label: "重新编码后", value: "[293]", note: "一个词元解码后得到相同的两个字符。" },
-    ],
-    evidence: [
-      { label: "保留原始动作", value: "15/15 · 梯度误差 9.13 × 10⁻¹²" },
-      { label: "重新编码动作", value: "14/15 · 梯度误差 0.01837" },
-      { label: "梯度误差上限", value: "3 × 10⁻⁷" },
-    ],
-    command: "cd starters/N01 && python3 develop.py",
-    artifact: "evidence/N01.json",
-  },
+  }
 };

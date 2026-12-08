@@ -5,41 +5,6 @@
   "next_update": "2027-06-06",
   "tasks": [
     {
-      "id": "N01",
-      "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/1",
-      "title": "重新分词后，仍按策略实际采样的动作训练",
-      "prompt": "采样器用两个 token 生成一段文本。工具返回后，聊天模板把同一段文本编码成一个 token。请用每轮记录的实际输入和动作 ID 构造训练批次，保留采样时的对数概率，并在损失中屏蔽提示、工具回复和填充位置。",
-      "maturity": "executable",
-      "wave": "A",
-      "topics": [
-        "策略梯度",
-        "训练数据"
-      ],
-      "hardware": [
-        "cpu-smoke",
-        "cuda-single"
-      ],
-      "cloud": "CPU 冒烟测试使用确定性初始化的微型因果模型和 Qwen 分词器。目标配置使用一张 CUDA GPU 和 Qwen2.5-0.5B，并记录峰值显存与确切模型版本。",
-      "oracle": "在产生每个原始动作的准确前缀上逐步强制回放该动作。核对动作 ID、掩码、当前和采样时的对数概率、按有效动作数归一化的损失、梯度及一次优化器更新。",
-      "metrics": [
-        "按样本、轮次和动作序号定位首个偏差",
-        "对数概率、损失、梯度及更新后参数的最大绝对误差",
-        "使用相同动作完成一次更新的实际耗时"
-      ],
-      "sources": [
-        {
-          "title": "Mistral Large 4 技术报告",
-          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
-          "locator": "第 4.4.2 节，14–15 页；重新分词的示例位于第 15 页。"
-        },
-        {
-          "title": "Mistral Large 4 技术报告（初版）",
-          "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf",
-          "locator": "首次发布的 PDF。第 4.4.2 节，14–15 页；重新分词的示例位于第 15 页。"
-        }
-      ]
-    },
-    {
       "id": "M3",
       "claim_issue_url": "https://github.com/jinzijian/Report2RSI/issues/2",
       "title": "在异构 GPU 上对齐训练与解码的动作概率",

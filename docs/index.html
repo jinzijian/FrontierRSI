@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f8f8f4" />
     <meta
       name="description"
-      content="Report2RSI tests AI agents on engineering problems from frontier labs. Explore 34 tasks spanning pretraining, post-training and inference, with three measured CPU examples."
+      content="Report2RSI tests AI agents on engineering problems from frontier labs. Explore 33 tasks spanning pretraining, post-training and inference, with two measured CPU examples."
     />
     <title>
       Report2RSI — Verifiable RSI Tasks Extracted from Frontier LLM Technical Reports
@@ -24,11 +24,11 @@
     <link rel="stylesheet" href="./style.css?v=1.0-examples" />
     <script defer src="./language.js?v=report2rsi-1.0"></script>
     <script defer src="./site-config.js?v=report2rsi-1.0"></script>
-    <script defer src="./catalog-data.js?v=1.0-pretraining"></script>
-    <script defer src="./cases.js?v=2"></script>
-    <script defer src="./starter-code.js"></script>
+    <script defer src="./catalog-data.js?v=1.0-33"></script>
+    <script defer src="./cases.js?v=3"></script>
+    <script defer src="./starter-code.js?v=2"></script>
     <script defer src="./page-diagram.js?v=2"></script>
-    <script defer src="./app.js?v=report2rsi-1.0"></script>
+    <script defer src="./app.js?v=report2rsi-1.0-33"></script>
     <script defer src="./organization-rail.js?v=2"></script>
   </head>
   <body id="top">
@@ -70,7 +70,7 @@
             Recursive self-improvement (RSI) begins when agents build more capable successors and those successors accelerate the research that produces the next generation. To close that loop, agents must first be able to do the engineering work of a frontier AI lab on their own.
           </p>
           <p class="hero-summary">
-            Report2RSI v1.0 draws 34 engineering challenges from public technical reports that frontier labs published in the six months leading up to this release. We use reproducible results to measure how well agents handle core engineering tasks in large-model training and inference. We update the benchmark every six months to reflect the latest challenges those labs face.
+            Report2RSI v1.0 draws 33 engineering challenges from public technical reports that frontier labs published in the six months leading up to this release. We use reproducible results to measure how well agents handle core engineering tasks in large-model training and inference. We update the benchmark every six months to reflect the latest challenges those labs face.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#examples">Explore examples</a>
@@ -203,7 +203,7 @@
           <h2 id="examples-title">Worked examples</h2>
           <div class="example-pager" role="group" aria-label="Browse examples">
             <button type="button" id="example-prev" aria-controls="case-panel" aria-label="Previous example" disabled>←</button>
-            <span id="example-position" aria-hidden="true">1 / 3</span>
+            <span id="example-position" aria-hidden="true">1 / 2</span>
             <button type="button" id="example-next" aria-controls="case-panel" aria-label="Next example">→</button>
           </div>
         </div>
@@ -232,16 +232,6 @@
               tabindex="-1"
             >
               <code>M3</code> Logprob parity
-            </button>
-            <button
-              id="tab-N01"
-              role="tab"
-              aria-controls="panel-N01"
-              aria-selected="false"
-              data-example="N01"
-              tabindex="-1"
-            >
-              <code>N01</code> Action alignment
             </button>
           </div>
           <div class="case-panel" id="case-panel" role="region"
@@ -274,22 +264,6 @@
                 <img src="./figures/case-m3.svg" alt="Token 27 has log probability −4.487366 before forcing and 0 after forcing.">
                 <figcaption>
                   <span><b>M3</b> · Target token 27</span>
-                  <button type="button" data-trace aria-controls="demo-results">Inspect trace ↘</button>
-                </figcaption>
-              </figure>
-            </article>
-            <article class="example-slide" data-slide="N01" id="panel-N01" role="tabpanel" aria-labelledby="tab-N01">
-              <div class="example-copy">
-                <a class="example-citation" href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf#page=15">Mistral Large 4 · §4.4.2, p. 15</a>
-                <h3>When the text stays the same, which tokens should train the model?</h3>
-                <p>Mistral Large 4 describes how a chat template can re-encode text between tool calls. In this example, two sampled token IDs and one re-encoded ID decode to the same text. Build the training batch from the actions the model actually sampled and the context it saw.</p>
-                <p>The verifier replays six turns and checks all 15 actions, the gradient, and one parameter update. Re-encoding the text drops an action and changes the gradient by 0.01837 at its worst coordinate.</p>
-                <a class="text-link" id="case-detail-N01" data-case-detail href="#case-N01" aria-haspopup="dialog">Task details</a>
-              </div>
-              <figure class="example-figure">
-                <img src="./figures/case-n01.svg" alt="Sampled IDs 220 and 65 and re-encoded ID 293 both decode to a space followed by b.">
-                <figcaption>
-                  <span><b>N01</b> · Sampled and re-encoded IDs</span>
                   <button type="button" data-trace aria-controls="demo-results">Inspect trace ↘</button>
                 </figcaption>
               </figure>
@@ -339,14 +313,14 @@
 
       <section id="catalog" class="section" aria-labelledby="catalog-title">
         <div class="section-head">
-          <h2 id="catalog-title">Claim a task <small>34</small></h2>
+          <h2 id="catalog-title">Claim a task <small>33</small></h2>
           <a class="download" href="./catalog.json"
             >Catalog JSON <span aria-hidden="true">↗</span></a
           >
         </div>
         <p class="section-intro">
           Choose a task and comment on its GitHub issue with your contribution. We need
-          verifiers, Docker environments and hardware runs. Three tasks have
+          verifiers, Docker environments and hardware runs. Two tasks have
           public CPU starters and measured examples. The other 31 are open proposals.
         </p>
         <div class="filter-bar">
@@ -447,7 +421,7 @@
           <article>
             <h3>Cloud hardware</h3>
             <p>
-              N01 needs one CUDA GPU. M3 needs an A100 and H100 visible to one
+              M3 needs an A100 and H100 visible to one
               runner. X2 needs a GPU and measurable local NVMe reads on Linux.
             </p>
             <a class="text-link" data-form="cloud"
@@ -456,21 +430,13 @@
           </article>
         </div>
         <details id="hardware" class="hardware">
-          <summary>Cloud profiles for the first three tasks</summary>
+          <summary>Cloud profiles for M3 and X2</summary>
           <p>
             These are candidate configurations for calibration. Include the
             region, instance type, driver, and available GPU hours in your
             offer.
           </p>
           <dl>
-            <dt><a href="#case-N01">N01</a></dt>
-            <dd>
-              One CUDA GPU for a complete Qwen2.5-0.5B training step. A full 24
-              GB L4 on EC2 G6 is a candidate.
-              <a href="https://aws.amazon.com/ec2/instance-types/g6/"
-                >G6 specifications ↗</a
-              >
-            </dd>
             <dt><a href="#case-M3">M3</a></dt>
             <dd>
               One A100 and one H100 visible to the runner. EC2 offers the two

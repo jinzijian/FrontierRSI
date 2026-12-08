@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f8f8f4" />
     <meta
       name="description"
-      content="Report2RSI 用前沿 AI 实验室的工程问题评测智能体。探索涵盖预训练、后训练和推理的 34 道题，以及三个公开 CPU 实测示例。"
+      content="Report2RSI 用前沿 AI 实验室的工程问题评测智能体。探索涵盖预训练、后训练和推理的 33 道题，以及两个公开 CPU 实测示例。"
     />
     <title>
       Report2RSI — 从前沿大语言模型技术报告中提炼的可复验 RSI 任务
@@ -24,11 +24,11 @@
     <link rel="stylesheet" href="./style.css?v=1.0-examples" />
     <script defer src="./language.js?v=report2rsi-1.0"></script>
     <script defer src="./site-config.js?v=report2rsi-1.0"></script>
-    <script defer src="./catalog-data.zh.js?v=1.0-bilingual"></script>
-    <script defer src="./cases.zh.js?v=2"></script>
-    <script defer src="./starter-code.js"></script>
+    <script defer src="./catalog-data.zh.js?v=1.0-33"></script>
+    <script defer src="./cases.zh.js?v=3"></script>
+    <script defer src="./starter-code.js?v=2"></script>
     <script defer src="./page-diagram.js?v=2"></script>
-    <script defer src="./app.js?v=report2rsi-1.0"></script>
+    <script defer src="./app.js?v=report2rsi-1.0-33"></script>
     <script defer src="./organization-rail.js?v=2"></script>
   </head>
   <body id="top">
@@ -70,7 +70,7 @@
             递归自我改进（RSI）始于一个闭环：智能体构建更强的下一代，再由下一代加速研发本身。要走向这一闭环，智能体必须先能独立完成前沿 AI 实验室的一线工程。
           </p>
           <p class="hero-summary">
-            Report2RSI v1.0 取材于前沿实验室近六个月的公开技术报告，提炼出 34 道真实研发难题，以可复验的工程结果为标尺，衡量智能体在大模型训练与推理的核心工程任务上的真实能力。基准此后每六个月更新一次，持续同步一线研发的最新挑战。
+            Report2RSI v1.0 取材于前沿实验室近六个月的公开技术报告，提炼出 33 道真实研发难题，以可复验的工程结果为标尺，衡量智能体在大模型训练与推理的核心工程任务上的真实能力。基准此后每六个月更新一次，持续同步一线研发的最新挑战。
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#examples">查看运行示例</a>
@@ -201,7 +201,7 @@
           <h2 id="examples-title">运行示例</h2>
           <div class="example-pager" role="group" aria-label="切换运行示例">
             <button type="button" id="example-prev" aria-controls="case-panel" aria-label="上一个示例" disabled>←</button>
-            <span id="example-position" aria-hidden="true">1 / 3</span>
+            <span id="example-position" aria-hidden="true">1 / 2</span>
             <button type="button" id="example-next" aria-controls="case-panel" aria-label="下一个示例">→</button>
           </div>
         </div>
@@ -230,16 +230,6 @@
               tabindex="-1"
             >
               <code>M3</code> 对数概率对齐
-            </button>
-            <button
-              id="tab-N01"
-              role="tab"
-              aria-controls="panel-N01"
-              aria-selected="false"
-              data-example="N01"
-              tabindex="-1"
-            >
-              <code>N01</code> 动作对齐
             </button>
           </div>
           <div class="case-panel" id="case-panel" role="region"
@@ -272,22 +262,6 @@
                 <img src="./figures/case-m3.zh.svg" alt="强制选中前，词元 27 的对数概率为 −4.487366；强制选中后为 0。">
                 <figcaption>
                   <span><b>M3</b> · 目标词元 27</span>
-                  <button type="button" data-trace aria-controls="demo-results">查看事件轨迹 ↘</button>
-                </figcaption>
-              </figure>
-            </article>
-            <article class="example-slide" data-slide="N01" id="panel-N01" role="tabpanel" aria-labelledby="tab-N01">
-              <div class="example-copy">
-                <a class="example-citation" href="https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf#page=15">Mistral Large 4 · §4.4.2，第 15 页</a>
-                <h3>文本相同，模型该用哪些词元训练？</h3>
-                <p>Mistral Large 4 报告记录了工具调用前后对话模板重新分词的问题。在本例中，两个采样词元和重新编码后的一个词元解码出相同文本。训练必须保留模型实际采样的动作及其当时可见的上下文。</p>
-                <p>裁判重放六轮对话，核对全部 15 个动作、梯度和一次参数更新。重新编码文本会漏掉一个动作，梯度分量的最大误差达到 0.01837。</p>
-                <a class="text-link" id="case-detail-N01" data-case-detail href="#case-N01" aria-haspopup="dialog">题目详情</a>
-              </div>
-              <figure class="example-figure">
-                <img src="./figures/case-n01.zh.svg" alt="采样 ID 220、65 和重新编码后的 ID 293 都解码成一个空格加字母 b。">
-                <figcaption>
-                  <span><b>N01</b> · 采样与重新编码的词元 ID</span>
                   <button type="button" data-trace aria-controls="demo-results">查看事件轨迹 ↘</button>
                 </figcaption>
               </figure>
@@ -337,13 +311,13 @@
 
       <section id="catalog" class="section" aria-labelledby="catalog-title">
         <div class="section-head">
-          <h2 id="catalog-title">认领任务 <small>34</small></h2>
+          <h2 id="catalog-title">认领任务 <small>33</small></h2>
           <a class="download" href="./catalog.zh.json"
             >题库 JSON <span aria-hidden="true">↗</span></a
           >
         </div>
         <p class="section-intro">
-          选一道题，在对应的 GitHub Issue 中留言，说明你想负责验证器、Docker 环境还是硬件实测。目前有 3 道题提供可在 CPU 上运行的起始代码和实测示例，其余 31 道处于提案阶段。
+          选一道题，在对应的 GitHub Issue 中留言，说明你想负责验证器、Docker 环境还是硬件实测。目前有 2 道题提供可在 CPU 上运行的起始代码和实测示例，其余 31 道处于提案阶段。
         </p>
         <div class="filter-bar">
           <label class="search-field"
@@ -432,7 +406,7 @@
           <article>
             <h3>云硬件</h3>
             <p>
-              N01 需要一张 CUDA GPU。M3 需要同一评测进程能访问 A100 和 H100。X2 需要一台带 GPU 的 Linux 主机，并能计量本地 NVMe 的实际读取量。
+              M3 需要同一评测进程能访问 A100 和 H100。X2 需要一台带 GPU 的 Linux 主机，并能计量本地 NVMe 的实际读取量。
             </p>
             <a class="text-link" data-form="cloud"
               >提供硬件实测 <span aria-hidden="true">↗</span></a
@@ -440,18 +414,11 @@
           </article>
         </div>
         <details id="hardware" class="hardware">
-          <summary>首批三道题的云硬件配置</summary>
+          <summary>M3 与 X2 的云硬件配置</summary>
           <p>
             以下配置用于校准。认领硬件实测时，请注明区域、实例类型、驱动版本和可提供的 GPU 小时数。
           </p>
           <dl>
-            <dt><a href="#case-N01">N01</a></dt>
-            <dd>
-              用一张 CUDA GPU 完成 Qwen2.5-0.5B 的完整训练步。可尝试配备一整张 24 GB L4 的 EC2 G6。
-              <a href="https://aws.amazon.com/ec2/instance-types/g6/"
-                >G6 配置 ↗</a
-              >
-            </dd>
             <dt><a href="#case-M3">M3</a></dt>
             <dd>
               评测进程须能访问一张 A100 和一张 H100。EC2 的 P4d 和 P5 实例分别提供这两种卡，跨实例运行还需要适配器。

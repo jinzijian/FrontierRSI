@@ -6,36 +6,35 @@ Verifiable RSI Tasks Extracted from Frontier LLM Technical Reports
 
 Recursive self-improvement (RSI) begins when agents build more capable successors and those successors accelerate the research that produces the next generation. To close that loop, agents must first be able to do the engineering work of a frontier AI lab on their own.
 
-Report2RSI v1.0 draws 34 engineering challenges from public technical reports that frontier labs published in the six months leading up to this release. We use reproducible results to measure how well agents handle core engineering tasks in large-model training and inference. We update the benchmark every six months to reflect the latest challenges those labs face.
+Report2RSI v1.0 draws 33 engineering challenges from public technical reports that frontier labs published in the six months leading up to this release. We use reproducible results to measure how well agents handle core engineering tasks in large-model training and inference. We update the benchmark every six months to reflect the latest challenges those labs face.
 
 ## Task catalog
 
 [Browse the task catalog](https://jinzijian.github.io/Report2RSI/index.html#catalog) · [Read the public task data](docs/catalog.json) · [Releases](https://github.com/jinzijian/Report2RSI/releases) · [Contribute](CONTRIBUTING.md) · [Sources and review](https://jinzijian.github.io/Report2RSI/sources.html)
 
-**Catalog 1.0 was published on December 6, 2026.** Its 34 engineering tasks cover pretraining, reinforcement learning, and model serving, drawing on 14 primary publications and six supporting sources.
+**Catalog 1.0 was published on December 6, 2026.** The current catalog’s 33 engineering tasks cover pretraining, reinforcement learning, and model serving, drawing on 14 primary publications and six supporting sources.
 
 The pretraining proposal N10 asks how to distribute Muon optimizer updates when splitting work by element count leaves workers with uneven computation because the matrices have different shapes. The Qwen3.8-Next report describes the imbalance in §3.1. Microsoft’s *Frontier Pre-training at Microsoft AI* describes how it reassembles full matrices for the update. N10 is open for implementation. [N10 specification and sources](https://jinzijian.github.io/Report2RSI/index.html#case-N10) · [Claim N10](https://github.com/jinzijian/Report2RSI/issues/30)
 
-Three public CPU starters cover rollout training data, training and decoding probabilities, and KV paging. Each runs offline with Python 3.9 or later and the standard library.
+Two public CPU starters cover training and decoding probabilities and KV paging. Each runs offline with Python 3.9 or later and the standard library.
 
 | Task | Run locally | Hardware needed for calibration |
 | --- | --- | --- |
-| [N01 · Rollout action alignment](starters/N01) | Inspect two tokenizations of the same tool-use response, then run a training step on a tiny causal model. | One CUDA GPU for a full training step with Qwen2.5-0.5B. |
 | [M3 · Training and decoding probabilities](starters/M3) | Score fixed target tokens using causal training and incremental decoding in a small numerical model. | An A100 and an H100 visible to the same runner for comparisons in both directions. |
 | [X2 · Paging the KV cache](starters/X2) | Replay page requests and inspect which transfers the cache planner issues. | A Linux CUDA host with local NVMe storage and verifiable physical reads. |
 
-CPU development checks have run for all three tasks. Formal GPU calibration and release thresholds are pending.
+CPU development checks have run for both tasks. Formal GPU calibration and release thresholds are pending.
 
 ## Run a starter
 
-From the root of a clone, run the N01 example.
+From the root of a clone, run the M3 example.
 
 ```sh
-cd starters/N01
-python3 develop.py
+cd starters/M3
+python3 worker.py < example.json
 ```
 
-The output shows the action count, loss, elapsed time, and sampled and retokenized IDs for each turn. Each starter README describes its editable file, profiler command, and patch format.
+The worker returns a row for each target token with its request ID, decoding step, token ID and log probability. Each starter README describes its editable file, profiler command, and patch format.
 
 ## Claim a task
 

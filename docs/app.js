@@ -28,7 +28,6 @@ const resultsPanel = byId("demo-results");
 const outcomes = {
   X2: ["passed", "passed", "rejected"],
   M3: ["passed", "rejected", "limit"],
-  N01: ["passed", "rejected", "limit"],
 };
 const statusName = {
   executable: localized("CPU starter", "CPU 可运行"),

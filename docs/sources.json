@@ -396,17 +396,11 @@
       "revision_date": "2026-11-02",
       "version": "af26e7869af601441d5cdf75a1272469ddc3d059",
       "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/af26e7869af601441d5cdf75a1272469ddc3d059/assets/technical_report.pdf",
-      "locator": "§4.4.2 pp.14–15, retokenization example on p.15; §4.5.2 p.18, remote teacher.",
+      "locator": "§4.5.2 p.18, remote teacher infrastructure and full-logit KL.",
       "task_ids": [
-        "N01",
         "N02"
       ],
       "evidence": [
-        {
-          "task": "N01",
-          "title": "Train on the actions the policy actually sampled",
-          "locator": "§4.4.2 pp.14–15, the retokenization example on p.15."
-        },
         {
           "task": "N02",
           "title": "Distill the full vocabulary across two GPUs",
@@ -808,17 +802,11 @@
       "revision_date": "2026-11-02",
       "version": "eb92e221eb3ca49a6e722f58aebcf10d346be70d",
       "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/resolve/eb92e221eb3ca49a6e722f58aebcf10d346be70d/assets/technical_report.pdf",
-      "locator": "§4.4.2 pp.14–15, retokenization example on p.15; §4.5.2 p.18, remote teacher.",
+      "locator": "§4.5.2 p.18, remote teacher infrastructure and full-logit KL.",
       "task_ids": [
-        "N01",
         "N02"
       ],
       "evidence": [
-        {
-          "task": "N01",
-          "title": "Train on the actions the policy actually sampled",
-          "locator": "First published PDF; §4.4.2 pp.14–15, the retokenization example on p.15."
-        },
         {
           "task": "N02",
           "title": "Distill the full vocabulary across two GPUs",
